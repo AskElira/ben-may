@@ -1,5 +1,5 @@
 <!doctype html><html lang=en><meta charset=utf-8><meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; script-src-attr 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; media-src 'self' data: blob:; connect-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'"><meta name="referrer" content="no-referrer"><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><title>Bến Mây • High Tide — Waterfront</title><meta name="description" content="Ride a scooter, order bún cá and solve a ferry mystery in Bến Mây. Learn Vietnamese as you play. Try 20 minutes free in your browser. No sign-in or microphone required."><meta name="theme-color" content="#122836"><meta property="og:type" content="website"><meta property="og:title" content="Bến Mây · High Tide | Play Waterfront free"><meta property="og:description" content="Ride a scooter, order bún cá and solve a ferry mystery in Bến Mây. Learn Vietnamese as you play. Try 20 minutes free in your browser. No sign-in or microphone required.">
-<meta property="og:image" content="https://askelira.github.io/ben-may/assets/waterfront-preview-af9673795ce923a6d4.jpg"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:image:alt" content="A red-shirted scooter rider on the lantern-lit waterfront of Bến Mây."><meta name="twitter:image" content="https://askelira.github.io/ben-may/assets/waterfront-preview-af9673795ce923a6d4.jpg"><meta name="twitter:card" content="summary_large_image"><meta property="og:url" content="https://askelira.github.io/ben-may/"><link rel="canonical" href="https://askelira.github.io/ben-may/"><link rel="preload" as="script" href="assets/start-4bf8e7381d734ac82f.js" integrity="sha384-m8JpSShCVQNiLHnFm+u/2Eh+OJM359imxoOlCEsqLZxMj2NfixAITqIsfH6wUlw9"><link rel="preload" as="script" href="assets/three-39b7647bad97019c94.js" integrity="sha384-HLHG40J6e7DHPYAa4PXlGxPXMdeAMm21JTqHebCC3+Zl6TpoQVmqDZaN3EVyWYP/"><link rel="preload" as="script" href="assets/waterfront-5827d534c7ad7bcee3.js" integrity="sha384-tRPO7+NqRLpYys9wzA/hBSfBTBbPGT3gJzFohxIE5XtRnPRXgaJtP3MTJDJXzm0O"><style>
+<meta property="og:image" content="https://askelira.github.io/ben-may/assets/waterfront-preview-715de5a82ad2c73290.jpg"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:image:alt" content="A red-shirted scooter rider on the lantern-lit waterfront of Bến Mây."><meta name="twitter:image" content="https://askelira.github.io/ben-may/assets/waterfront-preview-715de5a82ad2c73290.jpg"><meta name="twitter:card" content="summary_large_image"><meta property="og:url" content="https://askelira.github.io/ben-may/"><link rel="canonical" href="https://askelira.github.io/ben-may/"><link rel="preload" as="script" href="assets/start-674e13f76fe06d1974.js" integrity="sha384-UeMUgLEOGAWHKb2BEbBbmsF81nFlmtSrOJI80+D6P/lkglmt0WSiNN3dNGq6IlJa"><link rel="preload" as="script" href="assets/three-39b7647bad97019c94.js" integrity="sha384-HLHG40J6e7DHPYAa4PXlGxPXMdeAMm21JTqHebCC3+Zl6TpoQVmqDZaN3EVyWYP/"><link rel="preload" as="script" href="assets/waterfront-318b27f66e87ce867f.js" integrity="sha384-I12mXpWDlSt+JMWstc5MO4eWSAIiPYZ3AFQ9OGOuoN7p3s22P1bfeT58YYg1JLkz"><style>
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}body{background:#7fd4df;color:#173944;font:600 15px/1.4 ui-rounded,"Avenir Next",system-ui,sans-serif;margin:0;overflow:hidden;overscroll-behavior:none}button,input{font:inherit;color:inherit}button{cursor:pointer;border:0;background:#efe7d4;border-radius:14px;padding:12px 16px;font-weight:750;touch-action:manipulation}button:hover{filter:brightness(1.06)}button:active{transform:scale(.97)}button:focus-visible{outline:3px solid #ea673e}button:disabled{opacity:.5;cursor:default}
 #world{position:fixed;inset:0;touch-action:none;width:100%;height:100%;outline:0}body:after{content:'';position:fixed;inset:0;pointer-events:none;background:linear-gradient(#0b45532e,transparent 18%,transparent 68%,#102b3e55)}
 #hud{position:fixed;inset:max(16px,env(safe-area-inset-top)) 20px max(18px,env(safe-area-inset-bottom));pointer-events:none;z-index:3}#hud button,#stick{pointer-events:auto}
@@ -90,6 +90,27 @@ body:not(.intro) #welcome,body.intro :is(#playing,#hud,#toast),body.finished :is
 .waveLogo svg{width:38px;height:33px;stroke-width:5;stroke:var(--sea)}
 #soundToggle{top:5.6vh;right:5vw;background:#0a182489;backdrop-filter:blur(15px);border:1px solid #ffe7d050;color:white;padding:10px 17px;font-size:11px;border-radius:30px}
 #coverFoot{right:5vw;bottom:5vh;color:#fff0d2d4;font-size:10px}
+#displayPreset{position:absolute;right:calc(5vw + 132px);top:5.6vh;min-height:35px;padding:9px 16px;background:#0a1824b0;color:var(--paper);font:700 11px var(--mono);text-transform:uppercase;letter-spacing:1px;border:1px solid #ffe7d050;border-radius:30px}
+#displayPreset:hover,#soundToggle:hover{background:#173b44}
+#pop.displaySettings{width:min(420px,94vw)}
+#pop.displaySettings .modeRow{display:flex;text-align:left;justify-content:space-between;align-items:center;gap:15px;line-height:1.3;border:1px solid #9dbdb533;padding:13px 15px}
+#pop.displaySettings .modeRow[aria-pressed=true]{border-color:#72eace;background:#16453f;color:#abffdf}
+#pop.displaySettings .modeRow small{display:block;color:#e2edee;font-weight:400;line-height:1.39;margin-top:5px;white-space:normal}
+#pop.displaySettings .modeRow b{font-size:19px;min-width:1em}
+.coverControls{position:absolute;right:5vw;top:max(5.6vh,env(safe-area-inset-top));display:flex;gap:9px;align-items:center;white-space:nowrap}
+.coverControls :is(#displayPreset,#soundToggle){position:static;min-height:37px}
+@media(max-width:930px),(max-height:610px){
+ .coverControls{top:max(3vh,env(safe-area-inset-top));gap:6px}
+ .coverControls :is(#displayPreset,#soundToggle){font-size:10px;letter-spacing:.65px;padding:9px 11px}
+}
+@media(max-width:660px){
+ #edition[data-short]{font-size:0;letter-spacing:0}
+ #edition[data-short]::after{content:attr(data-short);font:700 10px var(--mono);letter-spacing:.48px}
+ .coverControls :is(#displayPreset,#soundToggle){font-size:10px;letter-spacing:.28px;padding:9px;min-height:40px}
+}
+@media(max-width:350px){.coverControls :is(#displayPreset,#soundToggle){padding-inline:7px;font-size:9px}}
+@media(max-height:415px){.coverControls{top:max(2vh,env(safe-area-inset-top))}}
+@media(max-height:540px){#pop.displaySettings .modeRow{padding-block:9px}#pop.displaySettings .modeRow small{margin-top:3px}}
 #wordmark{position:relative;display:inline-block;margin-bottom:min(10vh,7vw);transform:rotate(-4.5deg) skewX(-6deg);transform-origin:left}
 .titleCity{font-family:var(--display);font-weight:1000;font-size:min(11.65vw,17.6vh,180px);line-height:1;letter-spacing:-.027em;text-transform:uppercase;white-space:nowrap;color:#fff1cf;text-shadow:1px 3px #fa7e65,2px 6px #cf3556,4px 9px #40133390;transform-origin:left bottom;font-stretch:condensed}
 .titleStory{position:absolute;bottom:-.63em;right:3%;color:#ff9277;text-shadow:1px 3px 0 #632337,0 0 22px #ff483482;font:italic 600 min(7.6vw,12.5vh,125px)/1 "SignPainter","Brush Script MT","URW Chancery L",Georgia,serif;letter-spacing:-.043em;transform:rotate(-5deg);white-space:nowrap}
@@ -1099,6 +1120,12 @@ body.classroom #hud :is(#action,#ride,#river,#fishNow,#hop,#streetActions,#walle
 #pop.teaching h2,#pop.streetChat h2{margin-right:24px;font-weight:800;font-size:clamp(21px,2.6vw,29px)}
 #pop.teaching .stack,#pop.streetChat .stack{gap:10px}
 #pop .studyLine{display:flex;gap:5px;margin-bottom:6px}
+#studyPass{float:right;margin-inline-start:7px;color:var(--sea);white-space:nowrap;font:700 11px/1.4 var(--mono);font-variant-numeric:tabular-nums;letter-spacing:0}
+#pop:has(#studyPass) .caseKicker{font-size:11px;letter-spacing:.4px}
+@media(max-width:410px),(max-height:520px){
+ #pop:has(#studyPass) .caseKicker{letter-spacing:0;line-height:1.35}
+ #studyPass{font-size:10px}
+}
 .studyLine i{flex:1;background:#55717688;border-radius:3px;height:4px}
 .studyLine .focus{background:var(--orange)}
 .studyLine .done{background:var(--sea)}
@@ -1149,7 +1176,7 @@ body.classroom #hud :is(#action,#ride,#river,#fishNow,#hop,#streetActions,#walle
  #pop.teaching::backdrop,#pop.streetChat::backdrop{background:linear-gradient(0deg,#061421,#06142170 50%,transparent)}
  #pop .lineAudio{padding:10px}
  #pop .lineAudio b,#pop .answerBar button{font-size:15px}
- #pop .teaching h2{font-size:21px}
+ #pop.teaching h2{font-size:21px}
  #neighborCall{bottom:auto;top:24%;max-width:86vw;gap:4px 8px;font-size:13px}
  #neighborCall b{font-size:16px}
  #neighborCall i,#neighborCall small{font-size:10px}
@@ -2218,7 +2245,10 @@ THE SOFTWARE.
   <div id="saveStatus" role="status" hidden></div>
   <input type="file" accept=".json,application/json" hidden id="saveFile" onchange="readPass(this)">
  </div>
- <button id="soundToggle" onclick="soundToggle()">Sound on</button>
+ <div class="coverControls">
+  <button id="displayPreset" type="button" aria-haspopup="dialog" onclick="displaySettings()">Graphics</button>
+  <button id="soundToggle" onclick="soundToggle()">Sound on</button>
+ </div>
  <div id="coverFoot">A STORY FROM THE CENTRAL COAST</div>
 </section>
 <aside id="walkTalk" hidden aria-label="Vietnamese conversation"></aside>
@@ -2249,4 +2279,4 @@ THE SOFTWARE.
 <div id="cutBars"></div>
 <canvas id=world tabindex=0 aria-label="Ben May fishing village"></canvas>
 <div id=hud><div id=brand></div><div id=tools></div><button id=guide onclick="journal()"></button><div id=target></div><div id=shelves></div><div id=speed></div><button hidden id=river onclick="riverLaunch()">River boat</button><div id=streetActions><button hidden id=fishNow onclick="cast()">Fish here</button><div id=action></div><button id=ride onclick="mount()"></button><button hidden id=hop onpointerdown="event.preventDefault();hopInput()" onclick="if(!event.detail)hopInput()">JUMP</button></div><div id=dock></div><div id=keys><kbd>WASD</kbd> Move　 <kbd>Shift</kbd> Sprint　 Drag to look　 <kbd>E</kbd> Talk</div><div id=stick><i id=knob></i></div></div>
-<div id=streetText hidden aria-live=polite><b id=streetVN></b><span id=streetEN></span></div><dialog id=pop></dialog><div id=toast role=status></div><script src="assets/start-4bf8e7381d734ac82f.js" integrity="sha384-m8JpSShCVQNiLHnFm+u/2Eh+OJM359imxoOlCEsqLZxMj2NfixAITqIsfH6wUlw9" data-engine="assets/three-39b7647bad97019c94.js" data-engine-integrity="sha384-HLHG40J6e7DHPYAa4PXlGxPXMdeAMm21JTqHebCC3+Zl6TpoQVmqDZaN3EVyWYP/" data-game="assets/waterfront-5827d534c7ad7bcee3.js" data-game-integrity="sha384-tRPO7+NqRLpYys9wzA/hBSfBTBbPGT3gJzFohxIE5XtRnPRXgaJtP3MTJDJXzm0O" onerror="const d=document.getElementById('launch');d.className='fault';document.getElementById('launchNote').textContent='Download interrupted. Reconnect and reload to try again.';d.querySelector('button').hidden=false;d.showModal();d.querySelector('button').focus()"></script></body></html>
+<div id=streetText hidden aria-live=polite><b id=streetVN></b><span id=streetEN></span></div><dialog id=pop></dialog><div id=toast role=status></div><script src="assets/start-674e13f76fe06d1974.js" integrity="sha384-UeMUgLEOGAWHKb2BEbBbmsF81nFlmtSrOJI80+D6P/lkglmt0WSiNN3dNGq6IlJa" data-engine="assets/three-39b7647bad97019c94.js" data-engine-integrity="sha384-HLHG40J6e7DHPYAa4PXlGxPXMdeAMm21JTqHebCC3+Zl6TpoQVmqDZaN3EVyWYP/" data-game="assets/waterfront-318b27f66e87ce867f.js" data-game-integrity="sha384-I12mXpWDlSt+JMWstc5MO4eWSAIiPYZ3AFQ9OGOuoN7p3s22P1bfeT58YYg1JLkz" onerror="const d=document.getElementById('launch');d.className='fault';document.getElementById('launchNote').textContent='Download interrupted. Reconnect and reload to try again.';d.querySelector('button').hidden=false;d.showModal();d.querySelector('button').focus()"></script></body></html>

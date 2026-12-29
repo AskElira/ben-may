@@ -173,6 +173,9 @@ function suspendGraphics(e){
 function resumeGraphics(){
  if(quittingGame||!displaySuspended)return
  displaySuspended=false;sessionMeter.resumed++
+ if(ultraHD.on)ultraHD.reason='Graphics restarted. Cinema is active.'
+ ultraHD.limit=null;ultraHD.on=false
+ releaseStreetLens();daylightLens.blocked=true
  const screen=$('launch')
  if(screen.open)screen.close()
  screen.hidden=true
@@ -188,10 +191,119 @@ function resumeGraphics(){
  renderer.shadowMap.type=T.PCFSoftShadowMap
  if(!frame.ready){frame.ready=true;streetReady()}
  if(fitting)fitting.bgW=0
- if(photoMode)photoMode.dirty=true
+ if(photoMode){freeOptics(photoMode);photoMode.width=0;photoMode.dirty=true}
  lastMirror=-Infinity;lightSample.time=-1e4;streetTake.frame=-Infinity
  resize()
  message('Graphics restored. Your game is still here.')
+}
+
+// 4K is opt-in for this visit. Loading a save on a different computer must
+// never force an expensive graphics setting on that GPU. This also prevents
+// a crash / reload cycle on a device that advertised more than it can draw.
+const ultraHD={on:false,limit:null,reason:'',ms:0,slow:0,total:0}
+const renderPreset=()=>S.eco?'Performance':ultraHD.on?'4K':'Cinema'
+const ultraActive=()=>ultraHD.on&&!S.eco
+function supportsUltra(){
+ if(ultraHD.limit!==null)return ultraHD.limit>=3840
+ if(/iPhone|iPod|iPad|Android/.test(navigator.userAgent)||navigator.deviceMemory<=4||
+    navigator.maxTouchPoints>1&&matchMedia('(pointer: coarse)').matches)return false
+ try{
+  const gl=renderer.getContext()
+  if(!gl.getParameter||gl.isContextLost())return false
+  const viewport=gl.getParameter(gl.MAX_VIEWPORT_DIMS)
+  const limit=Math.min(gl.getParameter(gl.MAX_RENDERBUFFER_SIZE),gl.getParameter(gl.MAX_TEXTURE_SIZE),...viewport)
+  if(!Number.isFinite(limit))return false
+  ultraHD.limit=limit
+  return limit>=3840
+ }catch{return false}
+}
+function ultraDensity(w,h){
+ const big=Math.max(w,h,1),small=Math.max(1,Math.min(w,h))
+ // Preserve aspect, including on ultrawide monitors and rotated screens.
+ // A 16:9 viewport of at least 960 x 540 yields 3840 x 2160 exactly.
+ return Math.min(3840/big,2160/small,4)
+}
+function sizeStreetView(){
+ const w=Math.max(1,innerWidth),h=Math.max(1,innerHeight)
+ const apply=ratio=>{
+  // Setting pixel ratio and size separately can allocate a huge intermediate
+  // framebuffer when resizing a small window to fill a high-DPI display.
+  if(renderer.setDrawingBufferSize)renderer.setDrawingBufferSize(w,h,ratio)
+  else {renderer.setPixelRatio(ratio);renderer.setSize(w,h,false)}
+ }
+ if(ultraActive()){
+  try{
+   const d=ultraDensity(w,h)
+   apply(d+1e-9)
+   const gl=renderer.getContext()
+   if(!gl.isContextLost()&&(gl.drawingBufferWidth<canvas.width||gl.drawingBufferHeight<canvas.height))throw Error('Surface reduced')
+  }catch{
+   ultraHD.on=false;ultraHD.reason='This device limited the render size. Cinema is active.'
+   releaseStreetLens();apply(screenDensity())
+  }
+ }else apply(screenDensity())
+ const shadow=sunlight.shadow
+ const side=ultraActive()?(compactGPU?2560:3072):w<700?1024:compactGPU?1536:2048
+ if(shadow.mapSize.x!==side||S.eco&&shadow.map){
+  shadow.map?.dispose();shadow.map=null
+  shadow.mapSize.set(side,side);shadow.needsUpdate=true
+  shadow.bias=ultraActive()?-.00019:-.00028
+  shadow.normalBias=ultraActive()?.015:.024
+ }
+ cam.aspect=w/h;cam.updateProjectionMatrix()
+ const button=$('displayPreset')
+ if(button){
+  button.textContent=w<660?'Graphics':'Graphics · '+renderPreset()
+  button.setAttribute('aria-label','Graphics, currently '+screenReadout())
+ }
+ const line=$('drawingSize')
+ if(line)line.textContent=screenReadout()
+}
+function screenReadout(){return renderPreset()+'   /   '+canvas.width+' × '+canvas.height+' px'}
+function setStreetQuality(mode){
+ if(!['Performance','Cinema','4K'].includes(mode)||displaySuspended||locked)return
+ if(mode==='4K'&&!supportsUltra())return
+ const changed=renderPreset()!==mode
+ Object.assign(ultraHD,{on:mode==='4K',reason:'',ms:0,total:0,slow:0})
+ S.eco=mode==='Performance'
+ renderer.shadowMap.enabled=!S.eco
+ if(changed)releaseStreetLens()
+ resetPace();resetStreetLens();lastMirror=-Infinity;lastCull=null;lightSample.time=-1e4
+ sessionMeter.count=sessionMeter.last=0
+ resize()
+ save()
+}
+function chooseDisplay(mode){
+ setStreetQuality(mode)
+ displaySettings()
+ pop.querySelector('[aria-pressed=true]')?.focus({preventScroll:true})
+}
+function displaySettings(){
+ if(locked||displaySuspended)return
+ const choice=(mode,tip)=>'<button class="modeRow" type="button" aria-pressed="'+(mode===renderPreset())+
+  '" onclick="chooseDisplay(&quot;'+mode+'&quot;)"><span>'+mode+'<small>'+tip+'</small></span>'+
+  '<b aria-hidden="true">'+(mode===renderPreset()?'✓':'')+'</b></button>'
+ modal('Graphics','<div id="drawingSize" class="caseKicker" role="status">'+screenReadout()+'</div>'+
+  choice('Performance','Lighter shadows and automatic resolution for smoother play.')+
+  choice('Cinema','Detailed lighting, reflections and moving shadows.')+
+  (supportsUltra()?choice('4K','Up to 3840 × 2160. Sharper shadows and water. Best on a powerful computer.')+
+  '<small>4K lasts for this visit. The picture fits your screen. Cinema resumes if play becomes too slow.</small>':
+  '<small>4K needs a desktop graphics device that supports a 3840-pixel render surface.</small>')+
+  (ultraHD.reason?'<small role="status">'+ultraHD.reason+'</small>':'')+
+  btn(atTitle?'Back to title':'Back to controls',atTitle?'closePop()':'preferences()','gold'),'casefile displaySettings')
+}
+function checkUltraSpeed(ms){
+ if(!ultraActive()||ms<4||ms>1200||photoMode||!outdoor.visible||sceneStep||reel||fitting)return
+ const u=ultraHD
+ u.ms+=ms;u.total++
+ if(ms>62)u.slow++
+ if(u.ms<6650)return
+ const drop=u.slow>u.total*.56||u.ms>u.total*81
+ u.ms=u.slow=u.total=0
+ if(!drop)return
+ setStreetQuality('Cinema')
+ u.reason='4K was slowing play. Switched to Cinema.'
+ message(u.reason)
 }
 
 
