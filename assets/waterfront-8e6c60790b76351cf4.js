@@ -8133,6 +8133,10 @@ function streetCamera(dt){
  const b=cam.position,dx=b.x-S.x,dz=b.z-S.z
  const reach=Math.max(.2,Math.hypot(dx,dz)),ux=dx/reach,uz=dz/reach
  const focus=roadHeight(S.x,S.z)+(S.ride==='car'?1.04:1.29)
+ const px=S.ride?Math.sin(S.yaw)*drive:onFoot?.vx||0
+ const pz=S.ride?-Math.cos(S.yaw)*drive:onFoot?.vz||0
+ const forecast=.45
+ let safety=0
  const others=roadUsers.slice()
  const officer=h?.cop||offDuty
  if(officer?.body&&!signal)others.push({...officer,actor:patrolBike})
@@ -8146,20 +8150,35 @@ function streetCamera(dt){
   if(d>reach+2.96)continue
   const high=(car?1.65:r.empty?1.552:2.073)+roadHeight(r.x,r.z)
   const avoid=1-softStep(car?1.68:1.11,car?2.59:1.79,d)
+  safety=Math.max(safety,Math.max(0,high+.09-b.y)*(1-softStep(.62,1.26,d)))
   lift=Math.max(lift,Math.max(0,high+.32-b.y)*avoid)
   // A rider can block the player without touching the camera itself.
   // Project the head or roof onto the whole boom and frame above it.
   const x=r.x-S.x,z=r.z-S.z,behind=x*ux+z*uz
-  if(behind<.62||behind>reach+1.53)continue
-  const across=Math.abs(x*uz-z*ux)
+  const side=x*uz-z*ux
+  const vx=(r.vx||0)-px,vz=(r.vz||0)-pz
+  const along=vx*ux+vz*uz,cross=vx*uz-vz*ux
   const dot=Math.abs(r.body.c*ux+r.body.s*uz)
   const width=car?.93+.84*dot:.415+.133*dot
-  const cover=(1-softStep(width*.57,width+.416,across))*softStep(.62,1.14,behind)*(1-softStep(reach,reach+1.53,behind))
-  const portion=Math.max(.25,Math.min(1,(behind-(car?.62:.09))/reach))
-  const raise=Math.max(0,(high+.17-focus)/portion+focus-b.y)
-  lift=Math.max(lift,Math.min(raise,2.26)*cover)
+  // A scooter at 8 m/s can cross the whole line of sight between two
+  // strides. Ease above its predicted path before it covers the player.
+  // Closest approach catches a thin bike even between the fixed samples.
+  const t=Math.abs(cross)>.01?T.MathUtils.clamp(-side/cross,0,forecast):0
+  if(Math.abs(side+cross*t)>width+.416)continue
+  const moving=vx*vx+vz*vz>.09
+  for(let j=0;j<=(moving?6:0);j++){
+   const time=j===6?t:forecast*j/6,depth=behind+time*along
+   if(depth<.62||depth>reach+1.53)continue
+   const across=Math.abs(side+time*cross)
+   if(across>=width+.416)continue
+   const cover=(1-softStep(width*.57,width+.416,across))*softStep(.62,1.14,depth)*(1-softStep(reach,reach+1.53,depth))
+   const portion=Math.max(.25,Math.min(1,(depth-(car?.62:.09))/reach))
+   const raise=Math.max(0,(high+.17-focus)/portion+focus-b.y)
+   lift=Math.max(lift,Math.min(raise,2.26)*cover*(1-softStep(.055,forecast,time)))
+  }
  }
- c.raise=mixStep(c.raise,lift,damping(lift>c.raise?27:6.4,dt))
+ const delta=(lift-c.raise)*damping(lift>c.raise?13:5.1,dt)
+ c.raise=Math.max(safety,c.raise+T.MathUtils.clamp(delta,-2.25*dt,3.25*dt))
  if(c.raise>.005){
   const ratio=Math.atan2(b.y+c.raise-focus,reach)-Math.atan2(b.y-focus,reach)
   b.y+=c.raise
@@ -12674,7 +12693,7 @@ function bindControls(){
 
 // Only coarse timing and game state. No transcripts, audio, URLs, filenames,
 // free text, device identifiers or other localStorage values enter a report.
-const releaseId='3ce661597e00'
+const releaseId='5e2ed7345e55'
 const sessionMeter={intervals:new Float32Array(1800),count:0,last:0,lost:0,resumed:0,errors:0,mode:null}
 function watchFrame(t){
  const a=sessionMeter
