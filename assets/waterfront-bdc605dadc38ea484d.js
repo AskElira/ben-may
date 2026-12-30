@@ -37,125 +37,9 @@ function houseModel(level){
  return group
 }
 
-const units=`First hello
-Xin chào!|Hello!|Chào bạn!|Hi there!
-Bạn tên gì?|What's your name?|Mình tên là An.|I'm An.
-Bạn khỏe không?|How are you?|Mình khỏe, cảm ơn.|I'm well, thanks.
-Bạn đến từ đâu?|Where are you from?|Mình đến từ Mỹ.|I'm from the US.
-Bạn nói tiếng Việt không?|Do you speak Vietnamese?|Một chút thôi.|Only a little.
-Bạn hiểu không?|Do you understand?|Bạn nói lại được không?|Could you say that again?
-Bạn đi đâu đấy?|Where are you going?|Mình đi chợ.|I'm going to the market.
-Hẹn gặp lại nhé!|See you again!|Hẹn mai nhé!|See you tomorrow!
-
-At the café
-Bạn uống gì?|What would you like to drink?|Cho mình cà phê sữa đá.|An iced milk coffee, please.
-Bạn có muốn thêm đá không?|Do you want more ice?|Ít đá thôi nhé.|Just a little ice, please.
-Có đường không ạ?|With sugar?|Không đường ạ.|No sugar, please.
-Bạn dùng ở đây à?|Are you having it here?|Cho mình mang đi.|To go, please.
-Bạn gọi mấy ly?|How many drinks are you ordering?|Hai ly ạ.|Two, please.
-Bạn muốn ăn gì không?|Want something to eat?|Cho mình một cái bánh mì.|One bánh mì, please.
-Bạn cần gì nữa không?|Anything else?|Cho mình xin nước lọc.|Some water, please.
-Bạn thanh toán bằng gì?|How are you paying?|Mình trả tiền mặt.|I'll pay cash.
-
-Market morning
-Bạn mua gì đấy?|What are you buying?|Mình muốn mua xoài.|I want to buy mangoes.
-Xoài bao nhiêu một cân?|How much per kilo of mangoes?|Ba mươi nghìn một cân.|Thirty thousand per kilo.
-Bạn lấy bao nhiêu?|How much will you take?|Cho mình nửa cân.|Half a kilo, please.
-Bạn thích quả nào?|Which fruit do you like?|Mình thích quả này.|I like this one.
-Quả này chín chưa?|Is this one ripe yet?|Chưa, còn xanh.|No, it's still green.
-Đắt quá, bớt được không?|That's expensive. Can you lower it?|Hai mươi nghìn nhé.|How about twenty thousand?
-Bạn cần túi không?|Need a bag?|Thôi, mình có túi rồi.|No thanks, I have one.
-Tổng cộng bao nhiêu ạ?|How much altogether?|Năm mươi nghìn ạ.|Fifty thousand.
-
-Around the farm
-Bạn trồng gì vậy?|What are you growing?|Mình trồng cà rốt.|I'm growing carrots.
-Bạn có cần giúp không?|Need a hand?|Giúp mình tưới rau nhé.|Help me water the vegetables.
-Cái xô ở đâu?|Where's the bucket?|Ở cạnh cửa.|Next to the door.
-Hôm nay trời thế nào?|How's the weather today?|Trời nóng quá!|It's so hot!
-Trời sắp mưa à?|Is it about to rain?|Ừ, vào nhà thôi.|Yes, let's go inside.
-Bao giờ mình hái cà chua?|When shall we pick tomatoes?|Sáng mai nhé.|Tomorrow morning.
-Bạn làm xong chưa?|Are you finished yet?|Sắp xong rồi.|Almost done.
-Mình nghỉ một lát nhé?|Shall we take a short break?|Ừ, uống nước đi.|Yeah, have some water.
-
-Getting around
-Bạn muốn đi đâu?|Where do you want to go?|Cho mình đến phố cổ.|To the old quarter, please.
-Từ đây có xa không?|Is it far from here?|Đi bộ mất mười phút.|It's a ten-minute walk.
-Nhà vệ sinh ở đâu ạ?|Where's the restroom?|Đi thẳng rồi rẽ trái.|Go straight, then turn left.
-Rẽ phải ở đây à?|Turn right here?|Không, ở ngã tư tới.|No, at the next intersection.
-Mình gặp nhau ở đâu?|Where shall we meet?|Ở trước cổng chợ nhé.|In front of the market gate.
-Bạn đang ở đâu?|Where are you now?|Mình đang ở trên xe buýt.|I'm on the bus.
-Bạn xuống ở đâu?|Where are you getting off?|Cho mình xuống ở đây ạ.|Let me off here, please.
-Bạn tìm thấy chưa?|Have you found it yet?|Mình bị lạc rồi.|I'm lost.
-
-Dinner together
-Bạn ăn cơm chưa?|Have you eaten yet?|Chưa, mình đói quá.|No, I'm so hungry.
-Mình ăn gì bây giờ?|What shall we eat now?|Đi ăn phở nhé?|Shall we go for phở?
-Bạn ăn cay được không?|Can you handle spicy food?|Đừng cho ớt nhé.|Please leave out the chili.
-Bạn có dị ứng gì không?|Any allergies?|Mình bị dị ứng với lạc.|I'm allergic to peanuts.
-Bạn ăn thịt không?|Do you eat meat?|Mình ăn chay.|I'm vegetarian.
-Món này thế nào?|How's this dish?|Ngon lắm, nhưng hơi mặn.|Delicious, but a little salty.
-Ăn thêm chút nữa nhé?|How about a little more?|Mình no rồi, cảm ơn.|I'm full, thanks.
-Để mình trả nhé?|Shall I pay?|Mình chia đôi đi.|Let's split it.
-
-Making plans
-Cuối tuần bạn có rảnh không?|Are you free this weekend?|Chiều thứ bảy mình rảnh.|I'm free Saturday afternoon.
-Bạn thích làm gì lúc rảnh?|What do you like doing in your free time?|Mình thích đi dạo bên hồ.|I like walking by the lake.
-Mấy giờ mình đi?|What time shall we leave?|Khoảng bốn giờ rưỡi nhé.|Around four thirty.
-Bạn đi cùng ai?|Who are you going with?|Mình đi với một người bạn.|I'm going with a friend.
-Mình rủ thêm bạn được không?|Can I invite more friends?|Càng đông càng vui!|The more the merrier!
-Nếu trời mưa thì sao?|What if it rains?|Thì mình đi xem phim.|Then let's see a movie.
-Bạn đến chưa?|Are you here yet?|Mình sẽ đến muộn một chút.|I'll be a little late.
-Mai gặp được không?|Can we meet tomorrow?|Hay là để tuần sau nhé?|How about next week instead?
-
-When things go wrong
-Có chuyện gì vậy?|What's wrong?|Mình để quên điện thoại trên xe.|I left my phone in the car.
-Bạn nhớ biển số xe không?|Do you remember the license plate?|Mình không nhớ rõ lắm.|I don't remember very clearly.
-Bạn cần mình làm gì?|What do you need me to do?|Cho mình mượn điện thoại một lát được không?|Could I borrow your phone for a moment?
-Bạn nghe rõ không?|Can you hear me clearly?|Ở đây ồn quá, mình nghe không rõ.|It's too noisy here to hear clearly.
-Ý bạn là gì?|What do you mean?|Để mình nói cách khác nhé.|Let me put it another way.
-Bạn có chắc không?|Are you sure?|Có lẽ mình nhầm rồi.|I may have been mistaken.
-Máy lạnh vẫn chưa chạy à?|Is the AC still not working?|Mình bật rồi mà vẫn nóng.|I turned it on but it's still hot.
-Mình đổi phòng cho bạn nhé?|Shall I change your room?|Nếu được thì tốt quá.|That would be great if possible.
-
-Telling stories
-Hôm qua bạn làm gì?|What did you do yesterday?|Mình về quê thăm ông bà.|I went back to my hometown to visit my grandparents.
-Bạn đi từ lúc nào?|When did you set off?|Mình đi từ lúc trời còn tối.|I left while it was still dark.
-Sao bạn về muộn thế?|Why did you get back so late?|Vì đường đông hơn mình tưởng.|Traffic was heavier than I expected.
-Lúc nhỏ bạn sống ở đâu?|Where did you live as a child?|Hồi nhỏ mình sống ở gần biển.|I lived near the sea as a kid.
-Bạn còn nhớ lần đầu mình gặp nhau không?|Remember the first time we met?|Nhớ chứ, hôm đó mưa to lắm.|Of course, it poured that day.
-Rồi chuyện gì xảy ra?|What happened next?|Đúng lúc đó thì xe bị hỏng.|Just then the vehicle broke down.
-Cuối cùng bạn làm thế nào?|What did you do in the end?|May mà có người đi ngang qua giúp.|Luckily someone passing by helped.
-Bạn đã từng đến Huế chưa?|Have you ever been to Huế?|Mình đến đó hai lần rồi.|I've been there twice.
-
-Opinions & feelings
-Bạn thấy sống ở đây thế nào?|How do you find living here?|Đi lại tiện nhưng tiền nhà hơi cao.|Getting around is easy but rent is a bit high.
-Bạn thích thành phố hay nông thôn hơn?|Do you prefer the city or countryside?|Mình thích nơi nào yên tĩnh hơn.|I prefer somewhere quieter.
-Theo bạn thì sao?|What's your take?|Theo mình, mình nên thử trước đã.|I think we should try it first.
-Bạn có đồng ý không?|Do you agree?|Mình hiểu ý bạn nhưng mình nghĩ khác.|I see your point but I think differently.
-Sao trông bạn có vẻ lo thế?|Why do you look worried?|Mình sợ không kịp giờ.|I'm afraid I won't make it on time.
-Bạn đang giận mình à?|Are you angry with me?|Không, mình chỉ hơi mệt thôi.|No, I'm just a bit tired.
-Có gì vui mà bạn cười thế?|What's making you smile?|Mình vừa nhận được tin tốt.|I just got some good news.
-Bạn có muốn nói chuyện không?|Want to talk?|Cảm ơn bạn đã lắng nghe mình.|Thanks for hearing me out.
-
-Negotiating
-Bạn có thể giao hàng sớm hơn không?|Could you deliver sooner?|Nếu đặt hôm nay thì mai mình giao được.|If you order today I can deliver tomorrow.
-Giá này đã bao gồm phí giao hàng chưa?|Does that price include delivery?|Chưa, nhưng mua nhiều thì được miễn phí.|No, but delivery is free for large orders.
-Mua bao nhiêu thì được giảm giá?|How much do I need to buy for a discount?|Từ năm cân trở lên mình giảm mười phần trăm.|Five kilos or more gets ten percent off.
-Nếu hàng bị hỏng thì sao?|What if the goods are damaged?|Cứ gọi cho mình, mình sẽ đổi ngay.|Just call me and I'll replace them right away.
-Bạn có cách nào khác không?|Do you have another option?|Hay là mỗi bên chịu một nửa chi phí?|What if each side covers half the cost?
-Bạn quyết định được chưa?|Have you decided yet?|Cho mình thêm chút thời gian suy nghĩ nhé.|Give me a bit more time to think.
-Mình thống nhất như vậy nhé?|So are we agreed?|Được, miễn là giao đúng hẹn.|Yes, provided it arrives on time.
-Bạn xác nhận lại giúp mình được không?|Could you confirm that for me?|Để mình kiểm tra rồi gọi lại cho bạn.|Let me check and call you back.
-
-Deeper conversations
-Nếu được chọn lại, bạn sẽ làm gì khác?|If you could choose again what would you do differently?|Mình ước gì hồi đó mình kiên nhẫn hơn.|I wish I'd been more patient back then.
-Điều gì khiến bạn thay đổi ý định?|What made you change your mind?|Càng tìm hiểu mình càng thấy có lý.|The more I learned the more it made sense.
-Bạn làm thế nào để giữ động lực?|How do you stay motivated?|Mỗi khi thấy nản mình lại nhớ lý do mình bắt đầu.|Whenever I feel discouraged I remember why I started.
-Có đáng để thử không?|Is it worth trying?|Dù kết quả thế nào thì mình cũng học được điều gì đó.|Whatever happens I'll learn something.
-Nếu là mình thì bạn sẽ làm gì?|What would you do in my position?|Có lẽ mình sẽ hỏi ý kiến người có kinh nghiệm trước.|I'd probably ask someone experienced first.
-Bạn nghĩ mình nên nói thẳng không?|Do you think I should be direct?|Quan trọng là nói sao cho người ta không thấy bị trách.|What matters is saying it without making them feel blamed.
-Bạn mong điều gì nhất trong năm tới?|What do you most hope for next year?|Mình chỉ mong có nhiều thời gian hơn cho gia đình.|I just hope to have more time for family.
-Theo bạn, thế nào là hạnh phúc?|What does happiness mean to you?|Với mình, được làm điều mình thích đã là hạnh phúc rồi.|For me getting to do what I love is happiness enough.`.split('\n\n').map(x=>x.split('\n'));
+const courseBook={"format":"benmay-course-1","stages":[{"title":"First words","goal":"Greet a neighbor, give your name, order and pay.","units":[{"name":"First hello","days":[{"title":"Hello, neighbor","host":"port","scene":"You’re meeting a new neighbor. Say hello and introduce yourself.","returnVisit":["shop","Vy is writing a label for a new shirt. The two of you have never met."],"classes":[{"goal":"Say hi to a friend","ask":["Xin chào!","Hello!"],"reply":["Chào bạn!","Hi there!"],"alsoAsk":["Chào cậu!","Hi, friend!"],"alsoReply":["Xin chào!","Hello!"],"words":[["Xin chào","hello"],["bạn","you, friend"]],"note":"Xin chào works in most situations. Bạn and cậu both mean “you” when friends greet each other.","title":"Say hello","practice":[["Chào cô!","Hello, teacher!","Cô is how you address your teacher."],["bạn","friend / you","You can use this word for a friend your age."],["Tạm biệt!","Goodbye!","You’re leaving class."]]},{"goal":"Give your name","ask":["Bạn tên gì?","What's your name?"],"reply":["Mình tên là An.","I'm An."],"alsoAsk":["Tên bạn là gì?","What’s your name?"],"alsoReply":["Mình là An.","I’m An."],"words":[["tên","name"],["mình","I, me"]],"note":"Tên means name. Say mình tên là and add your own name. An is the example here.","title":"Say your name","practice":[["tên","name","Look for this word when someone introduces themselves."],["Mình tên là Mai.","My name is Mai.","Mai introduces herself."],["mình","I / me","In this reply you’re talking about yourself."]]}]},{"title":"How are you?","host":"friend","scene":"You’re doing well. For this visit, imagine you’re from the US.","returnVisit":["port","A boat from overseas has just tied up. Imagine you are one of the visitors."],"classes":[{"goal":"Tell a friend you’re well","ask":["Bạn khỏe không?","How are you?"],"reply":["Mình khỏe, cảm ơn.","I'm well, thanks."],"alsoAsk":["Bạn có khỏe không?","Are you well?"],"alsoReply":["Mình vẫn khỏe.","I’m doing fine."],"words":[["khỏe","well"],["cảm ơn","thank you"]],"note":"Khỏe means well. Không at the end makes this a yes or no question.","title":"Say how you feel","practice":[["khỏe","well / healthy","Think of how you feel."],["Cảm ơn!","Thank you!","Someone held the door for you."],["Mình khỏe.","I’m well.","Answer a friend asking about your health."]]},{"goal":"Say where you’re from","ask":["Bạn đến từ đâu?","Where are you from?"],"reply":["Mình đến từ Mỹ.","I'm from the US."],"alsoAsk":["Bạn từ đâu đến?","Where are you from?"],"alsoReply":["Mình đến từ Việt Nam.","I’m from Vietnam."],"words":[["từ đâu","from where"],["đến từ","come from"]],"note":"Từ means from. Pick a place to practice.","title":"Where you’re from","practice":[["từ","from","This word comes just before the place."],["ở đâu","where","Listen for đâu when people ask about a place."],["Việt Nam","Vietnam","The country you’re exploring."]],"accepted":["Mình là người Mỹ.","Tôi đến từ Mỹ."]}]},{"title":"A little Vietnamese","host":"post","scene":"You’re just starting Vietnamese and need a slower conversation.","returnVisit":["friend","The radio crackles. A friend wants to know if you caught the announcement."],"classes":[{"goal":"Say you speak a little","ask":["Bạn nói tiếng Việt không?","Do you speak Vietnamese?"],"reply":["Một chút thôi.","Only a little."],"alsoAsk":["Bạn biết tiếng Việt không?","Do you know Vietnamese?"],"alsoReply":["Mình biết một chút.","I know a little."],"words":[["tiếng Việt","Vietnamese"],["một chút","a little"]],"note":"Một chút is a little. Thôi here adds the sense of only.","title":"A little Vietnamese","practice":[["tiếng Việt","Vietnamese","The language you’re learning."],["một chút","a little","More than nothing, less than a lot."],["nói","speak","What you do in a conversation."]]},{"goal":"Ask for a repeat","ask":["Bạn hiểu không?","Do you understand?"],"reply":["Bạn nói lại được không?","Could you say that again?"],"alsoAsk":["Bạn hiểu chưa?","Do you understand yet?"],"alsoReply":["Nói lại giúp mình nhé.","Please say it again."],"words":[["hiểu","understand"],["nói lại","say again"]],"note":"Nói lại means say it again. Được không turns it into a request.","title":"Ask for a repeat","practice":[["hiểu","understand","When a sentence makes sense to you."],["nói lại","say it again","Lại adds the idea of repetition."],["được không?","could you?","Put this at the end of a request."]]}]},{"title":"See you tomorrow","host":"market","scene":"You’re heading to the market. You’ll see each other again tomorrow.","returnVisit":["home","You run into your neighbor as you leave the house with an empty basket."],"classes":[{"goal":"Tell a friend you’re going to the market","ask":["Bạn đi đâu đấy?","Where are you going?"],"reply":["Mình đi chợ.","I'm going to the market."],"alsoAsk":["Bạn đi đâu vậy?","Where are you headed?"],"alsoReply":["Mình đi chợ đây.","I’m off to the market."],"words":[["đi đâu","go where"],["đi chợ","go to the market"]],"note":"Đi means go. Đi chợ means go to the market.","title":"Go to the market","practice":[["đi","go","You’re on the move."],["chợ","market","A place to buy fruit."],["đi chợ","go to the market","You’re off to shop for food."]]},{"goal":"Say you’ll meet tomorrow","ask":["Hẹn gặp lại nhé!","See you again!"],"reply":["Hẹn mai nhé!","See you tomorrow!"],"alsoAsk":["Hẹn gặp lại!","See you again!"],"alsoReply":["Mai gặp nhé!","See you tomorrow!"],"words":[["gặp lại","meet again"],["mai","tomorrow"]],"note":"Hẹn gặp lại means see you again. Mai makes it tomorrow.","title":"Say goodbye","practice":[["mai","tomorrow","The day after today."],["gặp lại","meet again","You plan to meet another time."],["Tạm biệt!","Goodbye!","A short farewell."]]}]}],"challenge":{"cue":0,"brief":"A new neighbor waves. Greet them, use a practice name and say goodbye.","checks":["Greeted the neighbor","Gave a name","Said goodbye"]}},{"name":"At the café","days":[{"title":"An iced coffee","host":"cafe","scene":"You want an iced milk coffee with very little ice.","returnVisit":["cook","The noodle counter is trying a new drinks menu."],"classes":[{"goal":"Order an iced milk coffee","ask":["Bạn uống gì?","What would you like to drink?"],"reply":["Cho mình cà phê sữa đá.","An iced milk coffee, please."],"alsoAsk":["Bạn muốn uống gì?","What would you like to drink?"],"alsoReply":["Một cà phê sữa đá ạ.","One iced milk coffee, please."],"words":[["uống","drink"],["sữa đá","milk and ice"]],"note":"Cà phê is coffee, sữa is milk and đá is ice. Put them together to order.","title":"Order iced coffee","practice":[["cà phê","coffee","A drink made from roasted beans."],["sữa","milk","It makes your coffee creamy."],["đá","ice","It melts in your drink."]],"accepted":["Cho tôi một ly cà phê sữa đá.","Cho em một ly cà phê sữa đá ạ.","Cho mình một cà phê sữa đá nhé.","Mình muốn uống cà phê sữa đá.","Cà phê sữa đá ạ."]},{"goal":"Ask for less ice","ask":["Bạn có muốn thêm đá không?","Do you want more ice?"],"reply":["Ít đá thôi nhé.","Just a little ice, please."],"alsoAsk":["Bạn muốn nhiều đá không?","Do you want a lot of ice?"],"alsoReply":["Cho mình ít đá nhé.","A little ice, please."],"words":[["thêm đá","more ice"],["ít đá","less ice"]],"note":"Ít đá asks for less ice. Nhé gives this request a friendly ending.","title":"Choose less ice","practice":[["ít","a little / not much","You want a smaller amount."],["thêm đá","more ice","You want extra cubes."],["ít đá","less ice","Keep your drink cool with fewer cubes."]]}]},{"title":"Coffee to go","host":"cafe","scene":"You’re taking a drink away, without sugar.","returnVisit":["friend","A friend is collecting orders before heading to the café."],"classes":[{"goal":"Order without sugar","ask":["Có đường không ạ?","With sugar?"],"reply":["Không đường ạ.","No sugar, please."],"alsoAsk":["Bạn có dùng đường không?","Would you like sugar?"],"alsoReply":["Cho mình không đường nhé.","No sugar for me, please."],"words":[["đường","sugar"],["không đường","no sugar"]],"note":"Không đường means without sugar. A final ạ makes an answer polite.","title":"Skip the sugar","practice":[["đường","sugar","It makes your coffee sweeter."],["không đường","no sugar","Keep it unsweetened."],["Có.","Yes.","Answer a yes or no question positively."]]},{"goal":"Order to go","ask":["Bạn dùng ở đây à?","Are you having it here?"],"reply":["Cho mình mang đi.","To go, please."],"alsoAsk":["Bạn dùng ở đây hay mang đi?","For here or to go?"],"alsoReply":["Mang đi ạ.","To go, please."],"words":[["ở đây","here"],["mang đi","to go"]],"note":"Ở đây means here. Mang đi is the phrase for takeaway.","title":"Order to go","practice":[["ở đây","here","You’re staying in the café."],["mang đi","take away","You’re leaving with your drink."],["dùng","have / use","At a café this can mean to have a drink or a meal."]],"accepted":["Cho tôi mang đi.","Cho em mang đi ạ.","Mình mang đi nhé."]}]},{"title":"Order for two","host":"cafe","scene":"Order two drinks and one bánh mì.","returnVisit":["store","You and a friend are packing lunch for the boat."],"classes":[{"goal":"Order two drinks","ask":["Bạn gọi mấy ly?","How many drinks are you ordering?"],"reply":["Hai ly ạ.","Two, please."],"alsoAsk":["Bạn lấy mấy ly?","How many glasses would you like?"],"alsoReply":["Cho mình hai ly.","Two glasses for me, please."],"words":[["mấy ly","how many cups"],["hai ly","two cups"]],"note":"Mấy asks how many. Ly is the word for a glass or cup here.","title":"Order two cups","practice":[["một ly","one glass","One drink for you."],["hai ly","two glasses","One each for you and a friend."],["mấy","how many","You’re asking about a number."]]},{"goal":"Order one bánh mì","ask":["Bạn muốn ăn gì không?","Want something to eat?"],"reply":["Cho mình một cái bánh mì.","One bánh mì, please."],"alsoAsk":["Bạn ăn gì không?","Would you like to eat something?"],"alsoReply":["Một ổ bánh mì ạ.","One bánh mì, please."],"words":[["ăn","eat"],["bánh mì","bread, sandwich"]],"note":"Một cái counts one item. Bánh mì can mean bread or a filled baguette.","title":"Order bánh mì","practice":[["ăn","eat","What you do at lunch."],["một cái","one item","A way to count a single object."],["bánh mì","bread / sandwich","A baguette, often served with a filling."]]}]},{"title":"Water and the bill","host":"store","scene":"You need water and only have cash.","returnVisit":["cafe","The evening shift is closing the till."],"classes":[{"goal":"Ask for drinking water","ask":["Bạn cần gì nữa không?","Anything else?"],"reply":["Cho mình xin nước lọc.","Some water, please."],"alsoAsk":["Bạn cần thêm gì không?","Do you need anything else?"],"alsoReply":["Cho mình một ly nước lọc nhé.","One glass of water, please."],"words":[["cần","need"],["nước lọc","drinking water"]],"note":"Cho mình xin is a polite way to ask for something. Nước lọc is drinking water.","accepted":["Một ly nước lọc ạ.","Cho em xin nước lọc ạ."]},{"goal":"Pay in cash","ask":["Bạn thanh toán bằng gì?","How are you paying?"],"reply":["Mình trả tiền mặt.","I'll pay cash."],"alsoAsk":["Bạn trả bằng gì ạ?","How would you like to pay?"],"alsoReply":["Mình thanh toán bằng tiền mặt.","I’ll pay in cash."],"words":[["thanh toán","pay"],["tiền mặt","cash"]],"note":"Tiền mặt means cash. Listen for bằng when someone asks how you will pay."}]}],"challenge":{"cue":0,"brief":"You’re at a café. Order a drink for the walk home. Decide how much ice and sugar you want.","checks":["Named a drink","Asked for ice or sugar the way I like it","Said it was to go"]}}]},{"title":"Around town","goal":"Shop, find your way and explain what you need.","units":[{"name":"Market morning","days":[{"title":"A kilo of mangoes","host":"market","scene":"You’re at the mango stall. A kilo costs 30,000 đồng.","returnVisit":["orchard","The growers are loading fruit for tomorrow’s stalls."],"classes":[{"goal":"Ask to buy mangoes","ask":["Bạn mua gì đấy?","What are you buying?"],"reply":["Mình muốn mua xoài.","I want to buy mangoes."],"alsoAsk":["Bạn muốn mua gì?","What would you like to buy?"],"alsoReply":["Cho mình mua ít xoài.","I’d like some mangoes."],"words":[["mua","buy"],["xoài","mango"]],"note":"Mua means buy. Add muốn before it to say you want to buy."},{"goal":"Quote 30,000 đồng per kilo","ask":["Xoài bao nhiêu một cân?","How much per kilo of mangoes?"],"reply":["Ba mươi nghìn một cân.","Thirty thousand per kilo."],"alsoAsk":["Một ký xoài giá bao nhiêu?","What’s the price of a kilogram of mangoes?"],"alsoReply":["Một ký ba mươi nghìn.","A kilo is thirty thousand."],"words":[["bao nhiêu","how much"],["một cân","a kilogram"]],"note":"Bao nhiêu asks how much. Một cân is one kilogram at this stall."}]},{"title":"Picking fruit","host":"market","scene":"Pick your favorite fruit and ask for half a kilo.","returnVisit":["shop","Someone is sharing a box of fruit from home."],"classes":[{"goal":"Ask for half a kilo","ask":["Bạn lấy bao nhiêu?","How much will you take?"],"reply":["Cho mình nửa cân.","Half a kilo, please."],"alsoAsk":["Bạn mua mấy ký?","How many kilos do you want?"],"alsoReply":["Nửa ký thôi ạ.","Just half a kilo, please."],"words":[["lấy","take"],["nửa cân","half a kilogram"]],"note":"Nửa means half. Try saying nửa cân as one group."},{"goal":"Choose this fruit","ask":["Bạn thích quả nào?","Which fruit do you like?"],"reply":["Mình thích quả này.","I like this one."],"alsoAsk":["Bạn chọn trái nào?","Which fruit will you choose?"],"alsoReply":["Mình lấy quả này.","I’ll take this one."],"words":[["quả nào","which fruit"],["quả này","this fruit"]],"note":"Quả counts fruit. Này comes after the noun and means this."}]},{"title":"Ripe or green?","host":"market","scene":"The fruit is still green. Try to agree on 20,000 đồng.","returnVisit":["store","One basket of mangoes has been on the shelf all week."],"classes":[{"goal":"Say it’s still green","ask":["Quả này chín chưa?","Is this one ripe yet?"],"reply":["Chưa, còn xanh.","No, it's still green."],"alsoAsk":["Trái này chín rồi à?","Is this fruit ripe now?"],"alsoReply":["Chưa chín đâu.","It’s not ripe yet."],"words":[["chín","ripe"],["còn xanh","still unripe"]],"note":"Chín means ripe here. A question ending in chưa asks whether something has happened yet."},{"goal":"Offer 20,000 đồng","ask":["Đắt quá, bớt được không?","That's expensive. Can you lower it?"],"reply":["Hai mươi nghìn nhé.","How about twenty thousand?"],"alsoAsk":["Giảm giá một chút được không?","Could you lower the price a bit?"],"alsoReply":["Hai mươi nghìn được không?","Would twenty thousand work?"],"words":[["đắt quá","too expensive"],["hai mươi","twenty"]],"note":"Đắt quá means too expensive. Bớt asks for a reduction."}]},{"title":"Check the total","host":"store","scene":"You brought a bag. Check a total of 50,000 đồng.","returnVisit":["market","You are helping at a stall when the next customer arrives."],"classes":[{"goal":"Decline a bag because you have one","ask":["Bạn cần túi không?","Need a bag?"],"reply":["Thôi, mình có túi rồi.","No thanks, I have one."],"alsoAsk":["Mình lấy túi cho bạn nhé?","Shall I get you a bag?"],"alsoReply":["Không cần đâu, mình có túi rồi.","No need, I’ve got a bag."],"words":[["túi","bag"],["có túi rồi","already have a bag"]],"note":"Có túi rồi means you already have a bag. Thôi politely declines the offer."},{"goal":"Give a 50,000 đồng total","ask":["Tổng cộng bao nhiêu ạ?","How much altogether?"],"reply":["Năm mươi nghìn ạ.","Fifty thousand."],"alsoAsk":["Tất cả hết bao nhiêu?","How much is it all?"],"alsoReply":["Tổng cộng là năm mươi nghìn.","The total is fifty thousand."],"words":[["tổng cộng","in total"],["nghìn","thousand"]],"note":"Tổng cộng means in total. Nghìn means thousand."}]}],"challenge":{"cue":0,"brief":"Buy fruit for a picnic. Choose your own quantity and tell the seller you already have a bag.","checks":["Named the fruit","Asked for a quantity","Declined a bag politely"]}},{"name":"Around the farm","days":[{"title":"Help in the garden","host":"orchard","scene":"Your carrot patch needs water. A neighbor can help.","returnVisit":["home","Your neighbor sees the first green shoots on the windowsill."],"classes":[{"goal":"Say you’re growing carrots","ask":["Bạn trồng gì vậy?","What are you growing?"],"reply":["Mình trồng cà rốt.","I'm growing carrots."],"alsoAsk":["Vườn bạn trồng gì?","What do you grow in your garden?"],"alsoReply":["Mình đang trồng cà rốt.","I’m planting carrots."],"words":[["trồng","grow, plant"],["cà rốt","carrots"]],"note":"Trồng is to plant or grow. Gì asks what."},{"goal":"Ask for help watering vegetables","ask":["Bạn có cần giúp không?","Need a hand?"],"reply":["Giúp mình tưới rau nhé.","Help me water the vegetables."],"alsoAsk":["Mình giúp gì được không?","Can I help with anything?"],"alsoReply":["Bạn tưới rau giúp mình được không?","Could you water the vegetables for me?"],"words":[["giúp","help"],["tưới rau","water vegetables"]],"note":"Giúp mình means help me. Tưới rau is to water the vegetables."}]},{"title":"Find the bucket","host":"orchard","scene":"It’s a hot day in the garden. You left the bucket by the door.","returnVisit":["cook","Everyone is getting ready to wash down the hot kitchen."],"classes":[{"goal":"Locate the bucket by the door","ask":["Cái xô ở đâu?","Where's the bucket?"],"reply":["Ở cạnh cửa.","Next to the door."],"alsoAsk":["Bạn để xô ở đâu?","Where did you leave the bucket?"],"alsoReply":["Mình để cạnh cửa.","I left it by the door."],"words":[["cái xô","the bucket"],["cửa","door"]],"note":"Ở đâu asks where. Cạnh cửa is next to the door."},{"goal":"Say it’s very hot","ask":["Hôm nay trời thế nào?","How's the weather today?"],"reply":["Trời nóng quá!","It's so hot!"],"alsoAsk":["Hôm nay thời tiết ra sao?","What’s the weather like today?"],"alsoReply":["Hôm nay nóng lắm.","It’s really hot today."],"words":[["hôm nay","today"],["nóng quá","so hot"]],"note":"Trời is the word to listen for when people talk about weather. Nóng means hot."}]},{"title":"Before the rain","host":"orchard","scene":"Rain is coming. The tomatoes can wait until tomorrow morning.","returnVisit":["friend","Clouds gather over the little garden by the beach."],"classes":[{"goal":"Agree to go indoors before the rain","ask":["Trời sắp mưa à?","Is it about to rain?"],"reply":["Ừ, vào nhà thôi.","Yes, let's go inside."],"alsoAsk":["Trời sắp mưa phải không?","It’s about to rain, isn’t it?"],"alsoReply":["Ừ, mình vào nhà nhé.","Yes, let’s go inside."],"words":[["sắp mưa","about to rain"],["vào nhà","go inside"]],"note":"Sắp means about to. Vào nhà means go inside."},{"goal":"Pick tomatoes tomorrow morning","ask":["Bao giờ mình hái cà chua?","When shall we pick tomatoes?"],"reply":["Sáng mai nhé.","Tomorrow morning."],"alsoAsk":["Khi nào mình hái cà chua?","When are we picking the tomatoes?"],"alsoReply":["Để sáng mai mình hái.","Let’s pick them tomorrow morning."],"words":[["bao giờ","when"],["sáng mai","tomorrow morning"]],"note":"Bao giờ asks when. Sáng mai means tomorrow morning."}]},{"title":"Time for a break","host":"orchard","scene":"You’re nearly done in the garden. A water break sounds good.","returnVisit":["port","You have one last knot to tie before the boat leaves."],"classes":[{"goal":"Say you’re nearly finished","ask":["Bạn làm xong chưa?","Are you finished yet?"],"reply":["Sắp xong rồi.","Almost done."],"alsoAsk":["Công việc xong chưa?","Is the work done yet?"],"alsoReply":["Mình làm gần xong rồi.","I’m almost finished."],"words":[["xong chưa","finished yet"],["sắp xong","almost done"]],"note":"Xong means finished. Sắp xong is almost done."},{"goal":"Agree to stop for water","ask":["Mình nghỉ một lát nhé?","Shall we take a short break?"],"reply":["Ừ, uống nước đi.","Yeah, have some water."],"alsoAsk":["Nghỉ một chút không?","Want a little break?"],"alsoReply":["Ừ, mình nghỉ uống nước nhé.","Yes, let’s stop for water."],"words":[["một lát","a moment"],["uống nước","drink water"]],"note":"Một lát is a short while. Đi after a suggestion can be an invitation to act."}]}],"challenge":{"cue":6,"brief":"Your friend wants a break. There are still vegetables to water and dark clouds on the horizon.","checks":["Said what was left to do","Asked for help","Suggested when to stop"]}},{"name":"Getting around","days":[{"title":"Old Quarter bound","host":"motor","scene":"You’re heading to the Old Quarter, a ten-minute walk away.","returnVisit":["east","A visitor has unfolded a map upside down."],"classes":[{"goal":"Get a ride to the Old Quarter","ask":["Bạn muốn đi đâu?","Where do you want to go?"],"reply":["Cho mình đến phố cổ.","To the old quarter, please."],"alsoAsk":["Bạn đi đến đâu?","Where are you headed?"],"alsoReply":["Chở mình đến phố cổ nhé.","Please take me to the old quarter."],"words":[["muốn","want"],["phố cổ","old town"]],"note":"Đến means to arrive or go to a place. Phố cổ is the old quarter."},{"goal":"Explain it’s ten minutes on foot","ask":["Từ đây có xa không?","Is it far from here?"],"reply":["Đi bộ mất mười phút.","It's a ten-minute walk."],"alsoAsk":["Đi bộ đến đó mất bao lâu?","How long does it take to walk there?"],"alsoReply":["Đi bộ khoảng mười phút.","About ten minutes on foot."],"words":[["có xa","is it far"],["đi bộ","walk"]],"note":"Xa means far. Mất mười phút tells you it takes ten minutes."}]},{"title":"Left at the corner","host":"post","scene":"Give directions. First turn left, then right at the next crossing.","returnVisit":["market","Someone in the queue needs directions."],"classes":[{"goal":"Give directions straight and then left","ask":["Nhà vệ sinh ở đâu ạ?","Where's the restroom?"],"reply":["Đi thẳng rồi rẽ trái.","Go straight, then turn left."],"alsoAsk":["Chỉ giúp mình đường đến nhà vệ sinh được không?","Could you direct me to the restroom?"],"alsoReply":["Bạn cứ đi thẳng rồi rẽ bên trái.","Keep going straight and then turn left."],"words":[["nhà vệ sinh","restroom"],["rẽ trái","turn left"]],"note":"Đi thẳng is go straight. Rẽ trái means turn left.","accepted":["Đi thẳng rồi quẹo trái.","Bạn đi thẳng rồi rẽ trái nhé."]},{"goal":"Correct the turn to the next crossing","ask":["Rẽ phải ở đây à?","Turn right here?"],"reply":["Không, ở ngã tư tới.","No, at the next intersection."],"alsoAsk":["Mình rẽ phải luôn nhé?","Should we turn right now?"],"alsoReply":["Chưa, đến ngã tư sau mới rẽ.","Not yet, turn at the next intersection."],"words":[["rẽ phải","turn right"],["ngã tư","intersection"]],"note":"Rẽ phải is turn right. Ngã tư is a crossroads."}]},{"title":"Meet at the gate","host":"market","scene":"You’re on a bus. Meet your friend at the market gate.","returnVisit":["post","A friend phones while you are heading into town."],"classes":[{"goal":"Meet in front of the market gate","ask":["Mình gặp nhau ở đâu?","Where shall we meet?"],"reply":["Ở trước cổng chợ nhé.","In front of the market gate."],"alsoAsk":["Hẹn nhau chỗ nào nhỉ?","Where should we meet?"],"alsoReply":["Gặp nhau trước cổng chợ nhé.","Let’s meet in front of the market gate."],"words":[["gặp nhau","meet"],["cổng chợ","market gate"]],"note":"Trước means in front of. Cổng chợ is the market gate."},{"goal":"Tell someone you’re on the bus","ask":["Bạn đang ở đâu?","Where are you now?"],"reply":["Mình đang ở trên xe buýt.","I'm on the bus."],"alsoAsk":["Giờ bạn ở chỗ nào?","Where are you at the moment?"],"alsoReply":["Mình đang ngồi trên xe buýt.","I’m on the bus now."],"words":[["ở đâu","where"],["xe buýt","bus"]],"note":"Đang marks what is happening now. Xe buýt is the bus."}]},{"title":"Missed the stop","host":"motor","scene":"You’ve lost your way. You want to get off the bus here.","returnVisit":["west","The scenery outside the bus looks unfamiliar."],"classes":[{"goal":"Ask to get off here","ask":["Bạn xuống ở đâu?","Where are you getting off?"],"reply":["Cho mình xuống ở đây ạ.","Let me off here, please."],"alsoAsk":["Bạn muốn xuống chỗ nào?","Where do you want to get off?"],"alsoReply":["Mình xuống đây ạ.","I’m getting off here."],"words":[["xuống","get off"],["ở đây","here"]],"note":"Xuống means get off here. Add ở đây to name this spot."},{"goal":"Tell someone you’re lost","ask":["Bạn tìm thấy chưa?","Have you found it yet?"],"reply":["Mình bị lạc rồi.","I'm lost."],"alsoAsk":["Bạn tìm được đường chưa?","Have you found the way yet?"],"alsoReply":["Mình lạc đường rồi.","I’ve lost my way."],"words":[["tìm thấy","find"],["bị lạc","get lost"]],"note":"Bị lạc means to be lost. Rồi marks the new situation."}]}],"challenge":{"cue":0,"brief":"Your friend is waiting by the market gate. Explain your destination and tell the driver where to stop.","checks":["Named my destination","Gave a direction","Asked to get out politely"]}}]},{"title":"Making plans","goal":"Eat with friends, arrange a meeting and solve a problem.","units":[{"name":"Dinner together","days":[{"title":"Ready to eat?","host":"cook","scene":"You haven’t eaten and a bowl of phở sounds perfect.","returnVisit":["port","The early boat went out before breakfast."],"classes":[{"goal":"Say you haven’t eaten and you’re hungry","ask":["Bạn ăn cơm chưa?","Have you eaten yet?"],"reply":["Chưa, mình đói quá.","No, I'm so hungry."],"alsoAsk":["Bạn ăn gì chưa?","Have you had anything to eat?"],"alsoReply":["Chưa ăn, mình đói lắm.","I haven’t eaten. I’m really hungry."],"words":[["ăn cơm","have a meal"],["đói quá","so hungry"]],"note":"Ăn cơm can mean have a meal. Chưa on its own means not yet."},{"goal":"Suggest going out for phở","ask":["Mình ăn gì bây giờ?","What shall we eat now?"],"reply":["Đi ăn phở nhé?","Shall we go for phở?"],"alsoAsk":["Bây giờ mình ăn món gì?","What dish should we have now?"],"alsoReply":["Mình đi ăn phở đi.","Let’s go have phở."],"words":[["bây giờ","now"],["ăn phở","eat phở"]],"note":"Đi ăn phở nhé suggests going out for phở together."}]},{"title":"Order without chili","host":"cook","scene":"In this scene, avoid chili and tell the cook about a peanut allergy.","returnVisit":["market","A food vendor is checking a guest’s order. Answer in character."],"classes":[{"goal":"Ask for no chili","ask":["Bạn ăn cay được không?","Can you handle spicy food?"],"reply":["Đừng cho ớt nhé.","Please leave out the chili."],"alsoAsk":["Bạn có ăn được cay không?","Can you eat spicy food?"],"alsoReply":["Không cho ớt ạ.","No chili, please."],"words":[["ăn cay","eat spicy food"],["đừng","please don’t"]],"note":"Đừng before a verb asks someone not to do it. Ớt means chili."},{"goal":"Explain a peanut allergy in this role-play","ask":["Bạn có dị ứng gì không?","Any allergies?"],"reply":["Mình bị dị ứng với lạc.","I'm allergic to peanuts."],"alsoAsk":["Bạn dị ứng với món gì?","What food are you allergic to?"],"alsoReply":["Mình dị ứng với đậu phộng.","I’m allergic to peanuts."],"words":[["dị ứng","allergy"],["lạc","peanuts"]],"note":"Dị ứng với means allergic to. Lạc is peanuts, also called đậu phộng in many regions."}]},{"title":"Tell the cook","host":"cook","scene":"You’re trying a vegetarian dish that tastes a little salty.","returnVisit":["east","A neighbor asks you to try a new meat-free dish."],"classes":[{"goal":"Explain you’re vegetarian","ask":["Bạn ăn thịt không?","Do you eat meat?"],"reply":["Mình ăn chay.","I'm vegetarian."],"alsoAsk":["Bạn dùng thịt không?","Would you like meat?"],"alsoReply":["Mình không ăn thịt, mình ăn chay.","I don’t eat meat. I’m vegetarian."],"words":[["thịt","meat"],["ăn chay","eat vegetarian"]],"note":"Ăn chay means to eat vegetarian food."},{"goal":"Say the dish is good but a bit salty","ask":["Món này thế nào?","How's this dish?"],"reply":["Ngon lắm, nhưng hơi mặn.","Delicious, but a little salty."],"alsoAsk":["Món ăn có vừa miệng không?","Is the dish to your taste?"],"alsoReply":["Món này ngon nhưng hơi mặn.","This dish is tasty but a little salty."],"words":[["món này","this dish"],["hơi mặn","a bit salty"]],"note":"Ngon lắm means delicious. Hơi softens mặn, salty."}]},{"title":"Split the bill","host":"cook","scene":"You’ve had enough to eat and want to split the bill.","returnVisit":["cafe","Two empty bowls are on the table when the bill arrives."],"classes":[{"goal":"Decline more food because you’re full","ask":["Ăn thêm chút nữa nhé?","How about a little more?"],"reply":["Mình no rồi, cảm ơn.","I'm full, thanks."],"alsoAsk":["Bạn ăn thêm không?","Would you like some more?"],"alsoReply":["Cảm ơn, mình ăn no rồi.","Thanks, I’ve had enough."],"words":[["chút nữa","a little more"],["no rồi","full already"]],"note":"No means full after eating. No rồi says you have had enough."},{"goal":"Suggest splitting the bill evenly","ask":["Để mình trả nhé?","Shall I pay?"],"reply":["Mình chia đôi đi.","Let's split it."],"alsoAsk":["Mình thanh toán cho cả hai nhé?","Shall I pay for both of us?"],"alsoReply":["Mỗi người trả một nửa nhé.","Let’s each pay half."],"words":[["trả","pay"],["chia đôi","split in half"]],"note":"Chia means divide. Chia đôi splits something into two equal parts."}]}],"challenge":{"cue":0,"brief":"A classmate invites you to eat. Suggest a dish, describe a preference and decide how to share the bill.","checks":["Responded to the invitation","Explained a food preference","Suggested how to pay"]}},{"name":"Making plans","days":[{"title":"A free weekend","host":"friend","scene":"You have Saturday afternoon free for a walk by the lake.","returnVisit":["shop","A local walking group is planning an outing."],"classes":[{"goal":"Say you’re free on Saturday afternoon","ask":["Cuối tuần bạn có rảnh không?","Are you free this weekend?"],"reply":["Chiều thứ bảy mình rảnh.","I'm free Saturday afternoon."],"alsoAsk":["Cuối tuần bạn rảnh lúc nào?","When are you free this weekend?"],"alsoReply":["Mình rảnh chiều thứ bảy.","I’m available on Saturday afternoon."],"words":[["cuối tuần","weekend"],["thứ bảy","Saturday"]],"note":"Rảnh means free or available. Thứ bảy is Saturday."},{"goal":"Describe enjoying walks by the lake","ask":["Bạn thích làm gì lúc rảnh?","What do you like doing in your free time?"],"reply":["Mình thích đi dạo bên hồ.","I like walking by the lake."],"alsoAsk":["Khi rảnh bạn hay làm gì?","What do you usually do in your free time?"],"alsoReply":["Mình hay đi bộ quanh hồ.","I often walk around the lake."],"words":[["lúc rảnh","in your free time"],["đi dạo","take a stroll"]],"note":"Thích comes before something you like doing. Đi dạo means take a walk."}]},{"title":"Half past four","host":"friend","scene":"You’re leaving with a friend at about half past four.","returnVisit":["home","The people downstairs are arranging a lift to the cinema."],"classes":[{"goal":"Suggest leaving around four thirty","ask":["Mấy giờ mình đi?","What time shall we leave?"],"reply":["Khoảng bốn giờ rưỡi nhé.","Around four thirty."],"alsoAsk":["Mấy giờ mình xuất phát?","What time do we set off?"],"alsoReply":["Tầm bốn rưỡi nhé.","Let’s say about four thirty."],"words":[["mấy giờ","what time"],["bốn giờ rưỡi","half past four"]],"note":"Khoảng means around. Rưỡi adds half an hour after the hour."},{"goal":"Say you’re going with one friend","ask":["Bạn đi cùng ai?","Who are you going with?"],"reply":["Mình đi với một người bạn.","I'm going with a friend."],"alsoAsk":["Ai sẽ đi cùng bạn?","Who will be going with you?"],"alsoReply":["Một người bạn sẽ đi cùng mình.","One friend will come along."],"words":[["cùng ai","with whom"],["một người bạn","a friend"]],"note":"Với means with. Một người bạn means one friend."}]},{"title":"Rainy day plans","host":"friend","scene":"Bring the whole group. A film is your backup plan for rain.","returnVisit":["post","There is a birthday picnic coming up. Dark clouds are moving in."],"classes":[{"goal":"Welcome more friends","ask":["Mình rủ thêm bạn được không?","Can I invite more friends?"],"reply":["Càng đông càng vui!","The more the merrier!"],"alsoAsk":["Rủ thêm vài người nhé?","Shall we invite a few others?"],"alsoReply":["Được chứ, đông thì vui hơn.","Sure. It’s more fun with more people."],"words":[["rủ thêm","invite more"],["càng vui","the merrier"]],"note":"Càng đông càng vui means the more people, the more fun."},{"goal":"Suggest a movie if it rains","ask":["Nếu trời mưa thì sao?","What if it rains?"],"reply":["Thì mình đi xem phim.","Then let's see a movie."],"alsoAsk":["Trời mưa thì mình làm gì?","What will we do if it rains?"],"alsoReply":["Nếu mưa thì đi xem phim nhé.","If it rains, let’s see a movie."],"words":[["nếu","if"],["xem phim","watch a movie"]],"note":"Nếu sets a condition. Thì introduces what happens if it comes true."}]},{"title":"Running late","host":"post","scene":"You’re running late and want to meet next week instead.","returnVisit":["friend","Roadworks have put your afternoon plans in doubt."],"classes":[{"goal":"Warn that you’ll be a bit late","ask":["Bạn đến chưa?","Are you here yet?"],"reply":["Mình sẽ đến muộn một chút.","I'll be a little late."],"alsoAsk":["Bạn sắp tới chưa?","Are you almost here?"],"alsoReply":["Mình sẽ tới trễ một chút.","I’ll get there a little late."],"words":[["đến","arrive"],["đến muộn","arrive late"]],"note":"Muộn means late. Một chút means a little."},{"goal":"Suggest meeting next week","ask":["Mai gặp được không?","Can we meet tomorrow?"],"reply":["Hay là để tuần sau nhé?","How about next week instead?"],"alsoAsk":["Ngày mai mình gặp nhau nhé?","Shall we meet tomorrow?"],"alsoReply":["Tuần sau gặp được không?","Could we meet next week?"],"words":[["gặp","meet"],["tuần sau","next week"]],"note":"Hay là introduces an alternative. Tuần sau is next week."}]}],"challenge":{"cue":0,"brief":"Plan an outing with your classmate. Choose a time and place, then offer a backup in case it rains.","checks":["Set a time","Chose a meeting place","Offered a rainy-day alternative"]}},{"name":"When things go wrong","days":[{"title":"Lost phone","host":"motor","scene":"Your phone is in the car. You can’t recall the license plate.","returnVisit":["port","You check your pockets just after a taxi pulls away."],"classes":[{"goal":"Explain you left a phone in the vehicle","ask":["Có chuyện gì vậy?","What's wrong?"],"reply":["Mình để quên điện thoại trên xe.","I left my phone in the car."],"alsoAsk":["Bạn làm sao vậy?","What happened to you?"],"alsoReply":["Mình bỏ quên điện thoại trên xe.","I forgot my phone in the vehicle."],"words":[["chuyện gì","what happened"],["để quên","leave behind"]],"note":"Để quên means to leave something behind. Điện thoại is a phone.","accepted":["Mình quên điện thoại trên xe rồi.","Tôi để quên điện thoại trên xe."]},{"goal":"Say you don’t remember the plate clearly","ask":["Bạn nhớ biển số xe không?","Do you remember the license plate?"],"reply":["Mình không nhớ rõ lắm.","I don't remember very clearly."],"alsoAsk":["Bạn có nhớ biển kiểm soát không?","Do you remember the registration number?"],"alsoReply":["Mình không nhớ rõ biển số.","I can’t remember the plate clearly."],"words":[["biển số xe","license plate"],["không nhớ","don’t remember"]],"note":"Biển số xe is a license plate. Không nhớ rõ means you cannot remember clearly."}]},{"title":"Borrow a phone","host":"store","scene":"Ask to borrow a phone in a noisy street.","returnVisit":["motor","A delivery van is still running beside you as you try to make a call."],"classes":[{"goal":"Ask to borrow a phone briefly","ask":["Bạn cần mình làm gì?","What do you need me to do?"],"reply":["Cho mình mượn điện thoại một lát được không?","Could I borrow your phone for a moment?"],"alsoAsk":["Mình có thể giúp gì cho bạn?","What can I do to help?"],"alsoReply":["Bạn cho mình mượn điện thoại một chút nhé.","Please lend me your phone for a moment."],"words":[["làm gì","do what"],["mượn","borrow"]],"note":"Mượn means borrow. Một lát keeps the request brief."},{"goal":"Explain the noise makes hearing difficult","ask":["Bạn nghe rõ không?","Can you hear me clearly?"],"reply":["Ở đây ồn quá, mình nghe không rõ.","It's too noisy here to hear clearly."],"alsoAsk":["Bạn có nghe thấy mình không?","Can you hear me?"],"alsoReply":["Ồn quá nên mình nghe không rõ.","It’s too noisy for me to hear clearly."],"words":[["nghe rõ","hear clearly"],["ồn quá","too noisy"]],"note":"Ồn means noisy. Nghe không rõ tells someone you cannot hear clearly."}]},{"title":"Say it another way","host":"shop","scene":"Explain your point another way. You might be wrong.","returnVisit":["cafe","An order comes out wrong. You may have mixed up two tables."],"classes":[{"goal":"Offer to rephrase","ask":["Ý bạn là gì?","What do you mean?"],"reply":["Để mình nói cách khác nhé.","Let me put it another way."],"alsoAsk":["Bạn muốn nói gì vậy?","What are you trying to say?"],"alsoReply":["Mình diễn đạt lại nhé.","Let me rephrase that."],"words":[["ý bạn","what you mean"],["cách khác","another way"]],"note":"Nói cách khác is to put it another way."},{"goal":"Admit you might be mistaken","ask":["Bạn có chắc không?","Are you sure?"],"reply":["Có lẽ mình nhầm rồi.","I may have been mistaken."],"alsoAsk":["Bạn chắc chứ?","Are you certain?"],"alsoReply":["Có thể mình đã nhầm.","It’s possible I was wrong."],"words":[["chắc","sure"],["nhầm","mistaken"]],"note":"Có lẽ means perhaps. Nhầm means to be mistaken."}]},{"title":"Fix the air conditioner","host":"home","scene":"Your room is still hot. Accept an offer to switch rooms.","returnVisit":["shop","The guesthouse manager has come to see about your room."],"classes":[{"goal":"Explain that it’s hot even with the AC on","ask":["Máy lạnh vẫn chưa chạy à?","Is the AC still not working?"],"reply":["Mình bật rồi mà vẫn nóng.","I turned it on but it's still hot."],"alsoAsk":["Bạn bật điều hòa chưa?","Have you switched on the air conditioner?"],"alsoReply":["Mình đã bật điều hòa nhưng phòng vẫn nóng.","The air conditioner is on but the room’s still hot."],"words":[["máy lạnh","air conditioner"],["vẫn nóng","still hot"]],"note":"Vẫn means still. Bật means switch on."},{"goal":"Accept an offer to change rooms","ask":["Mình đổi phòng cho bạn nhé?","Shall I change your room?"],"reply":["Nếu được thì tốt quá.","That would be great if possible."],"alsoAsk":["Bạn có muốn chuyển sang phòng khác không?","Would you like to move to another room?"],"alsoReply":["Được thế thì tốt quá, cảm ơn bạn.","That would be great, thank you."],"words":[["đổi phòng","change rooms"],["tốt quá","that’d be great"]],"note":"Đổi phòng is to change rooms. Nếu được means if possible."}]}],"challenge":{"cue":0,"brief":"Your phone is missing. Ask someone for help, then explain the problem again using different words.","checks":["Described the problem","Made a specific request","Rephrased one detail"]}}]},{"title":"Explaining yourself","goal":"Tell a story, give reasons and negotiate.","units":[{"name":"Telling stories","days":[{"title":"A trip home","host":"home","scene":"You set off before daylight to visit your grandparents.","returnVisit":["friend","Someone spots the family photo tucked into your bag."],"classes":[{"goal":"Tell someone you visited your grandparents back home","ask":["Hôm qua bạn làm gì?","What did you do yesterday?"],"reply":["Mình về quê thăm ông bà.","I went back to my hometown to visit my grandparents."],"alsoAsk":["Hôm qua bạn đi đâu?","Where did you go yesterday?"],"alsoReply":["Hôm qua mình về thăm ông bà ở quê.","I went home to see my grandparents yesterday."],"words":[["hôm qua","yesterday"],["về quê","go back home"]],"note":"Về quê means return to your hometown. Thăm means visit."},{"goal":"Say you left before daylight","ask":["Bạn đi từ lúc nào?","When did you set off?"],"reply":["Mình đi từ lúc trời còn tối.","I left while it was still dark."],"alsoAsk":["Bạn xuất phát lúc mấy giờ?","When did you leave?"],"alsoReply":["Mình đi từ khi trời chưa sáng.","I left before dawn."],"words":[["từ lúc nào","since when"],["trời còn tối","still dark"]],"note":"Từ lúc tells you when something started. Trời còn tối means it was still dark."}]},{"title":"The road back","host":"home","scene":"A traffic jam delayed your trip back to your childhood home by the sea.","returnVisit":["west","A friend asks about the long ride home."],"classes":[{"goal":"Explain the traffic was heavier than expected","ask":["Sao bạn về muộn thế?","Why did you get back so late?"],"reply":["Vì đường đông hơn mình tưởng.","Traffic was heavier than I expected."],"alsoAsk":["Sao bạn về trễ vậy?","Why did you get home so late?"],"alsoReply":["Đường đông hơn mình nghĩ nên mình về muộn.","Traffic was worse than I thought so I got back late."],"words":[["về muộn","return late"],["đường đông","crowded roads"]],"note":"Vì introduces a reason. Hơn mình tưởng means more than I thought."},{"goal":"Describe growing up near the sea","ask":["Lúc nhỏ bạn sống ở đâu?","Where did you live as a child?"],"reply":["Hồi nhỏ mình sống ở gần biển.","I lived near the sea as a kid."],"alsoAsk":["Hồi bé bạn ở đâu?","Where did you live as a child?"],"alsoReply":["Mình lớn lên ở gần biển.","I grew up near the sea."],"words":[["lúc nhỏ","as a child"],["gần biển","near the sea"]],"note":"Hồi nhỏ means as a child. Gần biển means near the sea."}]},{"title":"The first meeting","host":"cafe","scene":"Think back to a rainstorm and a broken-down vehicle.","returnVisit":["home","You find a photo of the day you met, with a very wet scooter."],"classes":[{"goal":"Recall the rain when you first met","ask":["Bạn còn nhớ lần đầu mình gặp nhau không?","Remember the first time we met?"],"reply":["Nhớ chứ, hôm đó mưa to lắm.","Of course, it poured that day."],"alsoAsk":["Bạn nhớ hôm mình gặp nhau lần đầu không?","Do you remember the day we first met?"],"alsoReply":["Có chứ, hôm ấy trời mưa rất to.","Of course, it rained really hard."],"words":[["lần đầu","first time"],["mưa to","rain heavily"]],"note":"Lần đầu is the first time. Nhớ chứ means of course I remember."},{"goal":"Describe the vehicle breaking down just then","ask":["Rồi chuyện gì xảy ra?","What happened next?"],"reply":["Đúng lúc đó thì xe bị hỏng.","Just then the vehicle broke down."],"alsoAsk":["Chuyện gì xảy ra sau đó?","What happened after that?"],"alsoReply":["Ngay lúc ấy xe hỏng.","Right then the vehicle broke down."],"words":[["xảy ra","happen"],["bị hỏng","break down"]],"note":"Đúng lúc đó means just then. Bị hỏng means broke down."}]},{"title":"A helping hand","host":"west","scene":"A stranger helped you on the road. You’ve visited Huế twice.","returnVisit":["motor","A mechanic spots the old Huế sticker on your helmet."],"classes":[{"goal":"Explain that a passerby helped you","ask":["Cuối cùng bạn làm thế nào?","What did you do in the end?"],"reply":["May mà có người đi ngang qua giúp.","Luckily someone passing by helped."],"alsoAsk":["Rồi bạn xoay xở ra sao?","How did you manage after that?"],"alsoReply":["May có người qua đường giúp mình.","Luckily a passerby helped me."],"words":[["cuối cùng","in the end"],["may mà","luckily"]],"note":"May mà introduces a lucky turn. Đi ngang qua means pass by."},{"goal":"Say you’ve visited Huế twice","ask":["Bạn đã từng đến Huế chưa?","Have you ever been to Huế?"],"reply":["Mình đến đó hai lần rồi.","I've been there twice."],"alsoAsk":["Bạn đến Huế lần nào chưa?","Have you been to Huế before?"],"alsoReply":["Mình đã đi Huế hai lần.","I’ve been to Huế twice."],"words":[["đã từng","ever before"],["hai lần","twice"]],"note":"Đã từng asks about experience. Hai lần means twice."}]}],"challenge":{"cue":0,"brief":"Tell a neighbor about a trip. Something delayed you on the way home. You can invent the details.","checks":["Set the scene in the past","Explained an unexpected event","Told how the trip ended"]}},{"name":"Opinions & feelings","days":[{"title":"City or countryside?","host":"east","scene":"Travel is convenient but rent is high. You’d prefer somewhere quieter.","returnVisit":["home","A renter is comparing two places to live."],"classes":[{"goal":"Weigh convenient transport against rent","ask":["Bạn thấy sống ở đây thế nào?","How do you find living here?"],"reply":["Đi lại tiện nhưng tiền nhà hơi cao.","Getting around is easy but rent is a bit high."],"alsoAsk":["Sống ở đây có tiện không?","Is it convenient living here?"],"alsoReply":["Đi lại thì tiện, chỉ có điều tiền thuê nhà hơi cao.","It’s easy to get around. The only thing is rent is a bit high."],"words":[["sống ở đây","live here"],["tiền nhà","rent"]],"note":"Tiện means convenient. Nhưng signals a contrast."},{"goal":"Express a preference for quieter places","ask":["Bạn thích thành phố hay nông thôn hơn?","Do you prefer the city or countryside?"],"reply":["Mình thích nơi nào yên tĩnh hơn.","I prefer somewhere quieter."],"alsoAsk":["Bạn muốn ở quê hay ở thành phố?","Would you like to live in the countryside or the city?"],"alsoReply":["Ở đâu yên tĩnh hơn thì mình thích hơn.","I prefer whichever place is quieter."],"words":[["nông thôn","countryside"],["yên tĩnh","quiet"]],"note":"Hơn compares things. Yên tĩnh hơn means quieter."}]},{"title":"Agree or disagree","host":"shop","scene":"You want to try first. Disagree with your friend politely.","returnVisit":["friend","The team is deciding whether to try a new route."],"classes":[{"goal":"Suggest trying first","ask":["Theo bạn thì sao?","What's your take?"],"reply":["Theo mình, mình nên thử trước đã.","I think we should try it first."],"alsoAsk":["Bạn nghĩ sao về chuyện này?","What do you think of this?"],"alsoReply":["Mình nghĩ nên thử trước.","I think we should try first."],"words":[["theo bạn","in your view"],["theo mình","in my view"]],"note":"Theo mình introduces your view. Thử trước means try first."},{"goal":"Disagree while acknowledging the other person","ask":["Bạn có đồng ý không?","Do you agree?"],"reply":["Mình hiểu ý bạn nhưng mình nghĩ khác.","I see your point but I think differently."],"alsoAsk":["Bạn có cùng ý kiến không?","Do you share that view?"],"alsoReply":["Mình hiểu, có điều mình không hoàn toàn đồng ý.","I understand, though I don’t entirely agree."],"words":[["đồng ý","agree"],["nghĩ khác","think differently"]],"note":"Mình hiểu ý bạn acknowledges what someone means before you disagree."}]},{"title":"Worried about time","host":"post","scene":"You’re tired and worried about being late, without feeling angry.","returnVisit":["port","You check the time again. The last ferry is already boarding."],"classes":[{"goal":"Explain you’re worried about the time","ask":["Sao trông bạn có vẻ lo thế?","Why do you look worried?"],"reply":["Mình sợ không kịp giờ.","I'm afraid I won't make it on time."],"alsoAsk":["Có gì làm bạn lo vậy?","What’s worrying you?"],"alsoReply":["Mình lo không đến kịp giờ.","I’m worried I won’t arrive on time."],"words":[["có vẻ","seem"],["kịp giờ","on time"]],"note":"Không kịp giờ means to miss the time or be too late."},{"goal":"Reassure a friend that you’re only tired","ask":["Bạn đang giận mình à?","Are you angry with me?"],"reply":["Không, mình chỉ hơi mệt thôi.","No, I'm just a bit tired."],"alsoAsk":["Bạn giận mình sao?","Are you upset with me?"],"alsoReply":["Mình không giận, chỉ mệt một chút thôi.","I’m not upset, just a bit tired."],"words":[["giận","angry with"],["hơi mệt","a little tired"]],"note":"Chỉ hơi mệt thôi reassures someone that you are just a little tired."}]},{"title":"A good listener","host":"friend","scene":"Some good news just came in. Thank your friend for listening.","returnVisit":["cafe","A message arrives over coffee and you can’t stop smiling."],"classes":[{"goal":"Share that you just got good news","ask":["Có gì vui mà bạn cười thế?","What's making you smile?"],"reply":["Mình vừa nhận được tin tốt.","I just got some good news."],"alsoAsk":["Sao hôm nay trông bạn vui vậy?","Why do you look so happy today?"],"alsoReply":["Mình mới nhận được một tin vui.","I just got some happy news."],"words":[["cười","smile, laugh"],["tin tốt","good news"]],"note":"Vừa marks something that just happened. Tin tốt is good news."},{"goal":"Thank a friend for listening","ask":["Bạn có muốn nói chuyện không?","Want to talk?"],"reply":["Cảm ơn bạn đã lắng nghe mình.","Thanks for hearing me out."],"alsoAsk":["Bạn muốn tâm sự một chút không?","Would you like to talk things over?"],"alsoReply":["Cảm ơn bạn đã chịu khó nghe mình kể.","Thank you for taking the time to hear me out."],"words":[["nói chuyện","talk"],["lắng nghe","listen carefully"]],"note":"Lắng nghe is to listen attentively. Cảm ơn ... đã thanks someone for an action."}]}],"challenge":{"cue":3,"brief":"A friend thinks a busy city is always better. Disagree gently and give a reason drawn from your own experience.","checks":["Acknowledged their view","Gave my opinion","Explained it with an example"]}},{"name":"Negotiating","days":[{"title":"Arrange delivery","host":"post","scene":"You can deliver tomorrow. Only large orders get free delivery.","returnVisit":["shop","A customer needs some extra festival shirts in a hurry."],"classes":[{"goal":"Offer delivery tomorrow for an order today","ask":["Bạn có thể giao hàng sớm hơn không?","Could you deliver sooner?"],"reply":["Nếu đặt hôm nay thì mai mình giao được.","If you order today I can deliver tomorrow."],"alsoAsk":["Có cách nào để nhận hàng sớm hơn không?","Is there a way to receive the order sooner?"],"alsoReply":["Đặt hôm nay thì ngày mai bạn nhận được hàng.","Order today and you can receive it tomorrow."],"words":[["sớm hơn","earlier"],["đặt","place an order"]],"note":"Giao hàng is to deliver goods. Sớm hơn means earlier."},{"goal":"Explain the large-order delivery policy","ask":["Giá này đã bao gồm phí giao hàng chưa?","Does that price include delivery?"],"reply":["Chưa, nhưng mua nhiều thì được miễn phí.","No, but delivery is free for large orders."],"alsoAsk":["Giá này đã tính tiền giao hàng chưa?","Does this price include delivery?"],"alsoReply":["Chưa tính, nhưng đơn lớn thì được giao miễn phí.","It doesn’t, but large orders are delivered free."],"words":[["bao gồm","include"],["miễn phí","free of charge"]],"note":"Bao gồm means include. Miễn phí means free of charge."}]},{"title":"Bulk discount","host":"market","scene":"Offer 10% off from five kilos and replace any damaged goods.","returnVisit":["orchard","A restaurant wants a standing order of produce."],"classes":[{"goal":"Offer ten percent off starting at five kilos","ask":["Mua bao nhiêu thì được giảm giá?","How much do I need to buy for a discount?"],"reply":["Từ năm cân trở lên mình giảm mười phần trăm.","Five kilos or more gets ten percent off."],"alsoAsk":["Điều kiện để được giảm giá là gì?","What are the discount terms?"],"alsoReply":["Mua ít nhất năm ký thì được giảm mười phần trăm.","Buy at least five kilos for ten percent off."],"words":[["giảm giá","discount"],["phần trăm","percent"]],"note":"Trở lên means and above. Phần trăm means percent."},{"goal":"Promise a prompt replacement for damaged goods","ask":["Nếu hàng bị hỏng thì sao?","What if the goods are damaged?"],"reply":["Cứ gọi cho mình, mình sẽ đổi ngay.","Just call me and I'll replace them right away."],"alsoAsk":["Tôi phải làm gì khi nhận hàng bị hỏng?","What should I do if the goods arrive damaged?"],"alsoReply":["Bạn gọi ngay cho mình để mình đổi hàng nhé.","Call me right away so I can exchange it."],"words":[["hàng","goods"],["đổi ngay","replace right away"]],"note":"Cứ here means go ahead. Đổi ngay means replace right away."}]},{"title":"Meet halfway","host":"shop","scene":"Suggest splitting the cost, then ask for time to think.","returnVisit":["post","Two shops are sharing the cost of a delivery."],"classes":[{"goal":"Propose sharing the cost equally","ask":["Bạn có cách nào khác không?","Do you have another option?"],"reply":["Hay là mỗi bên chịu một nửa chi phí?","What if each side covers half the cost?"],"alsoAsk":["Có giải pháp nào khác không?","Is there another solution?"],"alsoReply":["Chúng ta chia đều chi phí được không?","Could we share the costs equally?"],"words":[["cách nào khác","another way"],["mỗi bên","each side"]],"note":"Mỗi bên means each side. Một nửa chi phí is half the cost."},{"goal":"Ask for more time to consider","ask":["Bạn quyết định được chưa?","Have you decided yet?"],"reply":["Cho mình thêm chút thời gian suy nghĩ nhé.","Give me a bit more time to think."],"alsoAsk":["Bạn đã có quyết định chưa?","Have you reached a decision?"],"alsoReply":["Cho mình thêm thời gian cân nhắc nhé.","Please give me a little more time to think it over."],"words":[["quyết định","decide"],["suy nghĩ","think it over"]],"note":"Suy nghĩ is to think something over. Thêm chút thời gian asks for more time."}]},{"title":"Confirm the deal","host":"post","scene":"The delivery must be on time. Promise a call after you check.","returnVisit":["market","A stallholder wants a firm date before placing a large order."],"classes":[{"goal":"Agree on condition of on-time delivery","ask":["Mình thống nhất như vậy nhé?","So are we agreed?"],"reply":["Được, miễn là giao đúng hẹn.","Yes, provided it arrives on time."],"alsoAsk":["Hai bên đồng ý như vậy nhé?","Do we both agree then?"],"alsoReply":["Tôi đồng ý với điều kiện giao đúng hẹn.","I agree on condition of on-time delivery."],"words":[["thống nhất","agree on"],["miễn là","as long as"]],"note":"Miễn là means as long as. Đúng hẹn means on time as agreed."},{"goal":"Offer to call back after checking","ask":["Bạn xác nhận lại giúp mình được không?","Could you confirm that for me?"],"reply":["Để mình kiểm tra rồi gọi lại cho bạn.","Let me check and call you back."],"alsoAsk":["Bạn kiểm tra rồi báo lại giúp mình nhé?","Can you check and let me know?"],"alsoReply":["Sau khi kiểm tra mình sẽ gọi lại.","I’ll call back after checking."],"words":[["xác nhận","confirm"],["kiểm tra","check"]],"note":"Xác nhận means confirm. Gọi lại is to call back."}]}],"challenge":{"cue":0,"brief":"A customer needs an order early. Negotiate when it can arrive, who pays for shipping and what you will confirm.","checks":["Offered a delivery date","Named a condition or cost","Confirmed a next step"]}},{"name":"Deeper conversations","days":[{"title":"A second chance","host":"west","scene":"You wish you’d been more patient. New information changed your mind.","returnVisit":["friend","You are looking through old pictures of a difficult project."],"classes":[{"goal":"Express a wish about past patience","ask":["Nếu được chọn lại, bạn sẽ làm gì khác?","If you could choose again what would you do differently?"],"reply":["Mình ước gì hồi đó mình kiên nhẫn hơn.","I wish I'd been more patient back then."],"alsoAsk":["Bạn muốn thay đổi điều gì trong quá khứ?","What would you change about the past?"],"alsoReply":["Giá mà hồi ấy mình kiên nhẫn hơn.","If only I’d been more patient then."],"words":[["chọn lại","choose again"],["kiên nhẫn","patient"]],"note":"Ước gì expresses a wish. Hồi đó means back then."},{"goal":"Explain why your opinion changed","ask":["Điều gì khiến bạn thay đổi ý định?","What made you change your mind?"],"reply":["Càng tìm hiểu mình càng thấy có lý.","The more I learned the more it made sense."],"alsoAsk":["Sao bạn lại đổi ý?","Why did you change your mind?"],"alsoReply":["Tìm hiểu thêm thì mình thấy hợp lý hơn.","The more I looked into it, the more sense it made."],"words":[["ý định","intention"],["có lý","make sense"]],"note":"Càng ... càng links two changes. As one grows, so does the other."}]},{"title":"Keep going","host":"east","scene":"When things get hard, remember why you started and what you’ll learn.","returnVisit":["cafe","A newcomer to the language club asks how you keep going."],"classes":[{"goal":"Describe what keeps you going","ask":["Bạn làm thế nào để giữ động lực?","How do you stay motivated?"],"reply":["Mỗi khi thấy nản mình lại nhớ lý do mình bắt đầu.","Whenever I feel discouraged I remember why I started."],"alsoAsk":["Lúc nản lòng bạn thường làm gì?","What do you do when you feel discouraged?"],"alsoReply":["Mình luôn tự nhắc mình vì sao mình bắt đầu.","I always remind myself why I started."],"words":[["động lực","motivation"],["lý do","reason"]],"note":"Mỗi khi means whenever. Lý do is a reason."},{"goal":"Focus on learning regardless of the result","ask":["Có đáng để thử không?","Is it worth trying?"],"reply":["Dù kết quả thế nào thì mình cũng học được điều gì đó.","Whatever happens I'll learn something."],"alsoAsk":["Nếu không thành công thì có đáng công không?","Is it worth it even if it doesn’t work out?"],"alsoReply":["Thành công hay không mình vẫn học được điều gì đó.","Either way I’ll learn something."],"words":[["đáng","worth"],["kết quả","result"]],"note":"Dù means even if or no matter. Kết quả is the result."}]},{"title":"Ask for advice","host":"home","scene":"Seek advice first. Be honest without making anyone feel blamed.","returnVisit":["east","A friend is nervous about speaking up at work."],"classes":[{"goal":"Suggest asking someone with experience","ask":["Nếu là mình thì bạn sẽ làm gì?","What would you do in my position?"],"reply":["Có lẽ mình sẽ hỏi ý kiến người có kinh nghiệm trước.","I'd probably ask someone experienced first."],"alsoAsk":["Bạn có lời khuyên nào cho mình không?","Do you have any advice for me?"],"alsoReply":["Mình nghĩ nên hỏi người có kinh nghiệm trước.","I think you should first ask someone with experience."],"words":[["nếu là mình","in my place"],["kinh nghiệm","experience"]],"note":"Hỏi ý kiến means ask for an opinion. Kinh nghiệm is experience."},{"goal":"Recommend being direct without blaming","ask":["Bạn nghĩ mình nên nói thẳng không?","Do you think I should be direct?"],"reply":["Quan trọng là nói sao cho người ta không thấy bị trách.","What matters is saying it without making them feel blamed."],"alsoAsk":["Mình nên góp ý thế nào?","How should I give feedback?"],"alsoReply":["Cứ nói thật nhưng đừng để họ cảm thấy bị trách.","Be honest but don’t make them feel blamed."],"words":[["nói thẳng","speak directly"],["bị trách","be blamed"]],"note":"Nói thẳng means speak directly. Bị trách means to be blamed."}]},{"title":"What matters to you?","host":"light","scene":"Imagine a year with more time for your family and the work you love.","returnVisit":["home","It’s the last evening of the year. A neighbor puts the kettle on."],"classes":[{"goal":"Wish for more family time","ask":["Bạn mong điều gì nhất trong năm tới?","What do you most hope for next year?"],"reply":["Mình chỉ mong có nhiều thời gian hơn cho gia đình.","I just hope to have more time for family."],"alsoAsk":["Năm tới bạn hy vọng điều gì?","What are you hoping for next year?"],"alsoReply":["Mình muốn dành thêm thời gian cho gia đình.","I want to spend more time with my family."],"words":[["năm tới","next year"],["gia đình","family"]],"note":"Mong means hope for. Gia đình means family."},{"goal":"Explain your view of happiness","ask":["Theo bạn, thế nào là hạnh phúc?","What does happiness mean to you?"],"reply":["Với mình, được làm điều mình thích đã là hạnh phúc rồi.","For me getting to do what I love is happiness enough."],"alsoAsk":["Bạn hiểu hạnh phúc là gì?","What is happiness to you?"],"alsoReply":["Với mình, hạnh phúc là được làm điều mình yêu thích.","To me happiness means getting to do what I love."],"words":[["hạnh phúc","happiness"],["được làm","get to do"]],"note":"Với mình means for me. Hạnh phúc means happiness."}]}],"challenge":{"cue":0,"brief":"Imagine a choice you would make differently now. Describe what you learned and how you would advise a friend.","checks":["Described the earlier choice","Explained an alternative","Offered advice without insisting"]}}]}]}
+const courseUnits=courseBook.stages.flatMap(s=>s.units)
+const units=courseUnits.slice(0,12).map(u=>[u.name,...u.days.flatMap(d=>d.classes.map(c=>[...c.ask,...c.reply].join("|")))])
 const cards=units.flatMap(([title,...rows],level)=>rows.map(x=>({level,title,p:x.split('|')})))
 
 const episodes={
@@ -316,7 +200,7 @@ voices()
 let speechToken=0
 function systemSay(t,slow=false,part=0){
 let v=localVoice(part);if(!v){message('Install a Vietnamese system voice or reveal the words.');return}
-synth.cancel();let u=new SpeechSynthesisUtterance(t),token=++speechToken;u.lang=v.lang;u.voice=v;u.volume=voiceGain();voiceLine(t);u.rate=slow?.63:S.speed;u.onerror=e=>{if(token===speechToken)systemTalking=false;if(token===speechToken&&!['canceled','interrupted'].includes(e.error))message('Voice unavailable. Check device speech settings.')};u.onstart=()=>{if(token===speechToken)systemTalking=true};u.onend=()=>{if(token===speechToken)systemTalking=false};markLine(u,token);synth.speak(u)}
+synth.cancel();let u=new SpeechSynthesisUtterance(t),token=++speechToken;u.lang=v.lang;u.voice=v;u.volume=voiceGain();voiceLine(t);u.rate=slow?.63:S.speed;u.onerror=e=>{if(token===speechToken)systemTalking=false;if(token===speechToken&&!['canceled','interrupted'].includes(e.error))message('Voice unavailable. Check device speech settings.')};u.onstart=()=>{if(token===speechToken){systemTalking=true;heardLessonLine(t)}};u.onend=()=>{if(token===speechToken)systemTalking=false};markLine(u,token);synth.speak(u)}
 
 function opening(){
  const english=synth?.getVoices().find(v=>v.localService&&/^en[-_]US/i.test(v.lang))
@@ -352,6 +236,7 @@ function say(t,slow=false,session=null,part=0){
  if(recording)return message("Finish recording first.")
  stopSpeech()
  let toneId=['ma','mà','má','mả','mã','mạ'].indexOf(t)
+ if(studentVoice(t,part))return classAudio(t,slow,part)
  if(!samples.length)return systemSay(t,slow,part)
  if(toneId<0&&(S.systemVoice||(!recorded.has(t)&&(!studio||voices().length))))return systemSay(t,slow)
  let token=speechToken,a=player=recentVoices.get(t)||new Audio(),status=$('speaking')
@@ -803,7 +688,7 @@ let cleanup=()=>{},toastTimer,current=null,interiorMode=false,dialogue=null,idx=
 
 function message(t){clearTimeout(toastTimer);const el=$('toast');el.className='';($('pop').open?$('pop'):document.body).append(el);el.textContent=t;toastTimer=setTimeout(()=>el.textContent='',3100)}
 function resetPanel(){
- stopRadio();stopListening();stopRingSound();quietInvite();hideClassNote()
+ releaseTake();endSideTalk();stopRadio();stopListening();stopRingSound();quietInvite();hideClassNote()
  tireNoise(0)
  cleanup();cleanup=()=>{};stopSpeech();attempt=null;dialogue=null;seq++;document.body.append($('toast'));$('toast').textContent=''
 }
@@ -813,14 +698,14 @@ function modal(title,body,cls=''){
  if(!d.open)d.showModal()
  d.scrollTop=0;save()
 }
-function closePop(){if(locked)return;classroom.plan=classroom.quiz=null;resetPanel();checkNavigation();$('pop').close();$('pop').innerHTML='';paint();save();$('world').focus({preventScroll:true})}
+function closePop(){if(locked)return;if(chalkActive())return chalkExit();classroom.plan=classroom.quiz=null;resetPanel();checkNavigation();$('pop').close();$('pop').innerHTML='';paint();save();$('world').focus({preventScroll:true})}
 $('pop').oncancel=e=>{e.preventDefault();closePop()}
 function paint(){
  const [name,id]=nextGoal(),chapterNumber=units.findIndex((_,i)=>!S.checks[i])+1
  $('brand').innerHTML='<div class=logo><b>'+icon('sun')+'</b><div><strong>Ben May</strong><span id=clock></span></div></div>'
  $('tools').innerHTML=btn(icon('coin')+' '+S.cash,'bag()').replace('<button','<button id=wallet aria-label="Wallet and inventory"')+btn(icon('map')+'<span>Map</span>','townMap()').replace('<button','<button aria-label="Map"')+btn(icon('menu'),'menu()').replace('<button','<button aria-label="Menu"')
  $('dock').innerHTML=btn(icon('bag')+' Bag <kbd>B</kbd>','bag()')+btn(icon('book')+' Journal <kbd>J</kbd>','journal()')
- $('guide').innerHTML=icon('pin')+'<div><small>Chapter '+(chapterNumber||'12 ✓')+' · '+S.xp+' XP</small><b>'+name+'</b></div>'
+ $('guide').innerHTML=icon('pin')+'<div><small>Chapter '+(chapterNumber||units.length+' ✓')+' · '+S.xp+' XP</small><b>'+name+'</b></div>'
  $('ride').datasetLabel=null
  goalText='';if(typeof rebuildAvatar==='function')rebuildAvatar()
 }
@@ -878,28 +763,166 @@ function journal(){
  modal('Life in Ben May',classLink()+btn('Phrasebook','openWordbook()')+'<div class="box stack"><small>STORY · '+done+'/'+goals.length+' milestones</small><h3>'+title+'</h3>'+actionBtn('Track '+place(dest).name,'routeTo',dest,'green')+'</div><div class=grid>'+btn('Listening trail<small>'+countTalk()+' heard replies</small>','trail()','gold')+btn('Six tones<small>Listen & compare</small>','tones(0)')+'</div><small>'+S.jobs+' parcels · '+S.caught+' fish · '+S.served+' drinks · '+S.deals+' bargains</small><h3>Neighbors</h3><div class=grid>'+places.map(p=>actionBtn(p.npc+' · ♥ '+(S.bond[p.id]||0)+'<small>'+ranks[stage(p.id)]+' · '+p.name+'</small>','routeTo',p.id,'small')).join('')+'</div>'+btn('All milestones','milestones()'))
 }
 function milestones(){modal('Your story',goals.map(([title,id,done])=>actionBtn((done()?'✓ ':'')+title,'routeTo',id||S.parcel||'post',done()?'mint':'')).join(''))}
+// Classroom, counter practice, and the trail share the same exchange IDs.
+// Hearing the recording during the check is a different event from study.
+let trailQuiz=null,startingQuiz=null
+function trailSeen(id){return !!(S.heard[id]||story.school.seen.includes(id))}
 function trail(){
- modal('Listening trail','<small>Hear eight conversations per chapter. Pass four of five listening questions to complete each chapter.</small>'+units.map(([name],i)=>{
- const n=cards.slice(8*i,8*i+8).filter((c,j)=>S.heard[8*i+j]).length
- return btn((i+1)+'. '+name+'<small>'+n+'/8 · '+(S.checks[i]?'Passed':n===8?'Take check':'Practice')+'</small>','chapter('+i+')',S.checks[i]?'mint':'')
- }).join(''))
+ trailQuiz=null
+ modal('Listening trail','<p>Practice eight exchanges in a unit. Then listen to five questions. Four correct answers pass. Captions are always available for ungraded practice.</p>'+units.map(([name],i)=>{
+  const n=unitIds(i).filter(trailSeen).length
+  return btn((i+1)+'. '+name+'<small>'+n+'/8 · '+(S.checks[i]?'Passed':n===8?'Take check':'Practice')+'</small>','chapter('+i+')',S.checks[i]?'mint':'')
+ }).join('')+btn('Class notebook','schoolJournal()'),studyPanel())
 }
 function chapter(i){
- const ids=Array.from({length:8},(_,j)=>8*i+j)
- const k=ids.find(j=>!S.heard[j])
- if(k===undefined)return examRound(i,shuffle(ids).slice(0,5),0)
- talk(k,()=>chapter(i),units[i][0],place('friend'))
+ if(!units[i]||atTitle||locked)return
+ const ids=unitIds(i),k=ids.find(j=>!trailSeen(j))
+ if(k!==undefined)return talk(k,()=>chapter(i),units[i][0],place('friend'))
+ const test=shuffle(ids).slice(0,5)
+ const canHear=test.every(id=>courseCanPlay(cards[id].p[0]))
+ trailQuiz={i,test,cursor:0,correct:0,practice:!canHear,heard:false}
+ if(canHear)return trailRound()
+ modal('Listening is off','<p>For a listening pass, turn on Vietnamese audio. You can also practice with captions without earning a pass.</p>'+
+  (!voicesAudible()?btn('Turn on audio','unmuteTrail()','gold'):'')+btn('Practice with captions','trailRound()')+
+  btn('Back to units','trail()'),studyPanel())
+}
+function unmuteTrail(){
+ if(!trailQuiz)return
+ if(S.quiet)soundToggle()
+ if(!voiceGain())S.speechVolume=0
+ save();chapter(trailQuiz.i)
+}
+function trailRound(){
+ const a=trailQuiz
+ if(!a||locked||atTitle||a.cursor>=5)return
+ const id=a.test[a.cursor],p=cards[id].p
+ a.heard=false
+ const targets=[id]
+ for(const k of shuffle(unitIds(a.i))){
+  if(!targets.some(t=>cards[t].p[1]===cards[k].p[1]))targets.push(k)
+  if(targets.length===3)break
+ }
+ a.items=shuffle(targets)
+ const line=a.practice?'<h3 lang="vi">'+p[0]+'</h3>':btn('▷ Listen again','trailListen()','gold')+
+  '<small role="status" id="trailHint">Play the line before answering.</small>'
+ modal((a.practice?'Caption practice':'Listening check')+' · '+(a.cursor+1)+' / 5',
+  '<div class="caseKicker">'+units[a.i][0]+'</div>'+line+
+  '<div id="trailAnswers">'+a.items.map((n,j)=>btn(cards[n].p[1],'examAnswer('+j+','+a.cursor+')')).join('')+'</div>'+
+  (!a.practice?btn('Use captions · practice only','trailCaption()','text'):'')+
+  btn('Back to units','trail()','text'),studyPanel('classTask unitCheck'))
+ a.panel=seq
+ if(!a.practice)trailListen()
+}
+function trailListen(){
+ const a=trailQuiz
+ if(!a||a.practice||seq!==a.panel||!pop.open)return
+ const t=cards[a.test[a.cursor]].p[0]
+ if(courseCanPlay(t))say(t,story.school.slow)
+ else $('trailHint').textContent='Audio unavailable. Choose captions to continue practicing.'
+}
+function trailCaption(){
+ if(!trailQuiz||trailQuiz.panel!==seq||!pop.open)return
+ trailQuiz.practice=true;trailRound()
+}
+function heardLessonLine(t){
+ const a=trailQuiz
+ if(!pop.open)return
+ if(a&&a.panel===seq&&!a.practice&&t===cards[a.test[a.cursor]]?.p[0]){
+  a.heard=true
+  const label=$('trailHint')
+  if(label)label.textContent='Which meaning did you hear?'
+ }
+ const q=chalkSession()?.q
+ if(q&&chalkActive()&&q.voice===t)q.heard=true
+ const ear=classroom.ear
+ if(ear&&ear.panel===seq&&ear.at<6&&t===toneWords[ear.deck[ear.at]])ear.heard=true
+ if(currentTake?.q===q&&q&&currentTake?.waiting&&t===q.vi)heardTakeExample(currentTake)
+}
+function examAnswer(j,n){
+ const a=trailQuiz
+ if(!a||a.panel!==seq||n!==a.cursor||!pop.open||locked||!a.items.includes(a.items[j]))return
+ if(!a.practice&&!a.heard){
+  $('trailHint').textContent='No sound yet. Replay, or use captions for practice.'
+  return
+ }
+ const id=a.test[n],ok=a.items[j]===id
+ if(ok)a.correct++
+ a.cursor++;a.panel=-1
+ if(a.cursor<5)return trailRound()
+ const pass=!a.practice&&a.correct>=4
+ if(pass)S.checks[a.i]=true
+ save()
+ modal(a.practice?'Caption practice complete':pass?'Listening check passed':'Try another listen',
+  '<h3>'+a.correct+' of 5 correct</h3><p>'+(a.practice?'This was a reading round. Try with audio for a listening pass.':pass?'You recognized at least four questions by ear.':'Four correct answers pass. Review the lines or try again.')+'</p>'+
+  btn('Try again','chapter('+a.i+')')+btn('Back to units','trail()','gold'),studyPanel())
+}
+// Five cold prompts. Never move the save, award XP or certify a level.
+function startCheck(){
+ if(locked||atTitle||chalkActive())return
+ startingQuiz=null
+ modal('Find a starting point','<p>Try five short replies from memory. Start with a greeting. Type with or without tone marks, or speak with an installed Vietnamese recognition pack.</p>'+
+  '<p>Need a model? Show it and keep going. This optional check suggests a lesson. It doesn’t skip lessons or use hearts.</p>'+
+  btn('Try five replies','beginCheck()','gold')+btn('I’m new · See the first day','previewLesson(0)')+btn('Back to notebook','schoolJournal()'),studyPanel())
+}
+function beginCheck(){
+ if(!pop.open||locked||atTitle)return
+ startingQuiz={ids:[0,1,8,34,56],answers:[]}
+ startingRound()
+}
+function startingRound(){
+ const a=startingQuiz
+ if(!a||locked||atTitle||a.answers.length>=5)return
+ a.id=a.ids[a.answers.length];a.help=false
+ const c=courseRows[courseOrdinal.get(a.id)]
+ modal('Starting check · '+(a.answers.length+1)+' / 5',
+  '<div class="caseKicker">TRY A REPLY</div><h3 lang="vi">'+c.ask[0]+'</h3><p>'+c.ask[1]+'</p>'+
+  (courseCanPlay(c.ask[0])?btn('▷ Hear the question','schoolListen('+a.id+',0,story.school.slow)'):'')+
+  '<p>'+c.goal+'</p>'+replyBar('starting')+
+  '<div id="startHint" role="status"></div>'+btn('Show a reply','startingHint()')+btn('Skip this one','startingAnswer(null,"skip")','text')+btn('Exit check','schoolJournal()','text'),
+  studyPanel('classTask startingCheck'))
+ a.panel=seq
+ schoolListen(a.id,0,story.school.slow,false)
+}
+function activeCheck(){
+ const a=startingQuiz
+ return a&&a.panel===seq&&pop.open&&!locked&&!atTitle&&pop.classList.contains('startingCheck')?a:null
+}
+function startingHint(){
+ const a=activeCheck()
+ if(!a)return
+ a.help=true
+ $('startHint').innerHTML=listenPair(a.id,2)
+ schoolListen(a.id,2,true,false)
+}
+function startingAnswer(text,source){
+ const a=activeCheck()
+ if(!a)return
+ const approx=a.id===0&&replyKey(text||'')==='chaban'
+ const ok=source!=='skip'&&replyMatches(a.id,text,source)
+ if(source==='voice'&&!ok){$('startHint').textContent='No clear match. Try again, type, or reveal a model.';return}
+ a.answers.push(ok&&!a.help&&!approx?source:ok?'help':'review');a.panel=-1
+ const last=a.answers.length===5
+ modal(ok&&!approx?'That works':'Try this example',
+  '<div class="caseKicker">'+(ok&&!a.help&&!approx?'FROM MEMORY':'PRACTICE')+'</div>'+listenPair(a.id,2)+
+  '<p>'+(approx?'Good start. Listen for chào and bạn.':courseRows[courseOrdinal.get(a.id)].note)+'</p>'+
+  btn(last?'See my suggestion':'Next reply',last?'finishCheck()':'startingRound()','gold classNext'),studyPanel('classTask'))
+ schoolListen(a.id,2,story.school.slow,false)
+}
+function finishCheck(){
+ const a=startingQuiz
+ if(!a||a.answers.length!==5||locked||atTitle)return
+ const counts=k=>a.answers.filter(v=>v===k).length
+ const first=a.answers.findIndex(k=>k==='help'||k==='review')
+ const day=first<0?32:dayOf(a.ids[first])
+ const total=counts('voice')+counts('type')
+ startingQuiz=null
+ modal('Your starting point','<h3>'+total+' of 5 replies from memory</h3>'+
+  '<p>'+counts('voice')+' spoken · '+counts('type')+' typed · '+counts('help')+' guided · '+counts('review')+' to revisit</p>'+
+  '<p>Try “'+syllabus[day][0]+'”. This checks a few familiar replies. It cannot grade pronunciation or place you at a proficiency level.</p>'+
+  btn('See day '+(day+1),'previewLesson('+day+')','gold')+
+  btn('Class notebook','schoolJournal()')+btn('Back to class',inClass()?'classDesk()':schoolDay()?'dayPlanner()':'classMap()'),studyPanel())
 }
 
-let examAnswer
-function examRound(i,ids,score){
- if(!ids.length){if(score>=4)S.checks[i]=true;return modal(score>=4?(units.every((_,j)=>S.checks[j])?'All 12 chapters passed!':'Passed!'):'Try again','<p>'+score+'/5 correct</p>'+btn('Return to trail','trail()','green'))}
- const id=ids.pop(),choices=optionsFor(id,1)
- modal('Listening check · '+(5-ids.length)+'/5',btn('▶ Listen','say(cards['+id+'].p[0])','gold')+choices.map(n=>btn(cards[n].p[1],'examAnswer('+n+')')).join(''))
- const token=seq
- examAnswer=n=>{if(seq===token)examRound(i,ids,score+Number(n===id))}
- say(cards[id].p[0])
-}
 function tones(t){return classTones(t)}
 function optionsFor(id,j){
  let set=[id]
@@ -7470,6 +7493,7 @@ function streetTap(ray){
  }
  if(person&&!hunted){
   const g=objective()
+  if(!jobPin&&!story.tracked&&canConverse(person,9))return sideStart(person)
   if(g?.main&&g.id===person.id){
    if(getClose(g))useGoal()
    else{stopRoute();newRouteKey()}
@@ -8257,11 +8281,12 @@ function frame(t){
  if((atTitle||locked)&&t-previous<29)return
  const dt=previous?Math.max(0,Math.min(.068,(t-previous)/1000)):1/60;previous=t
  if(!photoMode)recoverStance();pollPad(dt)
+ if(stillHarbor())return
  if(photoMode){muteDistrict();soundscape();photoRender(dt);return}
  if(!atTitle&&!locked&&!pop.open&&document.hasFocus()){
   streetBeat(dt)
   if(!tumble){if(activeRun?.outing)fairStep(activeRun,dt);else if(activeRun?.court)courtMove(activeRun,dt);else if(activeRun?.cup?.start>0){activeRun.cup.start-=dt;move(0)}else{move(dt);if(!tumble)stepGame(dt,t)}}
-  S.time=(S.time+dt/74)%24
+  advanceTownTime(dt)
   if(t-lastUI>80){HUD();newHud();lastUI=t}
   if(t-saveTime>4200){save();saveTime=t}
  }else suspendPlay()
@@ -8274,7 +8299,7 @@ function frame(t){
  dancers.forEach((m,i)=>{m.position.x=21+i+Math.sin(t*.00062+i)*1.29;m.rotation.y=Math.cos(t*.00062+i)*1.81;m.rotation.z=.068*Math.sin(t*.007+i)})
 
  if(tumble&&!pop.open&&!locked&&document.hasFocus())updateFall(dt)
- cityLife(t,dark);updateMotor();hero.visible=true;viewFrame(dt);crossingStep(dt);streetCamera(dt);recoilCamera();guardLens(dt);artFrame(t,dt,dark);animateCast(t);idleStreet(t,dt);nearBikes(t);focusCrowd();foldedFrame(t);relayFrame(t);patioFrame(t,dt);ringFrame(t,dt);anchorActors();showSteps(t);classScene(t,dt);workFrame(t,dt);passingFrame(t,dt);pruneCoast();sky.position.copy(cam.position);animateBay(t);renderStreet(t);if(activeRun?.snap!=null)printKite(activeRun);if(!frame.ready){frame.ready=true;streetReady()}
+ cityLife(t,dark);updateMotor();hero.visible=true;viewFrame(dt);crossingStep(dt);streetCamera(dt);recoilCamera();guardLens(dt);artFrame(t,dt,dark);animateCast(t);idleStreet(t,dt);nearBikes(t);focusCrowd();foldedFrame(t);relayFrame(t);patioFrame(t,dt);ringFrame(t,dt);anchorActors();showSteps(t);classScene(t,dt);workFrame(t,dt);passingFrame(t,dt);pruneCoast();sky.position.copy(cam.position);animateBay(t);renderStreet(t);locateCaller(t);if(activeRun?.snap!=null)printKite(activeRun);if(!frame.ready){frame.ready=true;streetReady()}
 }
 // Deep-water dispersion. Use identical phase, amplitude and crest sharpening on CPU and GPU.
 const seaLevel=-.57
@@ -8970,7 +8995,7 @@ const voiceFiles={}
 let recorded=new Set(Object.keys(voiceFiles)),voiceCacheAt=-Infinity,streetAfter=0,streetX,streetZ,streetSpeaker=null,streetLast='',streetClip=null
 const recentVoices=new Map()
 function readLibrary(){}
-// Optional distribution build with no packaged recordings. Only voices
+// For dialogue outside the included lessons, only voices
 // advertised as local by the OS are eligible. Never fall back to a remote
 // or default voice. Keep captions, text answers and tap choices available.
 let deviceLine=null
@@ -8996,7 +9021,11 @@ function localVoice(part=0,list=voices()){
 }
 function voiceCasting(){
  const list=voices(),count=list.length
- const note=count===0?'No Vietnamese voice found. Install one in your device’s speech settings, then refresh this list. You can still read and tap every reply.':
+ const packaged=schoolVoiceBank.packs.length>0
+ const preset=packaged?'<p>Class includes synthetic Vietnamese voices. Compare six speakers in the first eight classes.</p>'+
+  btn('Your example voice · '+(S.replyWoman?'Trúc Ly':'Minh Quân'),'sampleReplyVoice()')+
+  (count?btn('Lesson sound · '+(S.useDeviceVoice?'Installed voices':'Included voices'),'S.useDeviceVoice=!S.useDeviceVoice;save();voiceCasting()','green'):''):''
+ const note=count===0?'No additional Vietnamese voice installed. You can still read and tap replies.':
   count===1?'One Vietnamese voice available. Everyone shares it. Add another voice in device settings to hear different speakers.':
   'Tap a role to change its voice. Use Listen to check how it sounds. Available voices depend on your device.'
  const rows=count?speakerParts.map((title,i)=>{
@@ -9004,9 +9033,13 @@ function voiceCasting(){
   return '<div class="grid">'+btn(title+'<small>'+name+'</small>','chooseLocalVoice('+i+')')+
    btn('▶ Listen','testLocalVoice('+i+')')+'</div>'
  }).join(''):''
- modal('Vietnamese voices','<div class="caseKicker">INSTALLED ON THIS DEVICE</div><p>'+note+'</p>'+rows+
+ modal('Vietnamese voices',preset+'<div class="caseKicker">INSTALLED ON THIS DEVICE</div><p>'+note+'</p>'+rows+
   btn('Refresh list','voiceCasting()')+(count>1?btn('Use automatic choices','delete S.speakerCast;save();voiceCasting()'):'')+
   btn('Back to controls','preferences()','gold'),'casefile')
+}
+function sampleReplyVoice(){
+ S.replyWoman=!S.replyWoman;save();voiceCasting()
+ if(voicesAudible())classAudio('Mình tên là An.',false,2)
 }
 function chooseLocalVoice(i){
  const list=voices()
@@ -9019,7 +9052,7 @@ function chooseLocalVoice(i){
 function testLocalVoice(i){
  if(!pop.open||!voicesAudible())return message('Turn on sound and voice volume in Controls.')
  enableSpeechMotion()
- say(['Xin chào!','Chào bạn!','Mình tên là An.'][i],false,null,i)
+ stopSpeech();systemSay(['Xin chào!','Chào bạn!','Mình tên là An.'][i],false,i)
 }
 function deviceClip(text,part=speakerPart(streetSpeaker)){
  let utterance=null,expiry=0
@@ -9078,7 +9111,7 @@ function clearStreet(){
  const box=$('streetText');if(box)box.hidden=true
 }
 function streetLife(t){
- if(inWorkroom()||inClass()||radioNow||listeningNow()&&!streetClip)return
+ if(inWorkroom()||inClass()||radioNow||listeningNow()&&!streetClip||!streetClip&&(sideTalk||schoolDay()&&firstSteps()))return
  if(atTitle||activeRun||S.ride||hunted||locked)return
  if(!document.hasFocus()||S.sea||!window.Audio||!voiceContext||voiceContext.state!=='running'||S.streetOff||S.quiet||document.hidden||$('pop').open||recording||dialogue)return
  if(streetClip){
@@ -10228,6 +10261,7 @@ function getClose(g){
  return dist(S.sea||S,g)<(g.action==='venue'?(S.ride?3.82:2.25):g.action==='paper'?(S.ride?0:2.19):g.action==='photo'?6.8:S.ride?4.5:3.3)
 }
 function useGoal(){
+ if(lunchHere()){openStreetVoice();return true}
  if(inWorkroom()){roomAction();return true}
  if(inClass()){classAction();return true}
  if(nearRing()){visitRing();return true}
@@ -11059,9 +11093,41 @@ function tapGame(i){
  if(m.main)finishStep();else awardJob(m.kind,m.time,m.wasHelped)
 }
 
-const pop=$('pop'),touchUI=matchMedia('(pointer:coarse)').matches||innerWidth<760
+const pop=$('pop')
+let touchUI=matchMedia('(pointer:coarse)').matches||innerWidth<760
+window.addEventListener('resize',()=>{
+ const next=matchMedia('(pointer:coarse)').matches||innerWidth<760
+ if(next===touchUI)return
+ touchUI=next
+ if($('speechDoor'))delete $('speechDoor').dataset.on
+ if(typeof sideTalk!=='undefined'&&sideTalk&&document.activeElement?.id!=='sideText')drawSide()
+})
 const stat=(k,v)=>'<span>'+k+'</span><b>'+v+'</b>'
 function soundToggle(){S.quiet=!S.quiet;if(S.quiet){stopSpeech();muteDistrict()}$('soundToggle').textContent=S.quiet?'Sound off':'Sound on';save(true)}
+// Only a local boolean. No graphics strings are retained or transmitted.
+let softwareGraphics=false,showingHarbor=false
+function chooseInitialQuality(){
+ try{
+  const gl=renderer.getContext(),info=gl.getExtension?.('WEBGL_debug_renderer_info')
+  softwareGraphics=!!(info&&/SwiftShader|llvmpipe|softpipe|Software Rasterizer|Microsoft Basic Render|\bWARP\b/i.test(gl.getParameter(info.UNMASKED_RENDERER_WEBGL)))
+ }catch{}
+ if(softwareGraphics&&!S.eco){
+  S.eco=true;resize()
+ }
+}
+function stillHarbor(){
+ if(!softwareGraphics)return false
+ const still=S.eco&&(atTitle||locked||pop.open&&pop.classList.contains('dayPlan')&&!inClass())
+ // startPlay resets the body classes. Check the element, even if the
+ // previous frame was a title picture and the next is the day planner.
+ if(showingHarbor!==still||document.body.classList.contains('bayStill')!==still){
+  document.body.classList.toggle('bayStill',still)
+  showingHarbor=still
+ }
+ if(!still)return false
+ if(!frame.ready){frame.ready=true;streetReady()}
+ return true
+}
 // Each card enters the normal activity screen. The event code still owns
 // its rules, rewards, route and resume state. Browsing never starts a run.
 let activityPage=0
@@ -11087,7 +11153,7 @@ function activityList(){
   [2,'time',courseLabel(),dailyClass().name,classMap],
   [2,'radio','Talk in town','Try a greeting with a neighbor',voiceGuide],
   [2,'pin','Practice in town',lessons.seen.length?'Listen for a reply':'Start with today’s class',fieldBook],
-  [2,'case','Phrasebook','Search 96 exchanges',openWordbook],
+  [2,'case','Phrasebook','Search '+courseIds.length+' exchanges',openWordbook],
   [2,'coin','Night Bites','Order at six stalls',tasteBook],
   [2,'route','A Spare Stool','Join a table of friends',regularGuide],
   [2,'flag','Table for Two','Invite a friend for coffee or phở',mealBook],
@@ -11198,7 +11264,7 @@ function warnOfLastBoat(){
  clearPassBell()
  const el=lastBell.node=document.createElement('div')
  el.id='passBell';el.setAttribute('role','status');el.setAttribute('aria-live','polite')
- const words=n===1?'1 minute left · Export when the pass ends':'5 minutes left · Progress carries over to Full'
+ const words=chalkActive()?n+' min left · You can finish this class':n===1?'1 minute left · Export when the pass ends':'5 minutes left · Progress carries over to Full'
  el.textContent=words
  if(el.showPopover){
   el.popover='manual';document.body.append(el)
@@ -11284,19 +11350,22 @@ function ticketIndex(){
 function coverTicket(){
  const el=$('coverTrip')
  if(!el)return
- el.hidden=!!(locked||titleVoyage||story.heat||S.sea||story.ticket.done||story.intro&&!story.ticket.active)
+ el.hidden=!!(locked||titleVoyage||story.heat||S.sea)
  if(el.hidden)return
  const active=story.ticket.active,i=ticketIndex()
- if(FREE&&!active&&!story.intro){
-  // Make the five-stop outing the one-tap way in. All the original
+ if(!active){
+  // Make the school day the one-tap way in. All the original
   // standalone choices remain directly available below it.
   $('entrances').prepend(el)
   $('welcome').classList.add('firstSailing')
-  el.innerHTML=deskIcon('ferry',24)+'<b>Play free</b><span>Say hello, then solve the ferry case</span>'+deskIcon('arrow',18)
-  el.onclick=playWaterfront
-  $('playStory').textContent='Story only'
-  $('hook').innerHTML='Your father sold the night ferry yesterday.<br>He’s been dead for three years.'
-  $('pass').textContent=(elapsed>0?passTime()+' left':'20 min free')+'　·　No sign-in　·　Mic optional'+(storageOK?'':'　·　Session only')
+  el.innerHTML=deskIcon('ferry',24)+'<b>'+(FREE?'Play free':'School day')+'</b><span>'+(schoolDay()?'Continue day '+schoolDay().day:'Learn Vietnamese in town')+'</span>'+deskIcon('arrow',18)
+  el.onclick=startSchoolDay
+  if(!story.intro&&!schoolDay()){
+   $('playStory').textContent='Ferry trip'
+   $('playStory').onclick=playWaterfront
+  }
+  $('hook').innerHTML='Wake up by the water. Meet your teacher.<br>Try your Vietnamese on the street.'
+  if(FREE)$('pass').textContent=(elapsed>0?passTime()+' left':'20 min free')+'　·　No sign-in　·　Mic optional'+(storageOK?'':'　·　Session only')
   return
  }
  if(FREE&&active)$('entrances').prepend(el)
@@ -11304,7 +11373,7 @@ function coverTicket(){
   (active?(i+1)+'/5 · '+ticketStops[i][0]:'Guided trip · 5 stops')+'</span>'+deskIcon('arrow',16)
 }
 function playWaterfront(){
- if(!FREE||!atTitle||locked||pop.open)return
+ if(!atTitle||locked||pop.open)return
  takeTicket('story')
 }
 // First story catch. The bob slows on the first pass and comes to rest
@@ -12350,56 +12419,7 @@ async function watchPermission(a){
 
 // Yesterday's words in a new setting. The host is different from the class
 // exercise and the first prompt never prints the player's answer.
-const streetMemories=[
- ['shop','Vy is writing a label for a new shirt. The two of you have never met.'],
- ['port','A boat from overseas has just tied up. Imagine you are one of the visitors.'],
- ['friend','The radio crackles. A friend wants to know if you caught the announcement.'],
- ['home','You run into your neighbor as you leave the house with an empty basket.'],
- ['cook','The noodle counter is trying a new drinks menu.'],
- ['friend','A friend is collecting orders before heading to the café.'],
- ['store','You and a friend are packing lunch for the boat.'],
- ['cafe','The evening shift is closing the till.'],
- ['orchard','The growers are loading fruit for tomorrow’s stalls.'],
- ['shop','Someone is sharing a box of fruit from home.'],
- ['store','One basket of mangoes has been on the shelf all week.'],
- ['market','You are helping at a stall when the next customer arrives.'],
- ['home','Your neighbor sees the first green shoots on the windowsill.'],
- ['cook','Everyone is getting ready to wash down the hot kitchen.'],
- ['friend','Clouds gather over the little garden by the beach.'],
- ['port','You have one last knot to tie before the boat leaves.'],
- ['east','A visitor has unfolded a map upside down.'],
- ['market','Someone in the queue needs directions.'],
- ['post','A friend phones while you are heading into town.'],
- ['west','The scenery outside the bus looks unfamiliar.'],
- ['port','The early boat went out before breakfast.'],
- ['market','A food vendor is checking a guest’s order. Answer in character.'],
- ['east','A neighbor asks you to try a new meat-free dish.'],
- ['cafe','Two empty bowls are on the table when the bill arrives.'],
- ['shop','A local walking group is planning an outing.'],
- ['home','The people downstairs are arranging a lift to the cinema.'],
- ['post','There is a birthday picnic coming up. Dark clouds are moving in.'],
- ['friend','Roadworks have put your afternoon plans in doubt.'],
- ['port','You check your pockets just after a taxi pulls away.'],
- ['motor','A delivery van is still running beside you as you try to make a call.'],
- ['cafe','An order comes out wrong. You may have mixed up two tables.'],
- ['shop','The guesthouse manager has come to see about your room.'],
- ['friend','Someone spots the family photo tucked into your bag.'],
- ['west','A friend asks about the long ride home.'],
- ['home','You find a photo of the day you met, with a very wet scooter.'],
- ['motor','A mechanic spots the old Huế sticker on your helmet.'],
- ['home','A renter is comparing two places to live.'],
- ['friend','The team is deciding whether to try a new route.'],
- ['port','You check the time again. The last ferry is already boarding.'],
- ['cafe','A message arrives over coffee and you can’t stop smiling.'],
- ['shop','A customer needs some extra festival shirts in a hurry.'],
- ['orchard','A restaurant wants a standing order of produce.'],
- ['post','Two shops are sharing the cost of a delivery.'],
- ['market','A stallholder wants a firm date before placing a large order.'],
- ['friend','You are looking through old pictures of a difficult project.'],
- ['cafe','A newcomer to the language club asks how you keep going.'],
- ['east','A friend is nervous about speaking up at work.'],
- ['home','It’s the last evening of the year. A neighbor puts the kettle on.']
-]
+// streetMemories comes from the compiled curriculum.
 const familyCards=[
  ['Muối tiêu chanh','Lime and pepper dip','Mai','Mix a pinch of salt with cracked black pepper. Squeeze in fresh lime at the table. Dip a piece of cucumber and adjust the lime.','Chanh · lime'],
  ['Cà phê sữa đá','Iced milk coffee','Vy','Pour strong brewed coffee over a spoonful of sweetened condensed milk. Stir until the streaks disappear. Let it cool, then pour over ice.','Đá · ice'],
@@ -12422,10 +12442,10 @@ function otherDay(day=calendarDay(),b=story.school){
  // Completing today's class or doing a notebook review never hides this turn.
  const last=b.history.filter(d=>d<day).at(-1)||(b.last<day?b.last:'')
  const gap=last?Math.max(0,dayNumber(day)-dayNumber(last)-1):0
- const step=gap%Math.min(prior+1,48)
- const pair=lessonPlan(prior-step).ids,id=pair[1-(Math.floor(gap/Math.min(prior+1,48))%2)]
+ const step=gap%Math.min(prior+1,syllabus.length)
+ const pair=lessonPlan(prior-step).ids,id=pair[1-(Math.floor(gap/Math.min(prior+1,syllabus.length))%2)]
  if(!b.seen.includes(id))return null
- const [where,setting]=streetMemories[Math.floor(id/2)]
+ const [where,setting]=streetMemories[dayOf(id)]
  return {where,setting,id,day}
 }
 function memoryLink(){
@@ -12495,7 +12515,7 @@ function answerMemory(text,how,el){
  if(!replyMatches(id,text,how)){
   if(el)el.disabled=true
   if(how!=='voice')a.help=true
-  $('answerNote').textContent=how==='voice'?'No clear match. Try again or show the choices.':situations[Math.floor(id/2)]
+  $('answerNote').textContent=how==='voice'?'No clear match. Try again or show the choices.':situations[dayOf(id)]
   return
  }
  const solo=!a.help&&how!=='tap'&&!pop.querySelector('.memoryHints').open
@@ -12693,7 +12713,7 @@ function bindControls(){
 
 // Only coarse timing and game state. No transcripts, audio, URLs, filenames,
 // free text, device identifiers or other localStorage values enter a report.
-const releaseId='5e2ed7345e55'
+const releaseId='de74ad1ec560'
 const sessionMeter={intervals:new Float32Array(1800),count:0,last:0,lost:0,resumed:0,errors:0,mode:null}
 function watchFrame(t){
  const a=sessionMeter
@@ -12773,7 +12793,7 @@ function creditPage(){
 function supportPage(){
  const r=reportData()
  modal('Privacy and support','<div class="caseKicker">'+r.edition.toUpperCase()+'　 /　 '+releaseId+'</div>'+
-  '<p>Voice is optional. This edition includes no recorded voices. Listening uses an installed Vietnamese voice. Speaking needs an installed Vietnamese recognition pack. The game does not record to disk or upload your voice. A match can be wrong.</p>'+
+  '<p>Voice is optional. Classroom lines use included Vietnamese audio and installed voices. Speak checks words on this device when supported. The optional classroom recorder lets you listen to your own voice. The game does not record to disk or upload your voice. A match can be wrong.</p>'+
   '<p>Tap Stop to mute. Leaving the conversation, changing tabs or losing focus also stops listening. To revoke permission, use your browser’s site settings. You can type or choose replies instead.</p>'+
   '<p>Progress, practice dates, settings, race traces and photo souvenirs stay in this browser. Backups include progress and lesson history. Store them privately. Clear browser data only after exporting.</p>'+
   '<p>'+(locked?'Choose Erase local data below to delete this edition’s data.':'To delete this edition’s local data, reload and choose Manage saves.')+' Remove downloaded files separately. Other editions keep their own progress.</p>'+
@@ -13458,7 +13478,7 @@ function drawReceiver(m){
 // shipped lines and aggregate counts can go into the optional postcard.
 function souvenirPhrase(){
  const known=story.school.seen
- const id=known.includes(1)?1:known.find(i=>cards[i]?.p?.[0])
+ const id=schoolDay()?known.at(-1):known.includes(1)?1:known.find(i=>cards[i]?.p?.[0])
  if(id!=null)return {id,vi:cards[id].p[0],en:cards[id].p[1]}
  return {id:null,vi:'Hẹn gặp lại nhé!',en:'See you again!'}
 }
@@ -13497,23 +13517,26 @@ function landingTicket(detail=false){
  if(!locked)return
  const line=souvenirPhrase(),step=ticketIndex(),school=story.school
  const numbers=(values)=>'<div class="pierStats">'+values.map(([n,t])=>'<div><b>'+n+'</b>'+t+'</div>').join('')+'</div>'
- const stops=step===5?'All five stops':step?step+' of 5 stops':'South bank'
+ const schoolTrip=!!schoolDay()&&!story.ticket.active
+ const stops=schoolTrip?'Day '+schoolDay().day:step===5?'All five stops':step?step+' of 5 stops':'South bank'
  const pic='<div class="pierSlip"><canvas width="800" height="207" id="pierView" aria-hidden="true"></canvas>'+
-  '<div class="pierStrip"><b>VÉ PHÀ　/　BẾN MÂY</b><span>'+stops+'</span></div>'+stampStrip(step)+'</div>'
+  '<div class="pierStrip"><b>'+(schoolTrip?'LỚP HỌC':'VÉ PHÀ')+'　/　BẾN MÂY</b><span>'+stops+'</span></div>'+(schoolTrip?'':stampStrip(step))+'</div>'
  const head='<div class="caseKicker">WATERFRONT　/　20 MINUTES PLAYED</div>'
- const stats=numbers([[story.chapter+' / 4','Chapters'],[eventCount(),'Jobs'],[school.seen.length,'Exchanges']])
+ const stats=numbers(schoolTrip?[[school.total,'Lessons'],[school.seen.length,'Exchanges'],[school.field.length,'Tried in town']]:
+  [[story.chapter+' / 4','Chapters'],[eventCount(),'Jobs'],[school.seen.length,'Exchanges']])
  const help=checkpointWarning()
  const transfer=(help?'<div class="brief pierWarning">'+help+'</div>':'')+tripHandoff()+exportButton('gold')
  const review='<section class="pierLesson"><small>'+(line.id!=null?'FROM YOUR LESSON':'FROM MINH')+'</small>'+
   '<strong lang="vi">'+line.vi+'</strong><details><summary>English meaning</summary><span>'+line.en+'</span></details>'+
-  (line.id!=null?btn('Listen again','schoolListen('+line.id+',0,true)','pierListen'):'')+'</section>'
+  (line.id!=null&&voicesAudible()&&(voices().length||recorded.has(line.vi))?btn('Listen again','schoolListen('+line.id+',0,true)','pierListen'):'')+
+  (schoolTrip&&line.id!=null?'<details><summary>Remember your reply?</summary><strong lang="vi">'+cards[line.id].p[2]+'</strong><span>'+cards[line.id].p[3]+'</span></details>':'')+'</section>'
  const finalNote=curStep()?'<div class="brief">Next lead　·　'+curStep()[2]+'</div>':
   '<div class="brief">'+(story.notes.length?bookText(story.notes.at(-1)[1]):'The fishing boats are back in port.')+'</div>'
  const contents=detail?
   btn('Back to your ticket','landingTicket()','text backSlip')+stats+
   numbers([[S.cash,'Coins'],[S.xp,'XP'],[story.rep,'Reputation'],[cupWins(),'Cup wins'],[story.photos.length,'Photos'],[S.caught,'Fish']])+
-  '<p>'+classCounts(school)+'</p><p>'+S.jobs+' courier trips　·　'+S.served+' coffees</p>'+review+finalNote+transfer:
-  pic+stats+transfer+btn('View your trip','recap()')
+  '<p>'+classCounts(school)+'</p><p>'+S.jobs+' courier trips　·　'+S.served+' coffees</p>'+review+(schoolTrip?'':finalNote)+transfer:
+  pic+stats+(schoolTrip&&line.id!=null?review:'')+transfer+btn('View your trip','recap()')
  modal(detail?'Your trip':'Until next time',head+contents+souvenirTools()+
   '<div class="pierLinks">'+btn('Rate the trial','pilotNote(true)','text rateTrip')+supportLink()+'</div>','endcard landingSlip')
  if($('pierView'))drawPier($('pierView').getContext('2d'))
@@ -13947,6 +13970,7 @@ function favorActors(t,dt){
 
 function boot(){
  classInvitation()
+ chooseInitialQuality()
  bindControls()
  story.resume=checkRun(story.resume,story)
  story.ticket=readTicket(story)
@@ -13976,11 +14000,11 @@ function boot(){
   if(locked||sceneStep)return
   closePop()
  }
- if(FREE&&elapsed>=allowance)endPass()
+ if(FREE&&elapsed>=allowance&&!restoreLastClass())endPass()
  watchDisplay()
 }
 function endPass(){
- if(locked)return
+ if(locked||graceClass())return
  if(inClass())leaveClass()
  locked=true;elapsed=allowance;writeTime()
  clearPassBell()
@@ -14006,18 +14030,19 @@ function startPlay(n){
   startHeat(0);canvas.focus()
   ping('Patrol still active  ·  Stop to report the incident')
  }else if(n&&curStep()&&!story.intro)beginStory()
- else {canvas.focus();if(!story.intro&&!n)ping(touchUI?'Tap the top left for story and jobs':shortcutText('K   Story & jobs     /     E   Talk     /     M   Map'))}
+ else {canvas.focus();if(!story.intro&&!n&&!schoolDay())ping(touchUI?'Tap Hello near someone':shortcutText('WASD   Move     /     Z   Hello     /     Y   Class'))}
  save();HUD();newHud();showCheckpointStatus()
 }
 function highControl(e){
  if(e.metaKey||e.altKey||e.ctrlKey)return false
  const k=gameKey(e),tap=!e.repeat
  if(locked)return true
+ if(sideKeys(e,k,tap))return true
  if(roomKeys(e,k,tap))return true
  if(activityKeys(e,k))return true
  if(atTitle){
   if(!pop.open&&tap&&k==='enter'&&document.activeElement.tagName!=='BUTTON'){
-   if(FREE&&!$('coverTrip').hidden)$('coverTrip').click()
+   if(!$('coverTrip').hidden)$('coverTrip').click()
    else startPlay(1)
   }
   return true
@@ -14807,7 +14832,7 @@ function menu(){
  if(hunted&&!activeRun)return patrolPage()
  if(activeRun)return boardScreen()
  if(S.sea)return legacyMenu()
- modal('Bến Mây','<div class="caseKicker">'+(FREE?'WATERFRONT  /  '+passTime()+' LEFT':'HIGH TIDE  /  FULL EDITION')+'</div>'+btn('Resume','closePop()','gold')+(cityOpen()?btn('All activities','activities()','green'):'')+btn('Story & street jobs','boardScreen()')+(cityOpen()?classLink()+(!S.ride?btn('Talk in town　<kbd>Z</kbd>','voiceGuide()'):''):'')+(cityOpen()?btn('City guide　<kbd>N</kbd>','cityGuide()'):'')+btn('Street map','townMap()')+btn('Wardrobe','wardrobe()')+(!interiorMode?btn('Photo mode   <kbd>P</kbd>','cameraOpen()'):'')+(!interiorMode&&!S.ride?btn('Watch the street   <kbd>I</kbd>','closePop();streetEyes()'):'')+btn('Controls & settings','preferences()')+supportLink()+exportButton()+(!FREE?btn('River boat','riverLaunch()')+btn('Island voyage','launchBoat()'):'')+btn('Rest until '+(S.time>17||S.time<6?'sunrise':'sunset'),'S.time=S.time>17||S.time<6?7.5:17.95;closePop()')+btn('Return to the pier','returnPier()','text')+saveFooter(),'casefile')
+ modal('Bến Mây','<div class="caseKicker">'+(FREE?'WATERFRONT  /  '+passTime()+' LEFT':'HIGH TIDE  /  FULL EDITION')+'</div>'+btn('Resume','closePop()','gold')+(cityOpen()?btn('All activities','activities()','green'):'')+btn('Story & street jobs','boardScreen()')+(cityOpen()?classLink()+(!S.ride?btn('Talk in town　<kbd>Z</kbd>','voiceGuide()'):''):'')+(cityOpen()?btn('City guide　<kbd>N</kbd>','cityGuide()'):'')+btn('Street map','townMap()')+btn('Wardrobe','wardrobe()')+(!interiorMode?btn('Photo mode   <kbd>P</kbd>','cameraOpen()'):'')+(!interiorMode&&!S.ride?btn('Watch the street   <kbd>I</kbd>','closePop();streetEyes()'):'')+btn('Controls & settings','preferences()')+supportLink()+exportButton()+(!FREE?btn('River boat','riverLaunch()')+btn('Island voyage','launchBoat()'):'')+(schoolDay()?(cityOpen()?(schoolDay().done?btn('Sleep until 6 a.m.','sleepAtHome(false)'):btn('Today’s schedule','dayPlanner()')):''):btn('Rest until '+(S.time>17||S.time<6?'sunrise':'sunset'),'S.time=S.time>17||S.time<6?7.5:17.95;closePop()'))+btn('Return to the pier','returnPier()','text')+saveFooter(),'casefile')
 }
 function preferences(){
  modal('Controls',btn('Graphics  ·  '+renderPreset()+'<small>'+canvas.width+' × '+canvas.height+' px'+(supportsUltra()?'   ·   4K available':'')+'</small>','displaySettings()')+btn('Accessibility and keyboard','accessPage("menu")','green')+shortcutText('<p>WASD move　 ·　 Drag to look　 ·　 L mouse look<br>Left / Right turn view　 ·　 Shift sprint<br>Space jump on foot　 ·　 Q call vehicle<br>E interact　 ·　 R fish　 ·　 F ride or park<br>W accelerate　 ·　 S brake or reverse<br>A / D steer　 ·　 Shift boost　 ·　 G horn · Q call ride<br>Space brake on scooter / handbrake in coupe<br>K story and jobs　 ·　 N city guide　 ·　 M map<br>Y Vietnamese class　 ·　 Z Talk in town　 ·　 O Cloud Radio<br>C Camera　 ·　 H Hide HUD　 ·　 I Watch the street<br>P Photo mode　 ·　 V Wardrobe<br>B bag　 ·　 J journal　 ·　 Esc menu</p>')+'<small>Touch controls use the left stick and a swipe on the view. Tap the objective to find jobs.</small><small>Controller · Left stick move, right stick look. A jump, X interact, Y ride, B jobs. RT / LT drive, RB sprint or boost. D-pad menus, A confirm.</small>'+btn('Sound  ·  '+(S.quiet?'Off':'On'),'soundToggle();preferences()')+voiceVolumeButton('preferences')+btn('Vietnamese voices<small>Choose voices for the cast and your replies</small>','voiceCasting()')+btn('Street ambience  ·  '+(S.ambience===false?'Off':'On')+'<small>Harbor birds, rigging, rain and insects</small>','S.ambience=S.ambience===false;save();preferences()')+trafficSetting()+btn('Footsteps  ·  '+(S.stepsOff?'Off':'On'),'S.stepsOff=!S.stepsOff;preferences()')+btn('Street voices  ·  '+(S.streetOff?'Off':'On'),'S.streetOff=!S.streetOff;preferences()')+btn('Local story voice  ·  '+(S.linesOff?'Off':'On')+'<small>Uses an installed Vietnamese voice when available</small>','S.linesOff=!S.linesOff;preferences()')+btn('Race assist  ·  '+(S.rawSteering?'Off':'On')+'<small>Slow before corners and straighten on exit</small>','S.rawSteering=!S.rawSteering;preferences()')+btn('Camera  ·  '+streetViews[viewIndex()]+'<small>'+capFor('c')+' cycles the view while playing</small>','changeView(true)')+btn('Weather  ·  '+weatherNames[currentWeather()]+'<small>'+(S.eco?'Lighter showers in Performance mode':'Story follows the hour and your chapter')+'</small>','changeWeather()')+btn('Hide HUD while idle  ·  '+(S.idleView===false?'Off':'On')+'<small>Free roam on desktop. Move to restore controls.</small>','S.idleView=S.idleView===false;save();preferences()')+btn('Back','menu()','gold'),'casefile')
@@ -14931,6 +14956,7 @@ function newHud(){
  if(!hunted&&!a&&!interiorMode&&!S.sea&&!touchUI&&!g&&!S.ride)$('legend').textContent='WASD   Move       E   Interact       T   Jobs       K   Story       M   Map';outingHud(g);serviceHud()
  tasteCue();practiceCue();reportCue();mealCue();ringCue();regularCue();favorHud()
  if(!interiorMode)drawMap($('radar'))
+ schoolHud()
 }
 function markerCanWalk(g){
  return !!(g?.main||g?.job||g?.user||g?.ticket||g?.favor!=null||g?.watch!=null||g?.porch||g?.memory||g?.taste!=null||g?.lesson!=null||g?.seating!=null||g?.meal||g?.report!=null||g?.ring||g?.action==='place'&&g.id||g?.action==='paper'||g?.action==='photo'||g?.action==='outing'||g?.action==='venue')&&
@@ -15021,7 +15047,7 @@ function unpackPass(data){
  const keys=[...(full?gigKeys:gigKeys.slice(0,7)),...raceKeys,...relayKeys,...cityKeys]
  const ids=residents.filter(p=>full||p.z>=-66.6).map(p=>p.id)
  const out=Object.assign(fresh(),{x:-13.52,z:9.09,yaw:1.944,route:'',time:17.82,lead:false,showVI:true})
- for(const k of ['quiet','eco','rawSteering','ambience','streetOff','stepsOff','trafficVolume','linesOff','idleView','weather','view','reducedMotion','textSize','keymap','strongUI','easyTap','streetCaptions','speechVolume','cityVolume'])if(S[k]!=null)out[k]=S[k]
+ for(const k of ['quiet','eco','rawSteering','ambience','streetOff','stepsOff','trafficVolume','linesOff','idleView','weather','view','reducedMotion','textSize','keymap','strongUI','easyTap','streetCaptions','speechVolume','cityVolume','replyWoman','useDeviceVoice'])if(S[k]!=null)out[k]=S[k]
  for(const k of carryFields)out[k]=number(v[k])
  out.owned=list(v.owned,Object.keys(goods).filter(k=>!items.includes(k)))
  if(chapter>=1&&!out.owned.includes('scooter')||chapter>=4&&!out.owned.includes('car'))fail()
@@ -15050,7 +15076,15 @@ function unpackPass(data){
  out.high.resume=checkRun(h.resume,out.high,!full)
  if(typeof cleanSchool==='function'){
   const book=out.high.school=cleanSchool(h.school)
-  if(!full)book.air.fill(0,4)
+  if(!full){
+   book.air.fill(0,4)
+   // Extra Waterfront days were rotating reviews of the opening 12 units.
+   // They carry attendance and earned rewards, never skip unseen Full days.
+   if(book.total>=48&&syllabus.length>48){
+    book.alumni+=book.total-48;book.total=48
+    book.partial=book.total;book.step=0;book.chalk=book.rehearse=null
+   }
+  }
  }
  if(full){
   out.loads=number(v.loads??0)
@@ -23554,10 +23588,30 @@ function prepareStreetGroups(){
 // Reuse the transforms just submitted to the reflection camera. Interleave
 // stationary shadow updates with mirror updates. Never reuse a stale map on
 // a camera cut, a new sun direction, a fast vehicle or a long frame.
+let firstRoomDraw=true
 function renderStreet(t){
+ // Exclude long synchronous GPU setup stalls from the active trial timer.
+ // A long but responsive interval between frames still counts normally.
+ const charge=FREE&&clockMark!==null
+ const started=charge||sideTalk?performance.now():0,chat=sideTalk
+ const first=firstRoomDraw&&inClass()
+ if(first)firstRoomDraw=false
  paintingStreet=true
  try{return drawSunlight(t)}
- finally{paintingStreet=false}
+ finally{
+  paintingStreet=false
+  if(charge&&clockMark!==null||chat){
+   const stalled=performance.now()-started
+   if(stalled>250){
+    if(charge&&clockMark!==null)clockMark+=stalled
+    // Shaders may block the main thread for the entire reply window.
+    if(chat&&chat===sideTalk)chat.at+=stalled
+   }
+   // Software renderers finish the first room asynchronously. Skip just
+   // its first frame interval. All subsequent study time counts as usual.
+   if(first&&softwareGraphics&&charge)clockMark=null
+  }
+ }
 }
 function drawSunlight(t){
  const map=renderer.shadowMap
@@ -28614,7 +28668,8 @@ function noteTaste(id,p){
  const i=p.stall,v=tastingList[i],b=bites(),a=exchange.thread,live=localEar.live
  const windowReply=pop.open&&pop.classList.contains('streetChat')&&a?.who===p&&a.ids?.[a.index]===id&&a.answered
  const walkReply=live?.walk&&live.contact===p&&live.phase==='listen'&&!live.asking&&live.id===id
- if(!(windowReply||walkReply)||!canConverse(p))return
+ const street=sideTalk?.phase==='reply'&&sideTalk.p===p&&sideTalk.id===id&&canConverse(p,3.3)
+ if(!(windowReply||walkReply||street)||!canConverse(p))return
  if(id===1&&i===0&&story.ticket.active&&story.school.seen.includes(1))story.ticket.met=true
  if(id===v.ids[0]&&!b.orders.includes(i)){
   b.orders.push(i)
@@ -28637,6 +28692,7 @@ function noteTaste(id,p){
  const reward={i,first,complete:b.stamps.length===6}
  if(windowReply)a.tasting=reward
  if(walkReply)live.tasting=reward
+ if(street)sideTalk.receipt=tasteLabel(reward)
 }
 function tasteLabel(result){
  return (result.first?'+10 XP　 ·　 ':'')+(result.complete?(result.first?'Citrus silk unlocked':'All six tastes'):bites().stamps.length+' of 6 tastes')
@@ -28726,6 +28782,7 @@ function tasteMedallion(i,stamped=false){
   (stamped?dot(51,50,11,'#116655',1.3)+line('M46 50L50 54L57 46','#fff9df',2.8):'')+'</svg>'
 }
  
+
 // Food at the night market. One batched mesh per tray, reused at both
 // windows and for the close-up. Measurements are metres, board top at y=0.
 const tastingDishes=new Map()
@@ -29605,7 +29662,8 @@ function noteTableReply(p,id){
  const a=exchange.thread,live=localEar.live
  const panel=pop.open&&pop.classList.contains('streetChat')&&a?.who===p&&a.ids?.[a.index]===id&&a.answered
  const walk=live?.walk&&live.contact===p&&live.id===id&&live.phase==='listen'
- if(!panel&&!walk)return
+ const street=sideTalk?.phase==='reply'&&sideTalk.p===p&&sideTalk.id===id&&canConverse(p,3.3)
+ if(!panel&&!walk&&!street)return
  const first=table[i]<3
  if(first&&p.topics[table[i]]===id)table[i]++
  if(table[i]!==3||id!==p.topics[2])return
@@ -29613,6 +29671,7 @@ function noteTableReply(p,id){
  if(jobPin?.seating===i){jobPin=routePreview=null;stopRoute()}
  if(panel)a.tip=i
  if(walk)live.tip=i
+ if(street)sideTalk.receipt='Table conversation complete'
 }
 function tableTip(i){
  const info=stoolStories[i],names=quietTables[i].info
@@ -36730,6 +36789,7 @@ function stopListening(result=''){
  const a=localEar.live
  if(!a)return
  localEar.live=null
+ if(a.recorder)discardRecording(a)
  clearTimeout(a.deadline);a.unwatch?.()
  a.pending?.abort()
  if(a.walk)endWalkTalk(a)
@@ -36745,12 +36805,13 @@ function stopListening(result=''){
  a.samples=null;a.history=null
  const b=pop.querySelector('.listenNow')
  if($('micHint'))delete $('micHint').dataset.hearing
- if(b){b.setAttribute('aria-label','Use microphone');b.setAttribute('aria-pressed','false');b.querySelector('span').textContent='Speak'}
+ if(b){b.setAttribute('aria-label','Use microphone');b.setAttribute('aria-pressed','false');b.querySelector('span').textContent=a.task==='challenge'?'Record':'Speak'}
  $('liveMic').hidden=true
  document.body.classList.remove('earsOpen')
  streetVoiceButton()
- if(result)earHint(result)
- else if($('micHint'))$('micHint').textContent='Microphone off. Type or choose a reply.'
+ if(a.side&&sideTalk){sideTalk.hint=result||'';drawSide()}
+ else if(result)earHint(result)
+ else if($('micHint'))$('micHint').textContent=a.task==='challenge'?'Microphone off. You can record again.':'Microphone off. Type or choose a reply.'
 }
 // Keep the next uncompleted line in view if a device goes away, a speech
 // pack ends early, or an example is missing from a hosted game. A new mic
@@ -36762,6 +36823,16 @@ function micFailure(a,reason){
 }
 function spokenTarget(){
  const task=$('spokenText')?.closest('.speakRow')?.dataset.task
+ if(task==='class'&&chalkActive()){
+  const c=chalkSession(),q=c.q
+  if(!q?.input||c.stage!=='ask')return null
+  const targets=q.kind==='speak'?[q.vi,exchangeVariant(c.id)[3],...(courseRows[courseOrdinal.get(c.id)].accepted||[])]:[q.vi]
+  return {task,targets:[...new Set(targets)],id:q.kind==='speak'?c.id:undefined}
+ }
+ if(task==='starting'&&activeCheck()){
+  const id=startingQuiz.id
+  return {task,id,targets:[cards[id].p[2],exchangeVariant(id)[3]]}
+ }
  if(task==='memory'&&exchange.thread?.cue)return {task,id:exchange.thread.id,targets:[cards[exchange.thread.id].p[2]]}
  if(task==='field'){
   const a=currentEarVisit()
@@ -36780,6 +36851,7 @@ function spokenTarget(){
  return {task,targets:id===0?[cards[0].p[2],cards[0].p[0]]:[cards[id].p[2]],id}
 }
 function listenReply(){
+ if(localEar.live?.recorder)return finishRecording(localEar.live)
  if(listeningNow()){stopListening();return}
  const cue=talkCommands(spokenTarget())
  if(cue)startListening(cue)
@@ -36794,10 +36866,12 @@ function turnOnStreetVoice(walk=false){
 function earAllowed(a){
  if(displaySuspended||!a||localEar.live!==a||document.hidden||!document.hasFocus()||locked||atTitle||tumble)return false
  if(a.task==='street')return mayGreet()
+ if(a.task==='challenge')return activeChallenge()===a.challenge
  return pop.open&&a.element===$('spokenText')
 }
 function earMatch(a,text){
  if(!earAllowed(a))return
+ if(a.side)return sideChoose(text,'voice')
  if(a.walk)return walkReply(a,text)
  if(a.multi)return mealVoiceResult(a,text)
  if(a.task==='street'){
@@ -36823,7 +36897,7 @@ async function startListening(cue){
  if(localEar.live)return
  stopRadio();enableSpeechMotion();stopSpeech();quietInvite()
  const a=localEar.live={...cue,element:$('spokenText'),tag:++localEar.tag}
- a.deadline=setTimeout(()=>{if(localEar.live===a)stopListening('Microphone off. Tap to try again.')},cue.task==='street'?90000:cue.multi?60000:11500)
+ a.deadline=setTimeout(()=>{if(localEar.live===a)stopListening('Microphone off. Tap to try again.')},cue.task==='street'?90000:cue.multi?60000:cue.task==='class'?25000:11500)
  document.body.classList.add('earsOpen')
  if(cue.task==='street'){
   $('liveMic').hidden=false
@@ -36837,6 +36911,7 @@ async function startListening(cue){
  }
  try{
   markListener(a);watchPermission(a)
+  if(a.recordOnly)return await recordOnDevice(a)
   const SR=window.SpeechRecognition||window.webkitSpeechRecognition
   let installed=false
   if(SR&&typeof SR.available==='function'&&'processLocally' in SR.prototype){
@@ -36855,7 +36930,7 @@ async function startListening(cue){
       const row=e.results[i]
       if(!row.isFinal)continue
       const lines=Array.from(row,x=>x.transcript)
-      const option=lines.find(text=>a.targets.some(q=>phraseMatches(text,q))||a.id===1&&isIntroduction(text))
+       const option=lines.find(text=>a.targets.some(q=>phraseMatches(text,q))||a.id===1&&isIntroduction(text)||a.id===3&&exampleFrom(text)>=0||a.id!=null&&courseResponse(a.id,text))
       if(option||a.task!=='street'&&lines.length)return earMatch(a,option||lines[0])
      }
     }
@@ -36874,6 +36949,7 @@ async function startListening(cue){
     engine.start();return
    }
   }
+  if(canClassTake(a))return await recordOnDevice(a)
   micFailure(a,'No installed Vietnamese recognition pack. Type or tap a reply.')
  }catch(e){
   if(localEar.live!==a)return
@@ -37168,15 +37244,251 @@ function walkTalkFrame(a){
  }else if(a.phase==='bye'&&age>1620)stopListening('Conversation complete　 ·　 Mic off')
 }
 
+// Course packs contain only authored stock-voice MP3s. The standalone
+// game embeds them. Hosted editions load one small integrity-checked unit
+// at a time, with no user input, microphone data, cookies or query strings.
+const schoolVoiceBank=/* COURSE_AUDIO */{"map":{"Xin chào!":[["bac2",0,0],["bac1",0,7],["trung1",0,10],["trung2",0,11],["nam1",0,12],["nam2",0,13]],"Chào bạn!":[["bac1",0,1],["bac2",0,8],["trung1",0,14],["trung2",0,15],["nam1",0,16],["nam2",0,17]],"Xin chào":[["bac2",0,2]],"bạn":[["bac2",0,3]],"Chào cô!":[["bac2",0,4]],"Tạm biệt!":[["bac2",0,5]],"Chào cậu!":[["nam2",0,6],["bac2",0,9]],"Bạn tên gì?":[["bac2",0,18],["bac1",0,25],["trung1",0,28],["trung2",0,29],["nam1",0,30],["nam2",0,31]],"Mình tên là An.":[["bac1",0,19],["bac2",0,26],["trung1",0,32],["trung2",0,33],["nam1",0,34],["nam2",0,35]],"tên":[["bac2",0,20]],"mình":[["bac2",0,21]],"Mình tên là Mai.":[["bac2",0,22]],"Tên bạn là gì?":[["trung1",0,23],["bac2",0,27]],"Mình là An.":[["bac1",0,24]],"Bạn khỏe không?":[["bac2",0,36],["bac1",0,44],["trung1",0,47],["trung2",0,48],["nam1",0,49],["nam2",0,50]],"Mình khỏe, cảm ơn.":[["bac1",0,37],["bac2",0,45],["trung1",0,51],["trung2",0,52],["nam1",0,53],["nam2",0,54]],"khỏe":[["bac2",0,38]],"cảm ơn":[["bac2",0,39]],"Cảm ơn!":[["bac2",0,40]],"Mình khỏe.":[["bac2",0,41]],"Bạn có khỏe không?":[["bac1",0,42],["bac2",0,46]],"Mình vẫn khỏe.":[["bac1",0,43]],"Bạn đến từ đâu?":[["bac2",0,55],["bac1",0,64],["trung1",0,67],["trung2",0,68],["nam1",0,69],["nam2",0,70]],"Mình đến từ Mỹ.":[["bac1",0,56],["bac2",0,65],["trung1",0,71],["trung2",0,72],["nam1",0,73],["nam2",0,74]],"từ đâu":[["bac2",0,57]],"đến từ":[["bac2",0,58]],"từ":[["bac2",0,59]],"ở đâu":[["bac2",0,60]],"Việt Nam":[["bac2",0,61]],"Bạn từ đâu đến?":[["trung2",0,62],["bac2",0,66]],"Mình đến từ Việt Nam.":[["bac1",0,63]],"Bạn nói tiếng Việt không?":[["bac2",0,75],["bac1",0,82],["trung1",0,85],["trung2",0,86],["nam1",0,87],["nam2",0,88]],"Một chút thôi.":[["bac1",0,76],["bac2",0,83],["trung1",0,89],["trung2",0,90],["nam1",0,91],["nam2",0,92]],"tiếng Việt":[["bac2",0,77]],"một chút":[["bac2",0,78]],"nói":[["bac2",0,79]],"Bạn biết tiếng Việt không?":[["nam1",0,80],["bac2",0,84]],"Mình biết một chút.":[["bac1",0,81]],"Bạn hiểu không?":[["bac2",0,93],["bac1",0,100],["trung1",0,102],["trung2",0,103],["nam1",0,104],["nam2",0,105]],"Bạn nói lại được không?":[["bac1",0,94],["bac2",0,101],["trung1",0,106],["trung2",0,107],["nam1",0,108],["nam2",0,109]],"hiểu":[["bac2",0,95]],"nói lại":[["bac2",0,96]],"được không?":[["bac2",0,97]],"Bạn hiểu chưa?":[["bac2",0,98]],"Nói lại giúp mình nhé.":[["bac1",0,99]],"Bạn đi đâu đấy?":[["bac2",0,110],["bac1",0,118],["trung1",0,121],["trung2",0,122],["nam1",0,123],["nam2",0,124]],"Mình đi chợ.":[["bac1",0,111],["bac2",0,119],["trung1",0,125],["trung2",0,126],["nam1",0,127],["nam2",0,128]],"đi đâu":[["bac2",0,112]],"đi chợ":[["bac2",0,113]],"đi":[["bac2",0,114]],"chợ":[["bac2",0,115]],"Bạn đi đâu vậy?":[["nam2",0,116],["bac2",0,120]],"Mình đi chợ đây.":[["bac1",0,117]],"Hẹn gặp lại nhé!":[["bac2",0,129],["bac1",0,135],["trung1",0,138],["trung2",0,139],["nam1",0,140],["nam2",0,141]],"Hẹn mai nhé!":[["bac1",0,130],["bac2",0,136],["trung1",0,142],["trung2",0,143],["nam1",0,144],["nam2",0,145]],"gặp lại":[["bac2",0,131]],"mai":[["bac2",0,132]],"Hẹn gặp lại!":[["trung1",0,133],["bac2",0,137]],"Mai gặp nhé!":[["bac1",0,134],["bac2",1,128]],"Bạn uống gì?":[["bac2",1,0],["bac1",1,9]],"Cho mình cà phê sữa đá.":[["bac1",1,1],["bac2",1,10]],"uống":[["bac2",1,2]],"sữa đá":[["bac2",1,3]],"cà phê":[["bac2",1,4]],"sữa":[["bac2",1,5]],"đá":[["bac2",1,6]],"Bạn muốn uống gì?":[["bac1",1,7],["bac2",1,11]],"Một cà phê sữa đá ạ.":[["bac1",1,8]],"Bạn có muốn thêm đá không?":[["bac2",1,12],["bac1",1,19]],"Ít đá thôi nhé.":[["bac1",1,13],["bac2",1,20]],"thêm đá":[["bac2",1,14]],"ít đá":[["bac2",1,15]],"ít":[["bac2",1,16]],"Bạn muốn nhiều đá không?":[["trung2",1,17],["bac2",1,21]],"Cho mình ít đá nhé.":[["bac1",1,18]],"Có đường không ạ?":[["bac2",1,22],["bac1",1,29]],"Không đường ạ.":[["bac1",1,23],["bac2",1,30]],"đường":[["bac2",1,24]],"không đường":[["bac2",1,25]],"Có.":[["bac2",1,26]],"Bạn có dùng đường không?":[["nam1",1,27],["bac2",1,31]],"Cho mình không đường nhé.":[["bac1",1,28]],"Bạn dùng ở đây à?":[["bac2",1,32],["bac1",1,39]],"Cho mình mang đi.":[["bac1",1,33],["bac2",1,40]],"ở đây":[["bac2",1,34]],"mang đi":[["bac2",1,35]],"dùng":[["bac2",1,36]],"Bạn dùng ở đây hay mang đi?":[["bac2",1,37]],"Mang đi ạ.":[["bac1",1,38]],"Bạn gọi mấy ly?":[["bac2",1,41],["bac1",1,49]],"Hai ly ạ.":[["bac1",1,42],["bac2",1,50]],"mấy ly":[["bac2",1,43]],"hai ly":[["bac2",1,44]],"một ly":[["bac2",1,45]],"mấy":[["bac2",1,46]],"Bạn lấy mấy ly?":[["nam2",1,47],["bac2",1,51]],"Cho mình hai ly.":[["bac1",1,48]],"Bạn muốn ăn gì không?":[["bac2",1,52],["bac1",1,59]],"Cho mình một cái bánh mì.":[["bac1",1,53],["bac2",1,60]],"ăn":[["bac2",1,54]],"bánh mì":[["bac2",1,55]],"một cái":[["bac2",1,56]],"Bạn ăn gì không?":[["trung1",1,57],["bac2",1,61]],"Một ổ bánh mì ạ.":[["bac1",1,58]],"Bạn cần gì nữa không?":[["bac2",1,62],["bac1",1,68]],"Cho mình xin nước lọc.":[["bac1",1,63],["bac2",1,69]],"cần":[["bac2",1,64]],"nước lọc":[["bac2",1,65]],"Bạn cần thêm gì không?":[["bac1",1,66],["bac2",1,70]],"Cho mình một ly nước lọc nhé.":[["bac1",1,67]],"Bạn thanh toán bằng gì?":[["bac2",1,71],["bac1",1,77]],"Mình trả tiền mặt.":[["bac1",1,72],["bac2",1,78]],"thanh toán":[["bac2",1,73]],"tiền mặt":[["bac2",1,74]],"Bạn trả bằng gì ạ?":[["trung2",1,75],["bac2",1,79]],"Mình thanh toán bằng tiền mặt.":[["bac1",1,76]],"Bạn mua gì đấy?":[["bac2",2,0],["bac1",2,6]],"Mình muốn mua xoài.":[["bac1",2,1],["bac2",2,7]],"mua":[["bac2",2,2]],"xoài":[["bac2",2,3]],"Bạn muốn mua gì?":[["nam1",2,4],["bac2",2,8]],"Cho mình mua ít xoài.":[["bac1",2,5]],"Xoài bao nhiêu một cân?":[["bac2",2,9],["bac1",2,15]],"Ba mươi nghìn một cân.":[["bac1",2,10],["bac2",2,16]],"bao nhiêu":[["bac2",2,11]],"một cân":[["bac2",2,12]],"Một ký xoài giá bao nhiêu?":[["bac2",2,13]],"Một ký ba mươi nghìn.":[["bac1",2,14]],"Bạn lấy bao nhiêu?":[["bac2",2,17],["bac1",2,23]],"Cho mình nửa cân.":[["bac1",2,18],["bac2",2,24]],"lấy":[["bac2",2,19]],"nửa cân":[["bac2",2,20]],"Bạn mua mấy ký?":[["nam2",2,21],["bac2",2,25]],"Nửa ký thôi ạ.":[["bac1",2,22]],"Bạn thích quả nào?":[["bac2",2,26],["bac1",2,32]],"Mình thích quả này.":[["bac1",2,27],["bac2",2,33]],"quả nào":[["bac2",2,28]],"quả này":[["bac2",2,29]],"Bạn chọn trái nào?":[["trung1",2,30],["bac2",2,34]],"Mình lấy quả này.":[["bac1",2,31]],"Quả này chín chưa?":[["bac2",2,35],["bac1",2,41]],"Chưa, còn xanh.":[["bac1",2,36],["bac2",2,42]],"chín":[["bac2",2,37]],"còn xanh":[["bac2",2,38]],"Trái này chín rồi à?":[["bac1",2,39],["bac2",2,43]],"Chưa chín đâu.":[["bac1",2,40]],"Đắt quá, bớt được không?":[["bac2",2,44],["bac1",2,50]],"Hai mươi nghìn nhé.":[["bac1",2,45],["bac2",2,51]],"đắt quá":[["bac2",2,46]],"hai mươi":[["bac2",2,47]],"Giảm giá một chút được không?":[["trung2",2,48],["bac2",2,52]],"Hai mươi nghìn được không?":[["bac1",2,49]],"Bạn cần túi không?":[["bac2",2,53],["bac1",2,59]],"Thôi, mình có túi rồi.":[["bac1",2,54],["bac2",2,60]],"túi":[["bac2",2,55]],"có túi rồi":[["bac2",2,56]],"Mình lấy túi cho bạn nhé?":[["nam1",2,57],["bac2",2,61]],"Không cần đâu, mình có túi rồi.":[["bac1",2,58]],"Tổng cộng bao nhiêu ạ?":[["bac2",2,62],["bac1",2,68]],"Năm mươi nghìn ạ.":[["bac1",2,63],["bac2",2,69]],"tổng cộng":[["bac2",2,64]],"nghìn":[["bac2",2,65]],"Tất cả hết bao nhiêu?":[["bac2",2,66]],"Tổng cộng là năm mươi nghìn.":[["bac1",2,67]],"Bạn trồng gì vậy?":[["bac2",3,0],["bac1",3,6]],"Mình trồng cà rốt.":[["bac1",3,1],["bac2",3,7]],"trồng":[["bac2",3,2]],"cà rốt":[["bac2",3,3]],"Vườn bạn trồng gì?":[["nam2",3,4],["bac2",3,8]],"Mình đang trồng cà rốt.":[["bac1",3,5]],"Bạn có cần giúp không?":[["bac2",3,9],["bac1",3,15]],"Giúp mình tưới rau nhé.":[["bac1",3,10],["bac2",3,16]],"giúp":[["bac2",3,11]],"tưới rau":[["bac2",3,12]],"Mình giúp gì được không?":[["trung1",3,13],["bac2",3,17]],"Bạn tưới rau giúp mình được không?":[["bac1",3,14]],"Cái xô ở đâu?":[["bac2",3,18],["bac1",3,24]],"Ở cạnh cửa.":[["bac1",3,19],["bac2",3,25]],"cái xô":[["bac2",3,20]],"cửa":[["bac2",3,21]],"Bạn để xô ở đâu?":[["bac1",3,22],["bac2",3,26]],"Mình để cạnh cửa.":[["bac1",3,23]],"Hôm nay trời thế nào?":[["bac2",3,27],["bac1",3,33]],"Trời nóng quá!":[["bac1",3,28],["bac2",3,34]],"hôm nay":[["bac2",3,29]],"nóng quá":[["bac2",3,30]],"Hôm nay thời tiết ra sao?":[["trung2",3,31],["bac2",3,35]],"Hôm nay nóng lắm.":[["bac1",3,32]],"Trời sắp mưa à?":[["bac2",3,36],["bac1",3,42]],"Ừ, vào nhà thôi.":[["bac1",3,37],["bac2",3,43]],"sắp mưa":[["bac2",3,38]],"vào nhà":[["bac2",3,39]],"Trời sắp mưa phải không?":[["nam1",3,40],["bac2",3,44]],"Ừ, mình vào nhà nhé.":[["bac1",3,41]],"Bao giờ mình hái cà chua?":[["bac2",3,45],["bac1",3,51]],"Sáng mai nhé.":[["bac1",3,46],["bac2",3,52]],"bao giờ":[["bac2",3,47]],"sáng mai":[["bac2",3,48]],"Khi nào mình hái cà chua?":[["bac2",3,49]],"Để sáng mai mình hái.":[["bac1",3,50]],"Bạn làm xong chưa?":[["bac2",3,53],["bac1",3,59]],"Sắp xong rồi.":[["bac1",3,54],["bac2",3,60]],"xong chưa":[["bac2",3,55]],"sắp xong":[["bac2",3,56]],"Công việc xong chưa?":[["nam2",3,57],["bac2",3,61]],"Mình làm gần xong rồi.":[["bac1",3,58]],"Mình nghỉ một lát nhé?":[["bac2",3,62],["bac1",3,68]],"Ừ, uống nước đi.":[["bac1",3,63],["bac2",3,69]],"một lát":[["bac2",3,64]],"uống nước":[["bac2",3,65]],"Nghỉ một chút không?":[["trung1",3,66],["bac2",3,70]],"Ừ, mình nghỉ uống nước nhé.":[["bac1",3,67]],"Bạn muốn đi đâu?":[["bac2",4,0],["bac1",4,6]],"Cho mình đến phố cổ.":[["bac1",4,1],["bac2",4,7]],"muốn":[["bac2",4,2]],"phố cổ":[["bac2",4,3]],"Bạn đi đến đâu?":[["bac1",4,4],["bac2",4,8]],"Chở mình đến phố cổ nhé.":[["bac1",4,5]],"Từ đây có xa không?":[["bac2",4,9],["bac1",4,15]],"Đi bộ mất mười phút.":[["bac1",4,10],["bac2",4,16]],"có xa":[["bac2",4,11]],"đi bộ":[["bac2",4,12]],"Đi bộ đến đó mất bao lâu?":[["trung2",4,13],["bac2",4,17]],"Đi bộ khoảng mười phút.":[["bac1",4,14]],"Nhà vệ sinh ở đâu ạ?":[["bac2",4,18],["bac1",4,24]],"Đi thẳng rồi rẽ trái.":[["bac1",4,19],["bac2",4,25]],"nhà vệ sinh":[["bac2",4,20]],"rẽ trái":[["bac2",4,21]],"Chỉ giúp mình đường đến nhà vệ sinh được không?":[["nam1",4,22],["bac2",4,26]],"Bạn cứ đi thẳng rồi rẽ bên trái.":[["bac1",4,23]],"Rẽ phải ở đây à?":[["bac2",4,27],["bac1",4,33]],"Không, ở ngã tư tới.":[["bac1",4,28],["bac2",4,34]],"rẽ phải":[["bac2",4,29]],"ngã tư":[["bac2",4,30]],"Mình rẽ phải luôn nhé?":[["bac2",4,31]],"Chưa, đến ngã tư sau mới rẽ.":[["bac1",4,32]],"Mình gặp nhau ở đâu?":[["bac2",4,35],["bac1",4,41]],"Ở trước cổng chợ nhé.":[["bac1",4,36],["bac2",4,42]],"gặp nhau":[["bac2",4,37]],"cổng chợ":[["bac2",4,38]],"Hẹn nhau chỗ nào nhỉ?":[["nam2",4,39],["bac2",4,43]],"Gặp nhau trước cổng chợ nhé.":[["bac1",4,40]],"Bạn đang ở đâu?":[["bac2",4,44],["bac1",4,49]],"Mình đang ở trên xe buýt.":[["bac1",4,45],["bac2",4,50]],"xe buýt":[["bac2",4,46]],"Giờ bạn ở chỗ nào?":[["trung1",4,47],["bac2",4,51]],"Mình đang ngồi trên xe buýt.":[["bac1",4,48]],"Bạn xuống ở đâu?":[["bac2",4,52],["bac1",4,57]],"Cho mình xuống ở đây ạ.":[["bac1",4,53],["bac2",4,58]],"xuống":[["bac2",4,54]],"Bạn muốn xuống chỗ nào?":[["bac1",4,55],["bac2",4,59]],"Mình xuống đây ạ.":[["bac1",4,56]],"Bạn tìm thấy chưa?":[["bac2",4,60],["bac1",4,66]],"Mình bị lạc rồi.":[["bac1",4,61],["bac2",4,67]],"tìm thấy":[["bac2",4,62]],"bị lạc":[["bac2",4,63]],"Bạn tìm được đường chưa?":[["trung2",4,64],["bac2",4,68]],"Mình lạc đường rồi.":[["bac1",4,65]],"Bạn ăn cơm chưa?":[["bac2",5,0],["bac1",5,6]],"Chưa, mình đói quá.":[["bac1",5,1],["bac2",5,7]],"ăn cơm":[["bac2",5,2]],"đói quá":[["bac2",5,3]],"Bạn ăn gì chưa?":[["nam1",5,4],["bac2",5,8]],"Chưa ăn, mình đói lắm.":[["bac1",5,5]],"Mình ăn gì bây giờ?":[["bac2",5,9],["bac1",5,15]],"Đi ăn phở nhé?":[["bac1",5,10],["bac2",5,16]],"bây giờ":[["bac2",5,11]],"ăn phở":[["bac2",5,12]],"Bây giờ mình ăn món gì?":[["bac2",5,13]],"Mình đi ăn phở đi.":[["bac1",5,14]],"Bạn ăn cay được không?":[["bac2",5,17],["bac1",5,23]],"Đừng cho ớt nhé.":[["bac1",5,18],["bac2",5,24]],"ăn cay":[["bac2",5,19]],"đừng":[["bac2",5,20]],"Bạn có ăn được cay không?":[["nam2",5,21],["bac2",5,25]],"Không cho ớt ạ.":[["bac1",5,22]],"Bạn có dị ứng gì không?":[["bac2",5,26],["bac1",5,32]],"Mình bị dị ứng với lạc.":[["bac1",5,27],["bac2",5,33]],"dị ứng":[["bac2",5,28]],"lạc":[["bac2",5,29]],"Bạn dị ứng với món gì?":[["trung1",5,30],["bac2",5,34]],"Mình dị ứng với đậu phộng.":[["bac1",5,31]],"Bạn ăn thịt không?":[["bac2",5,35],["bac1",5,41]],"Mình ăn chay.":[["bac1",5,36],["bac2",5,42]],"thịt":[["bac2",5,37]],"ăn chay":[["bac2",5,38]],"Bạn dùng thịt không?":[["bac1",5,39],["bac2",5,43]],"Mình không ăn thịt, mình ăn chay.":[["bac1",5,40]],"Món này thế nào?":[["bac2",5,44],["bac1",5,50]],"Ngon lắm, nhưng hơi mặn.":[["bac1",5,45],["bac2",5,51]],"món này":[["bac2",5,46]],"hơi mặn":[["bac2",5,47]],"Món ăn có vừa miệng không?":[["trung2",5,48],["bac2",5,52]],"Món này ngon nhưng hơi mặn.":[["bac1",5,49]],"Ăn thêm chút nữa nhé?":[["bac2",5,53],["bac1",5,59]],"Mình no rồi, cảm ơn.":[["bac1",5,54],["bac2",5,60]],"chút nữa":[["bac2",5,55]],"no rồi":[["bac2",5,56]],"Bạn ăn thêm không?":[["nam1",5,57],["bac2",5,61]],"Cảm ơn, mình ăn no rồi.":[["bac1",5,58]],"Để mình trả nhé?":[["bac2",5,62],["bac1",5,68]],"Mình chia đôi đi.":[["bac1",5,63],["bac2",5,69]],"trả":[["bac2",5,64]],"chia đôi":[["bac2",5,65]],"Mình thanh toán cho cả hai nhé?":[["bac2",5,66]],"Mỗi người trả một nửa nhé.":[["bac1",5,67]],"Cuối tuần bạn có rảnh không?":[["bac2",6,0],["bac1",6,6]],"Chiều thứ bảy mình rảnh.":[["bac1",6,1],["bac2",6,7]],"cuối tuần":[["bac2",6,2]],"thứ bảy":[["bac2",6,3]],"Cuối tuần bạn rảnh lúc nào?":[["nam2",6,4],["bac2",6,8]],"Mình rảnh chiều thứ bảy.":[["bac1",6,5]],"Bạn thích làm gì lúc rảnh?":[["bac2",6,9],["bac1",6,15]],"Mình thích đi dạo bên hồ.":[["bac1",6,10],["bac2",6,16]],"lúc rảnh":[["bac2",6,11]],"đi dạo":[["bac2",6,12]],"Khi rảnh bạn hay làm gì?":[["trung1",6,13],["bac2",6,17]],"Mình hay đi bộ quanh hồ.":[["bac1",6,14]],"Mấy giờ mình đi?":[["bac2",6,18],["bac1",6,24]],"Khoảng bốn giờ rưỡi nhé.":[["bac1",6,19],["bac2",6,25]],"mấy giờ":[["bac2",6,20]],"bốn giờ rưỡi":[["bac2",6,21]],"Mấy giờ mình xuất phát?":[["bac1",6,22],["bac2",6,26]],"Tầm bốn rưỡi nhé.":[["bac1",6,23]],"Bạn đi cùng ai?":[["bac2",6,27],["bac1",6,33]],"Mình đi với một người bạn.":[["bac1",6,28],["bac2",6,34]],"cùng ai":[["bac2",6,29]],"một người bạn":[["bac2",6,30]],"Ai sẽ đi cùng bạn?":[["trung2",6,31],["bac2",6,35]],"Một người bạn sẽ đi cùng mình.":[["bac1",6,32]],"Mình rủ thêm bạn được không?":[["bac2",6,36],["bac1",6,42]],"Càng đông càng vui!":[["bac1",6,37],["bac2",6,43]],"rủ thêm":[["bac2",6,38]],"càng vui":[["bac2",6,39]],"Rủ thêm vài người nhé?":[["nam1",6,40],["bac2",6,44]],"Được chứ, đông thì vui hơn.":[["bac1",6,41]],"Nếu trời mưa thì sao?":[["bac2",6,45],["bac1",6,51]],"Thì mình đi xem phim.":[["bac1",6,46],["bac2",6,52]],"nếu":[["bac2",6,47]],"xem phim":[["bac2",6,48]],"Trời mưa thì mình làm gì?":[["bac2",6,49]],"Nếu mưa thì đi xem phim nhé.":[["bac1",6,50]],"Bạn đến chưa?":[["bac2",6,53],["bac1",6,59]],"Mình sẽ đến muộn một chút.":[["bac1",6,54],["bac2",6,60]],"đến":[["bac2",6,55]],"đến muộn":[["bac2",6,56]],"Bạn sắp tới chưa?":[["nam2",6,57],["bac2",6,61]],"Mình sẽ tới trễ một chút.":[["bac1",6,58]],"Mai gặp được không?":[["bac2",6,62],["bac1",6,68]],"Hay là để tuần sau nhé?":[["bac1",6,63],["bac2",6,69]],"gặp":[["bac2",6,64]],"tuần sau":[["bac2",6,65]],"Ngày mai mình gặp nhau nhé?":[["trung1",6,66],["bac2",6,70]],"Tuần sau gặp được không?":[["bac1",6,67]],"Có chuyện gì vậy?":[["bac2",7,0],["bac1",7,6]],"Mình để quên điện thoại trên xe.":[["bac1",7,1],["bac2",7,7]],"chuyện gì":[["bac2",7,2]],"để quên":[["bac2",7,3]],"Bạn làm sao vậy?":[["bac1",7,4],["bac2",7,8]],"Mình bỏ quên điện thoại trên xe.":[["bac1",7,5]],"Bạn nhớ biển số xe không?":[["bac2",7,9],["bac1",7,15]],"Mình không nhớ rõ lắm.":[["bac1",7,10],["bac2",7,16]],"biển số xe":[["bac2",7,11]],"không nhớ":[["bac2",7,12]],"Bạn có nhớ biển kiểm soát không?":[["trung2",7,13],["bac2",7,17]],"Mình không nhớ rõ biển số.":[["bac1",7,14]],"Bạn cần mình làm gì?":[["bac2",7,18],["bac1",7,24]],"Cho mình mượn điện thoại một lát được không?":[["bac1",7,19],["bac2",7,25]],"làm gì":[["bac2",7,20]],"mượn":[["bac2",7,21]],"Mình có thể giúp gì cho bạn?":[["nam1",7,22],["bac2",7,26]],"Bạn cho mình mượn điện thoại một chút nhé.":[["bac1",7,23]],"Bạn nghe rõ không?":[["bac2",7,27],["bac1",7,33]],"Ở đây ồn quá, mình nghe không rõ.":[["bac1",7,28],["bac2",7,34]],"nghe rõ":[["bac2",7,29]],"ồn quá":[["bac2",7,30]],"Bạn có nghe thấy mình không?":[["bac2",7,31]],"Ồn quá nên mình nghe không rõ.":[["bac1",7,32]],"Ý bạn là gì?":[["bac2",7,35],["bac1",7,41]],"Để mình nói cách khác nhé.":[["bac1",7,36],["bac2",7,42]],"ý bạn":[["bac2",7,37]],"cách khác":[["bac2",7,38]],"Bạn muốn nói gì vậy?":[["nam2",7,39],["bac2",7,43]],"Mình diễn đạt lại nhé.":[["bac1",7,40]],"Bạn có chắc không?":[["bac2",7,44],["bac1",7,50]],"Có lẽ mình nhầm rồi.":[["bac1",7,45],["bac2",7,51]],"chắc":[["bac2",7,46]],"nhầm":[["bac2",7,47]],"Bạn chắc chứ?":[["trung1",7,48],["bac2",7,52]],"Có thể mình đã nhầm.":[["bac1",7,49]],"Máy lạnh vẫn chưa chạy à?":[["bac2",7,53],["bac1",7,59]],"Mình bật rồi mà vẫn nóng.":[["bac1",7,54],["bac2",7,60]],"máy lạnh":[["bac2",7,55]],"vẫn nóng":[["bac2",7,56]],"Bạn bật điều hòa chưa?":[["bac1",7,57],["bac2",7,61]],"Mình đã bật điều hòa nhưng phòng vẫn nóng.":[["bac1",7,58]],"Mình đổi phòng cho bạn nhé?":[["bac2",7,62],["bac1",7,68]],"Nếu được thì tốt quá.":[["bac1",7,63],["bac2",7,69]],"đổi phòng":[["bac2",7,64]],"tốt quá":[["bac2",7,65]],"Bạn có muốn chuyển sang phòng khác không?":[["trung2",7,66],["bac2",7,70]],"Được thế thì tốt quá, cảm ơn bạn.":[["bac1",7,67]],"Hôm qua bạn làm gì?":[["bac2",8,0],["bac1",8,6]],"Mình về quê thăm ông bà.":[["bac1",8,1],["bac2",8,7]],"hôm qua":[["bac2",8,2]],"về quê":[["bac2",8,3]],"Hôm qua bạn đi đâu?":[["nam1",8,4],["bac2",8,8]],"Hôm qua mình về thăm ông bà ở quê.":[["bac1",8,5]],"Bạn đi từ lúc nào?":[["bac2",8,9],["bac1",8,15]],"Mình đi từ lúc trời còn tối.":[["bac1",8,10],["bac2",8,16]],"từ lúc nào":[["bac2",8,11]],"trời còn tối":[["bac2",8,12]],"Bạn xuất phát lúc mấy giờ?":[["bac2",8,13]],"Mình đi từ khi trời chưa sáng.":[["bac1",8,14]],"Sao bạn về muộn thế?":[["bac2",8,17],["bac1",8,23]],"Vì đường đông hơn mình tưởng.":[["bac1",8,18],["bac2",8,24]],"về muộn":[["bac2",8,19]],"đường đông":[["bac2",8,20]],"Sao bạn về trễ vậy?":[["nam2",8,21],["bac2",8,25]],"Đường đông hơn mình nghĩ nên mình về muộn.":[["bac1",8,22]],"Lúc nhỏ bạn sống ở đâu?":[["bac2",8,26],["bac1",8,32]],"Hồi nhỏ mình sống ở gần biển.":[["bac1",8,27],["bac2",8,33]],"lúc nhỏ":[["bac2",8,28]],"gần biển":[["bac2",8,29]],"Hồi bé bạn ở đâu?":[["trung1",8,30],["bac2",8,34]],"Mình lớn lên ở gần biển.":[["bac1",8,31]],"Bạn còn nhớ lần đầu mình gặp nhau không?":[["bac2",8,35],["bac1",8,41]],"Nhớ chứ, hôm đó mưa to lắm.":[["bac1",8,36],["bac2",8,42]],"lần đầu":[["bac2",8,37]],"mưa to":[["bac2",8,38]],"Bạn nhớ hôm mình gặp nhau lần đầu không?":[["bac1",8,39],["bac2",8,43]],"Có chứ, hôm ấy trời mưa rất to.":[["bac1",8,40]],"Rồi chuyện gì xảy ra?":[["bac2",8,44],["bac1",8,50]],"Đúng lúc đó thì xe bị hỏng.":[["bac1",8,45],["bac2",8,51]],"xảy ra":[["bac2",8,46]],"bị hỏng":[["bac2",8,47]],"Chuyện gì xảy ra sau đó?":[["trung2",8,48],["bac2",8,52]],"Ngay lúc ấy xe hỏng.":[["bac1",8,49]],"Cuối cùng bạn làm thế nào?":[["bac2",8,53],["bac1",8,59]],"May mà có người đi ngang qua giúp.":[["bac1",8,54],["bac2",8,60]],"cuối cùng":[["bac2",8,55]],"may mà":[["bac2",8,56]],"Rồi bạn xoay xở ra sao?":[["nam1",8,57],["bac2",8,61]],"May có người qua đường giúp mình.":[["bac1",8,58]],"Bạn đã từng đến Huế chưa?":[["bac2",8,62],["bac1",8,68]],"Mình đến đó hai lần rồi.":[["bac1",8,63],["bac2",8,69]],"đã từng":[["bac2",8,64]],"hai lần":[["bac2",8,65]],"Bạn đến Huế lần nào chưa?":[["bac2",8,66]],"Mình đã đi Huế hai lần.":[["bac1",8,67]],"Bạn thấy sống ở đây thế nào?":[["bac2",9,0],["bac1",9,6]],"Đi lại tiện nhưng tiền nhà hơi cao.":[["bac1",9,1],["bac2",9,7]],"sống ở đây":[["bac2",9,2]],"tiền nhà":[["bac2",9,3]],"Sống ở đây có tiện không?":[["nam2",9,4],["bac2",9,8]],"Đi lại thì tiện, chỉ có điều tiền thuê nhà hơi cao.":[["bac1",9,5]],"Bạn thích thành phố hay nông thôn hơn?":[["bac2",9,9],["bac1",9,15]],"Mình thích nơi nào yên tĩnh hơn.":[["bac1",9,10],["bac2",9,16]],"nông thôn":[["bac2",9,11]],"yên tĩnh":[["bac2",9,12]],"Bạn muốn ở quê hay ở thành phố?":[["trung1",9,13],["bac2",9,17]],"Ở đâu yên tĩnh hơn thì mình thích hơn.":[["bac1",9,14]],"Theo bạn thì sao?":[["bac2",9,18],["bac1",9,24]],"Theo mình, mình nên thử trước đã.":[["bac1",9,19],["bac2",9,25]],"theo bạn":[["bac2",9,20]],"theo mình":[["bac2",9,21]],"Bạn nghĩ sao về chuyện này?":[["bac1",9,22],["bac2",9,26]],"Mình nghĩ nên thử trước.":[["bac1",9,23]],"Bạn có đồng ý không?":[["bac2",9,27],["bac1",9,33]],"Mình hiểu ý bạn nhưng mình nghĩ khác.":[["bac1",9,28],["bac2",9,34]],"đồng ý":[["bac2",9,29]],"nghĩ khác":[["bac2",9,30]],"Bạn có cùng ý kiến không?":[["trung2",9,31],["bac2",9,35]],"Mình hiểu, có điều mình không hoàn toàn đồng ý.":[["bac1",9,32]],"Sao trông bạn có vẻ lo thế?":[["bac2",9,36],["bac1",9,42]],"Mình sợ không kịp giờ.":[["bac1",9,37],["bac2",9,43]],"có vẻ":[["bac2",9,38]],"kịp giờ":[["bac2",9,39]],"Có gì làm bạn lo vậy?":[["nam1",9,40],["bac2",9,44]],"Mình lo không đến kịp giờ.":[["bac1",9,41]],"Bạn đang giận mình à?":[["bac2",9,45],["bac1",9,51]],"Không, mình chỉ hơi mệt thôi.":[["bac1",9,46],["bac2",9,52]],"giận":[["bac2",9,47]],"hơi mệt":[["bac2",9,48]],"Bạn giận mình sao?":[["bac2",9,49]],"Mình không giận, chỉ mệt một chút thôi.":[["bac1",9,50]],"Có gì vui mà bạn cười thế?":[["bac2",9,53],["bac1",9,59]],"Mình vừa nhận được tin tốt.":[["bac1",9,54],["bac2",9,60]],"cười":[["bac2",9,55]],"tin tốt":[["bac2",9,56]],"Sao hôm nay trông bạn vui vậy?":[["nam2",9,57],["bac2",9,61]],"Mình mới nhận được một tin vui.":[["bac1",9,58]],"Bạn có muốn nói chuyện không?":[["bac2",9,62],["bac1",9,68]],"Cảm ơn bạn đã lắng nghe mình.":[["bac1",9,63],["bac2",9,69]],"nói chuyện":[["bac2",9,64]],"lắng nghe":[["bac2",9,65]],"Bạn muốn tâm sự một chút không?":[["trung1",9,66],["bac2",9,70]],"Cảm ơn bạn đã chịu khó nghe mình kể.":[["bac1",9,67]],"Bạn có thể giao hàng sớm hơn không?":[["bac2",10,0],["bac1",10,6]],"Nếu đặt hôm nay thì mai mình giao được.":[["bac1",10,1],["bac2",10,7]],"sớm hơn":[["bac2",10,2]],"đặt":[["bac2",10,3]],"Có cách nào để nhận hàng sớm hơn không?":[["bac1",10,4],["bac2",10,8]],"Đặt hôm nay thì ngày mai bạn nhận được hàng.":[["bac1",10,5]],"Giá này đã bao gồm phí giao hàng chưa?":[["bac2",10,9],["bac1",10,15]],"Chưa, nhưng mua nhiều thì được miễn phí.":[["bac1",10,10],["bac2",10,16]],"bao gồm":[["bac2",10,11]],"miễn phí":[["bac2",10,12]],"Giá này đã tính tiền giao hàng chưa?":[["trung2",10,13],["bac2",10,17]],"Chưa tính, nhưng đơn lớn thì được giao miễn phí.":[["bac1",10,14]],"Mua bao nhiêu thì được giảm giá?":[["bac2",10,18],["bac1",10,24]],"Từ năm cân trở lên mình giảm mười phần trăm.":[["bac1",10,19],["bac2",10,25]],"giảm giá":[["bac2",10,20]],"phần trăm":[["bac2",10,21]],"Điều kiện để được giảm giá là gì?":[["nam1",10,22],["bac2",10,26]],"Mua ít nhất năm ký thì được giảm mười phần trăm.":[["bac1",10,23]],"Nếu hàng bị hỏng thì sao?":[["bac2",10,27],["bac1",10,33]],"Cứ gọi cho mình, mình sẽ đổi ngay.":[["bac1",10,28],["bac2",10,34]],"hàng":[["bac2",10,29]],"đổi ngay":[["bac2",10,30]],"Tôi phải làm gì khi nhận hàng bị hỏng?":[["bac2",10,31]],"Bạn gọi ngay cho mình để mình đổi hàng nhé.":[["bac1",10,32]],"Bạn có cách nào khác không?":[["bac2",10,35],["bac1",10,41]],"Hay là mỗi bên chịu một nửa chi phí?":[["bac1",10,36],["bac2",10,42]],"cách nào khác":[["bac2",10,37]],"mỗi bên":[["bac2",10,38]],"Có giải pháp nào khác không?":[["nam2",10,39],["bac2",10,43]],"Chúng ta chia đều chi phí được không?":[["bac1",10,40]],"Bạn quyết định được chưa?":[["bac2",10,44],["bac1",10,50]],"Cho mình thêm chút thời gian suy nghĩ nhé.":[["bac1",10,45],["bac2",10,51]],"quyết định":[["bac2",10,46]],"suy nghĩ":[["bac2",10,47]],"Bạn đã có quyết định chưa?":[["trung1",10,48],["bac2",10,52]],"Cho mình thêm thời gian cân nhắc nhé.":[["bac1",10,49]],"Mình thống nhất như vậy nhé?":[["bac2",10,53],["bac1",10,59]],"Được, miễn là giao đúng hẹn.":[["bac1",10,54],["bac2",10,60]],"thống nhất":[["bac2",10,55]],"miễn là":[["bac2",10,56]],"Hai bên đồng ý như vậy nhé?":[["bac1",10,57],["bac2",10,61]],"Tôi đồng ý với điều kiện giao đúng hẹn.":[["bac1",10,58]],"Bạn xác nhận lại giúp mình được không?":[["bac2",10,62],["bac1",10,68]],"Để mình kiểm tra rồi gọi lại cho bạn.":[["bac1",10,63],["bac2",10,69]],"xác nhận":[["bac2",10,64]],"kiểm tra":[["bac2",10,65]],"Bạn kiểm tra rồi báo lại giúp mình nhé?":[["trung2",10,66],["bac2",10,70]],"Sau khi kiểm tra mình sẽ gọi lại.":[["bac1",10,67]],"Nếu được chọn lại, bạn sẽ làm gì khác?":[["bac2",11,0],["bac1",11,6]],"Mình ước gì hồi đó mình kiên nhẫn hơn.":[["bac1",11,1],["bac2",11,7]],"chọn lại":[["bac2",11,2]],"kiên nhẫn":[["bac2",11,3]],"Bạn muốn thay đổi điều gì trong quá khứ?":[["nam1",11,4],["bac2",11,8]],"Giá mà hồi ấy mình kiên nhẫn hơn.":[["bac1",11,5]],"Điều gì khiến bạn thay đổi ý định?":[["bac2",11,9],["bac1",11,15]],"Càng tìm hiểu mình càng thấy có lý.":[["bac1",11,10],["bac2",11,16]],"ý định":[["bac2",11,11]],"có lý":[["bac2",11,12]],"Sao bạn lại đổi ý?":[["bac2",11,13]],"Tìm hiểu thêm thì mình thấy hợp lý hơn.":[["bac1",11,14]],"Bạn làm thế nào để giữ động lực?":[["bac2",11,17],["bac1",11,23]],"Mỗi khi thấy nản mình lại nhớ lý do mình bắt đầu.":[["bac1",11,18],["bac2",11,24]],"động lực":[["bac2",11,19]],"lý do":[["bac2",11,20]],"Lúc nản lòng bạn thường làm gì?":[["nam2",11,21],["bac2",11,25]],"Mình luôn tự nhắc mình vì sao mình bắt đầu.":[["bac1",11,22]],"Có đáng để thử không?":[["bac2",11,26],["bac1",11,32]],"Dù kết quả thế nào thì mình cũng học được điều gì đó.":[["bac1",11,27],["bac2",11,33]],"đáng":[["bac2",11,28]],"kết quả":[["bac2",11,29]],"Nếu không thành công thì có đáng công không?":[["trung1",11,30],["bac2",11,34]],"Thành công hay không mình vẫn học được điều gì đó.":[["bac1",11,31]],"Nếu là mình thì bạn sẽ làm gì?":[["bac2",11,35],["bac1",11,41]],"Có lẽ mình sẽ hỏi ý kiến người có kinh nghiệm trước.":[["bac1",11,36],["bac2",11,42]],"nếu là mình":[["bac2",11,37]],"kinh nghiệm":[["bac2",11,38]],"Bạn có lời khuyên nào cho mình không?":[["bac1",11,39],["bac2",11,43]],"Mình nghĩ nên hỏi người có kinh nghiệm trước.":[["bac1",11,40]],"Bạn nghĩ mình nên nói thẳng không?":[["bac2",11,44],["bac1",11,50]],"Quan trọng là nói sao cho người ta không thấy bị trách.":[["bac1",11,45],["bac2",11,51]],"nói thẳng":[["bac2",11,46]],"bị trách":[["bac2",11,47]],"Mình nên góp ý thế nào?":[["trung2",11,48],["bac2",11,52]],"Cứ nói thật nhưng đừng để họ cảm thấy bị trách.":[["bac1",11,49]],"Bạn mong điều gì nhất trong năm tới?":[["bac2",11,53],["bac1",11,59]],"Mình chỉ mong có nhiều thời gian hơn cho gia đình.":[["bac1",11,54],["bac2",11,60]],"năm tới":[["bac2",11,55]],"gia đình":[["bac2",11,56]],"Năm tới bạn hy vọng điều gì?":[["nam1",11,57],["bac2",11,61]],"Mình muốn dành thêm thời gian cho gia đình.":[["bac1",11,58]],"Theo bạn, thế nào là hạnh phúc?":[["bac2",11,62],["bac1",11,68]],"Với mình, được làm điều mình thích đã là hạnh phúc rồi.":[["bac1",11,63],["bac2",11,69]],"hạnh phúc":[["bac2",11,64]],"được làm":[["bac2",11,65]],"Bạn hiểu hạnh phúc là gì?":[["bac2",11,66]],"Với mình, hạnh phúc là được làm điều mình yêu thích.":[["bac1",11,67]],"Bánh mì của bạn đây!":[["bac1",1,80],["bac2",1,117]],"Bạn nói tốt lắm!":[["bac1",1,81],["bac2",1,118]],"Cảm ơn bạn!":[["bac1",1,82],["bac2",1,123]],"Hai ly nhé!":[["bac1",1,83],["bac2",1,125]],"Không đường nhé!":[["bac1",1,84],["bac2",1,126]],"Mang đi nhé!":[["bac1",1,85],["bac2",1,129]],"Mình cũng khỏe!":[["bac1",1,86],["bac2",1,130]],"Mình đến từ Anh.":[["bac1",1,87]],"Mình đến từ Campuchia.":[["bac1",1,88]],"Mình đến từ Canada.":[["bac1",1,89]],"Mình đến từ Hà Lan.":[["bac1",1,90]],"Mình đến từ Hà Nội.":[["bac1",1,91]],"Mình đến từ Hàn Quốc.":[["bac1",1,92]],"Mình đến từ Indonesia.":[["bac1",1,93]],"Mình đến từ Lào.":[["bac1",1,94]],"Mình đến từ Malaysia.":[["bac1",1,95]],"Mình đến từ New Zealand.":[["bac1",1,96]],"Mình đến từ Nhật Bản.":[["bac1",1,97]],"Mình đến từ Philippines.":[["bac1",1,98]],"Mình đến từ Pháp.":[["bac1",1,99]],"Mình đến từ Singapore.":[["bac1",1,100]],"Mình đến từ Thành phố Hồ Chí Minh.":[["bac1",1,101]],"Mình đến từ Thái Lan.":[["bac1",1,102]],"Mình đến từ Trung Quốc.":[["bac1",1,103]],"Mình đến từ Tây Ban Nha.":[["bac1",1,104]],"Mình đến từ Úc.":[["bac1",1,105]],"Mình đến từ Ý.":[["bac1",1,106]],"Mình đến từ Đà Nẵng.":[["bac1",1,107]],"Mình đến từ Đài Loan.":[["bac1",1,108]],"Mình đến từ Đức.":[["bac1",1,109]],"Mình đến từ Ấn Độ.":[["bac1",1,110]],"Một cà phê sữa đá nhé!":[["bac1",1,111],["bac2",1,131]],"Rất vui được gặp bạn!":[["bac1",1,112],["bac2",1,132]],"Ít đá nhé!":[["bac1",1,113],["bac2",1,134]],"Ăn bánh mì nhé!":[["bac1",1,114]],"Đi vui nhé!":[["bac1",1,115],["bac2",1,135]],"Được chứ!":[["bac1",1,116],["bac2",1,136]],"Bạn sẵn sàng chưa?":[["bac2",1,119]],"Chào":[["bac2",1,120]],"Chào cả lớp!":[["bac2",1,121]],"Chúc mừng!":[["bac2",1,122]],"Giỏi lắm!":[["bac2",1,124]],"Làm tốt lắm!":[["bac2",1,127]],"Thử lại nhé!":[["bac2",1,133]],"Xin":[["bac2",0,146]],"ma":[["bac2",0,147]],"mà":[["bac2",0,148]],"má":[["bac2",0,149]],"mã":[["bac2",0,150]],"mạ":[["bac2",0,151]],"mả":[["bac2",0,152]]},"packs":[{"src":"assets/voices/course-5650940bdffaab7753.json","integrity":"sha384-ddP2QIHkvUlq/Bwf4Ku8TNImF8yhfrYdd/6bSzWBhQdlpYp1Y09L8JKTEetkzPIM","count":153},{"src":"assets/voices/course-39e9b7f20cda57e6d9.json","integrity":"sha384-nC0ZVqskVgWoHEubvqG2LvhlKxgfdVbudhw5KPV2gkuUHBlir7vmzqpW8KFrcsRz","count":137},{"src":"assets/voices/course-e1bfa97ae0c1334461.json","integrity":"sha384-7Rmng1Q9Su8NKgynBsODwGJjbS1ditpZYYt/8GgM0VZ0JqhaJnKSvcusy8NCuo7L","count":70},{"src":"assets/voices/course-3ac96c7f360603796b.json","integrity":"sha384-AtyE0B567QwJN6mCtOZzlcdhc7CdvpkVPYCE/dyuKNgLtcM9Qx+rk0A1wQHF2CoU","count":71},{"src":"assets/voices/course-2fe164479b667b684d.json","integrity":"sha384-AoALOUfYdNjTsKN6MRl3Zrg7c2//k8Ltoc1jE+OSiJe/75ixrJuxvPSUWzVXPBz/","count":69},{"src":"assets/voices/course-a8adcd7b5323c795da.json","integrity":"sha384-kSK5Ah87dHBFCznMYDkfsuHz5cnb6pz3N04Nd3G3dQiR45gpBxd/AHGnoX4nwSNz","count":70},{"src":"assets/voices/course-9dc1e87a6d63dbf579.json","integrity":"sha384-G/uIz9rJmMOV/0v4hloo8sYsMhKhuGQ9GWt3Mryz8szOL2ZMhjNb/hq60ABlanz+","count":71},{"src":"assets/voices/course-7279251b09b28ea97d.json","integrity":"sha384-WozW7tkRj4bwW82yNQUDmyTHxOCuI/9H+jEYpavEKXBL0bYIF/h3rPV1XUG/kYlS","count":71},{"src":"assets/voices/course-5eb38895ef455f66bc.json","integrity":"sha384-awnoAWJIEo4MsJQsvelCIh+x/SHKN5mOPXGryIgsdvNJLtnVCBlerJ+gA+iD4nBP","count":70},{"src":"assets/voices/course-a15abe22662825433e.json","integrity":"sha384-qFaDEuvp17mYmi94tcqze3r+uS5gcnR3okpdiz+MjBCx1CfIfex7OHnw9dZIxNS5","count":71},{"src":"assets/voices/course-0c0d03b94b3585f392.json","integrity":"sha384-oFmmRCLII2RIIEDyqfNR5Kh4qEgJyH9OtSsvuCYR8Q5EZB6+GsXbdiFMI81tJ8H7","count":71},{"src":"assets/voices/course-f0444c076d8495c9cb.json","integrity":"sha384-t5+7qm1sstEaT3pv1mv5n0UzS9IrchtrruwBn4bJqAR3eOMMGhzTbOpj/87J6F6p","count":70}]}
+const schoolCache=new Map()
+const sampleActors=['bac2','bac1','trung2','trung1','nam2','nam1']
+const sampleNames=['North · Trúc Ly','North · Minh Quân','Central · Ngọc Trân','Central · Quang Sơn','South · Mỹ Duyên','South · Adam']
+function voiceOptions(text){return Object.prototype.hasOwnProperty.call(schoolVoiceBank.map,text)?schoolVoiceBank.map[text]:[]}
+function courseCanPlay(text){return !!(voicesAudible()&&(voiceOptions(text).length||voices().length||recorded.has(text)))}
+function courseAsset(text,part=0,actor=null){
+ const list=voiceOptions(text)
+ if(!list.length)return null
+ if(actor)return list.find(v=>v[0]===actor)
+ const male=part===1||part===2&&!S.replyWoman
+ return list.find(v=>v[0]===(male?'bac1':'bac2'))||list.find(v=>v[0].endsWith(male?'1':'2'))||list[0]
+}
+function studentVoice(text,part=0){
+ return !(S.useDeviceVoice&&voices().length)&&courseAsset(text,part)
+}
+function loadSchoolAudio(index){
+ const p=schoolVoiceBank.packs[index]
+ if(!p)return null
+ if(Array.isArray(p))return p
+ if(schoolCache.has(index))return schoolCache.get(index)
+ if(!/^assets\/voices\/course-[a-f0-9]{18}\.json$/.test(p.src)||!/^sha384-[A-Za-z0-9+/]{64}$/.test(p.integrity)||typeof fetch!=='function')return null
+ const control=new AbortController()
+ const timer=setTimeout(()=>control.abort(),9500)
+ const pending=fetch(p.src,{method:'GET',mode:'same-origin',credentials:'omit',redirect:'error',integrity:p.integrity,referrerPolicy:'no-referrer',signal:control.signal})
+  .then(r=>{if(!r.ok)throw Error();return r.json()})
+  .then(xs=>{
+   if(!Array.isArray(xs)||xs.length!==p.count)throw Error()
+   if(schoolCache.get(index)===pending)schoolCache.set(index,xs)
+   return xs
+  }).catch(()=>{if(schoolCache.get(index)===pending)schoolCache.delete(index);return null})
+  .finally(()=>clearTimeout(timer))
+ if(schoolCache.size>=5)schoolCache.delete(schoolCache.keys().next().value)
+ schoolCache.set(index,pending)
+ return pending
+}
+function warmClassVoice(text){
+ const item=courseAsset(text)
+ if(item&&voicesAudible()&&studentVoice(text))loadSchoolAudio(item[1])
+}
+function classAudio(text,slow=false,part=0,actor=null,onStart=null,onFailure=null){
+ const item=courseAsset(text,part,actor)
+ if(!item||!voicesAudible())return false
+ if(!localEar.live?.side&&!localEar.live?.multi)stopListening()
+ stopSpeech();enableSpeechMotion()
+ const token=speechToken
+ const track=player=new Audio()
+ track.courseWait=true
+ const failed=()=>{
+  if(token!==speechToken||player!==track)return
+  stopSpeech()
+  if(!actor&&voices().length){systemSay(text,slow,part);return}
+  if(onFailure)onFailure()
+  else if(chalkActive()&&$('chalkHelp'))$('chalkHelp').textContent='Couldn’t play that line. Try replay or show the words.'
+  else message('Couldn’t play the line. Read the caption or replay.')
+ }
+ const play=xs=>{
+  if(token!==speechToken||player!==track)return
+  if(!xs?.[item[2]]||!voicesAudible())return failed()
+  const data=xs[item[2]]
+  track.volume=voiceGain()
+  track.playbackRate=slow?.76:1;track.preservesPitch=true
+  track.onplaying=()=>{
+   if(token!==speechToken)return
+   track.courseWait=false
+   voiceLine(text);voiceRole=part===2?'hero':'npc'
+   heardLessonLine(text)
+   onStart?.()
+  }
+  track.onended=()=>{
+   if(token===speechToken&&player===track){player=null;voiceRole=''}
+   if(streetClip===track)clearStreet()
+  }
+  track.onerror=failed
+  track.src='data:audio/mpeg;base64,'+data
+  audioMotion(track)
+  try{track.play().catch(failed)}catch{failed()}
+ }
+ const xs=loadSchoolAudio(item[1])
+ if(xs?.then)xs.then(play,failed)
+ else play(xs)
+ return true
+}
+function englishReader(){
+ return voicesAudible()&&typeof SpeechSynthesisUtterance==='function'&&synth?.getVoices().find(v=>v.localService&&/^en(?:[-_]|$)/i.test(v.lang))
+}
+function readEnglish(text){
+ const reader=englishReader()
+ if(!reader||!text)return false
+ stopListening();stopSpeech()
+ const u=new SpeechSynthesisUtterance(text)
+ u.lang=reader.lang;u.voice=reader;u.volume=voiceGain();u.rate=story.school.slow?.79:.95
+ const tag=speechToken
+ u.onend=u.onerror=()=>{if(tag===speechToken)systemTalking=false}
+ try{systemTalking=true;synth.speak(u);return true}catch{systemTalking=false;return false}
+}
+function canHearLine(t){return courseCanPlay(t)}
+
+
+// One private comparison at a time, only after the learner presses Speak
+// or Record. No files, uploads, device identifiers or saved transcripts.
+let currentTake=null
+function releaseTake(){
+ const clip=currentTake
+ if(!clip)return
+ currentTake=null
+ const panel=$('compareTake')
+ if(panel){panel.hidden=true;panel.replaceChildren()}
+ if(clip.player){clip.player.pause();clip.player.removeAttribute('src')}
+ URL.revokeObjectURL(clip.url)
+}
+function canClassTake(a){
+ return !!(((a.task==='class'&&chalkActive()&&chalkSession()?.q?.input)||
+  (a.task==='challenge'&&a.challenge&&activeChallenge()===a.challenge))&&
+  navigator.mediaDevices?.getUserMedia&&typeof MediaRecorder==='function'&&typeof URL.createObjectURL==='function')
+}
+function discardRecording(a){
+ const rec=a.recorder
+ if(!rec)return
+ rec.onstop=rec.onerror=rec.ondataavailable=null
+ try{if(rec.state!=='inactive')rec.stop()}catch{}
+ a.parts=null;a.recorder=null
+}
+function finishRecording(a){
+ if(a!==localEar.live||!a.recorder||a.ending)return
+ a.ending=true
+ if(!earAllowed(a))return stopListening()
+ try{
+  a.recorder.stop()
+  a.feed.getTracks().forEach(t=>t.stop())
+  clearTimeout(a.deadline)
+  a.deadline=setTimeout(()=>micFailure(a,'Couldn’t play that take. Try again.'),2200)
+ }catch{micFailure(a,'Recording ended. Try again.')}
+}
+async function recordOnDevice(a){
+ if(!earAllowed(a)||!canClassTake(a))return micFailure(a,'Record unavailable. Type or tap to continue.')
+ const open=a.task==='challenge'
+ const c=chalkSession(),q=open?a.challenge:c.q
+ releaseTake()
+ const feed=await navigator.mediaDevices.getUserMedia({audio:{channelCount:1,echoCancellation:true,noiseSuppression:true},video:false})
+ if(!earAllowed(a)||!canClassTake(a)||!open&&chalkSession()?.q!==q){
+  feed.getTracks().forEach(t=>t.stop())
+  if(localEar.live===a)stopListening()
+  return
+ }
+ a.feed=feed;a.parts=[]
+ const rec=a.recorder=new MediaRecorder(feed)
+ for(const tr of feed.getTracks())tr.addEventListener('ended',()=>{if(!a.ending)micFailure(a,'Microphone disconnected.')},{once:true})
+ rec.ondataavailable=e=>{if(a===localEar.live&&e.data?.size)a.parts.push(e.data)}
+ rec.onerror=()=>micFailure(a,'The microphone stopped. Try typing or choosing a reply.')
+ rec.onstop=()=>{
+  if(!earAllowed(a)||!a.ending||!open&&c.q!==q)return micFailure(a,'Recording stopped.')
+  if(!a.parts.length||performance.now()-a.began<260)return micFailure(a,'Too short. Say the phrase, then tap Stop.')
+  const blob=new Blob(a.parts,{type:rec.mimeType||a.parts[0].type})
+  stopListening()
+  const take=currentTake={url:URL.createObjectURL(blob),q,played:false,example:false}
+  if(open)return challengeCaptured(take)
+  const panel=$('compareTake')
+  if(!panel||!chalkActive())return releaseTake()
+  panel.hidden=false
+  panel.innerHTML=btn('▷ My voice','listenTake()')+
+   (courseCanPlay(q.vi)?btn('▷ Example','listenTake(true)'):'')+
+   btn('I practiced','useTake()','confirmTake')
+  panel.querySelector('.confirmTake').disabled=true
+  $('micHint').textContent='Play your voice and compare. Only you judge this take.'
+  panel.scrollIntoView?.({block:'nearest'})
+ }
+ a.began=performance.now()
+ rec.start()
+ clearTimeout(a.deadline)
+ a.deadline=setTimeout(()=>finishRecording(a),open?45000:Math.min(23000,7600+q.vi.split(/\s+/).length*660))
+ const b=pop.querySelector('.listenNow')
+ if(b){b.setAttribute('aria-label','Stop recording');b.querySelector('span').textContent='Stop'}
+ earHint(open?'Recording here only. Tap Stop to replay your answer.':'Recording here only. Tap Stop to compare. The clip clears when you move on.')
+}
+function heardTakeExample(take){
+ if(take!==currentTake||!chalkActive()||take.q!==chalkSession().q)return
+ take.waiting=false;take.example=true
+ const b=$('compareTake')?.querySelector('.confirmTake')
+ if(b)b.disabled=!take.played
+ earHint(take.played?'Compare the two takes. Tap I practiced when you’re ready.':'Now play your voice.')
+}
+function listenTake(example=false){
+ const take=currentTake,c=chalkSession()
+ if(!take||!chalkActive()||take.q!==c.q||c.stage!=='ask')return
+ const b=$('compareTake')?.querySelector('.confirmTake')
+ const ready=()=>{if(b&&currentTake===take)b.disabled=!(take.played&&take.example)}
+ take.player?.pause()
+ take.waiting=false
+ stopListening();stopSpeech()
+ if(example){
+  if(!courseCanPlay(c.q.vi))return
+  c.q.help=c.progress.supported=true
+  take.waiting=true;save()
+  say(c.q.vi,story.school.slow,null,2)
+  if(!schoolVoiceBank.packs.length&&recorded.has(c.q.vi)&&player){
+   const clip=player,start=clip.onplaying
+   clip.onplaying=()=>{start?.call(clip);heardTakeExample(take)}
+  }
+  ready()
+  return
+ }
+ if(!voicesAudible())return earHint('Turn on sound to hear your recording.')
+ const track=take.player=new Audio(take.url)
+ track.volume=voiceGain()
+ track.onended=()=>{
+  if(currentTake!==take||take.player!==track||!chalkActive())return
+  take.played=true
+  if(!courseCanPlay(c.q.vi))take.example=true
+  markSkill(c.id,'compare');save()
+  earHint(take.example?'Your turn to judge. Try again or tap I practiced.':'Now tap Example to compare.')
+  ready()
+ }
+ track.play().catch(()=>{if(take===currentTake)earHint('Playback is blocked. Try again or type the reply.')})
+}
+function useTake(){
+ const t=currentTake,c=chalkSession()
+ if(!t?.played||!t.example||!chalkActive()||c.q!==t.q||c.stage!=='ask')return
+ c.q.help=true;c.selfChecked=true
+ chalkGrade(true,'self')
+}
+function directRecording(){
+ if(!chalkActive()||!chalkSession()?.q?.input)return
+ if(listeningNow())return listenReply()
+ const target=spokenTarget()
+ if(target&&canClassTake(target))startListening({...target,recordOnly:true})
+}
+window.addEventListener('pagehide',releaseTake)
+window.addEventListener('blur',releaseTake)
+document.addEventListener('visibilitychange',()=>{if(document.hidden)releaseTake()})
+
+
 // An invitation is a nearby person calling across the street. The city keeps
 // moving until the player chooses to answer. Never evaluate or display raw input.
 const exchange={notice:null,thread:null,cooldown:new Map(),next:0,serial:0,lastCall:0}
-const greetingKeys=['xinchao','chaoban','chao','xinchaoa','xinchaoanh','xinchaochi','xinchaoem']
+const greetingKeys=['xinchao','chaoban','chaocau','chao','xinchaoa','xinchaoanh','xinchaochi','xinchaoem']
 function validGreeting(text){
+ if(/^cha\s*ban$/.test(words(text)))return true
  if(!greetingKeys.includes(replyKey(text)))return false
  const normalized=words(text)
  // For a fully unaccented keyboard, both “xin chao” and “xinchao” work.
- return /^[a-z ]+$/.test(normalized)||/^(xin ?)?chào( ?(bạn|anh|chị|em|ạ))?$/.test(normalized)
+ return /^[a-z ]+$/.test(normalized)||/^(xin ?)?chào( ?(bạn|cậu|anh|chị|em|ạ))?$/.test(normalized)
 }
 function replyKey(text){
  return words(text).normalize('NFD').replace(/\p{M}/gu,'').replace(/đ/g,'d').replace(/\s+/g,'')
@@ -37184,6 +37496,7 @@ function replyKey(text){
 function phraseMatches(spoken,goal){
  const a=replyKey(spoken),b=replyKey(goal)
  if(!a||!b)return false
+ if(greetingKeys.includes(b)&&a==='chaban')return validGreeting(spoken)
  if(greetingKeys.includes(b)&&greetingKeys.includes(a))return validGreeting(spoken)
  if(a!==b)return false
  // Plain ASCII input is accepted for keyboards without Vietnamese IME.
@@ -37192,7 +37505,7 @@ function phraseMatches(spoken,goal){
 }
 function replyBar(task){
  return '<div class="speakRow" data-task="'+task+'"><button class="listenNow" type="button" onclick="listenReply()" aria-label="Use microphone" aria-pressed="false">'+microphoneIcon()+'<span>Speak</span></button>'+
-  '<input id="spokenText" lang="vi" type="text" placeholder="'+(task==='hello'?'Xin chào':task==='ask'?'Type a question':'Type your reply')+'" aria-label="Vietnamese '+(task==='ask'?'question':'reply')+'" maxlength="164" autocomplete="off" spellcheck="false" autocapitalize="off" enterkeyhint="send">'+
+  '<input id="spokenText" lang="vi" type="text" placeholder="'+(task==='hello'?'Xin chào':task==='ask'?'Type a question':'Type your reply')+'" aria-label="Vietnamese '+(task==='ask'?'question':'reply')+'" maxlength="260" autocomplete="off" spellcheck="false" autocapitalize="off" enterkeyhint="send">'+
   '<button class="send" type="button" onclick="sendReply()">Send</button></div><small class="micHint" id="micHint" role="status">Accents optional. Voice runs on this device.</small>'
 }
 function sendReply(text,source='type'){
@@ -37201,6 +37514,7 @@ function sendReply(text,source='type'){
  const value=text??el.value
  if(!words(value))return el.focus()
  stopListening()
+ if(task==='starting')return startingAnswer(value,source)
  if(task==='memory')return answerMemory(value,source)
  if(task==='field')return tryEarVisit(value,source)
  if(task==='room')return hostReply(value,source)
@@ -37249,7 +37563,7 @@ function canConverse(who,range=22.6,from=S){
  }
  return true
 }
-function findNeighbor(max=19,min=0,across=false){
+function findNeighbor(max=19,min=0,across=false,rank=null){
  const facing=S.yaw+look,candidates=[]
  for(const who of residents){
   const d=dist(who,S)
@@ -37262,18 +37576,19 @@ function findNeighbor(max=19,min=0,across=false){
  marketCandidates(candidates,max,min,across,facing,performance.now())
  seatCandidates(candidates,max,min,across,facing,performance.now())
  chooseWalker(candidates,max,min,across,facing,performance.now())
+ if(rank)for(const c of candidates)c.score=rank(c.who)
  candidates.sort((x,y)=>x.score-y.score)
- for(const {who} of candidates)if(canConverse(who,max))return who
+ for(const {who,score} of candidates)if(score!==Infinity&&canConverse(who,max))return who
  return null
 }
 function quietInvite(){
  exchange.notice=null
  $('neighborCall').hidden=true
 }
-function callNearby(who,id,j,t,answer=false){
+function callNearby(who,id,j,t,answer=false,line=null){
  if(schoolNotice.visible)hideClassNote()
  if(!who||!mayGreet())return
- const p=cards[id].p
+ const p=line||cards[id].p
  const box=$('neighborCall')
  stopSpeech();quietInvite()
  const now=performance.now()
@@ -37295,9 +37610,29 @@ function callNearby(who,id,j,t,answer=false){
  if(m?.idleTrack&&(id===0||id===7||!answer&&performance.now()*.001>m.idleTrack.cooldown)){
   m.idleTrack.greet=t*.001;m.idleTrack.cooldown=t*.001+9
  }
- if(!voicesAudible()||S.streetOff&&!localEar.live?.walk)return
- if(!recorded.has(p[j])){
+ if(!voicesAudible()||S.streetOff&&!localEar.live?.walk&&!line)return
+ if(voiceOptions(p[j]).length&&studentVoice(p[j],typeof speakerPart==='function'?speakerPart(who):0)){
+  if(classAudio(p[j],false,typeof speakerPart==='function'?speakerPart(who):0)&&player){
+   streetSpeaker=who
+   const track=streetClip=player,finish=track.onended
+   track.onended=()=>{finish?.();if(streetClip===track)clearStreet()}
+   return
+  }
+ }
+ if(line&&who.rider){
   if(voices().length){systemSay(p[j],false,speakerPart(who));voiceRole='npc'}
+  return
+ }
+ if(!recorded.has(p[j])){
+  if(voices().length){
+   if(typeof deviceClip==='function'){
+    streetSpeaker=who
+    const clip=streetClip=player=deviceClip(p[j])
+    clip.volume=voiceGain();voiceLine(p[j]);audioMotion(clip)
+    clip.onerror=clip.onended=()=>{if(streetClip===clip){player=null;clearStreet()}}
+    clip.play().catch(()=>{if(streetClip===clip)stopSpeech()})
+   }else{systemSay(p[j]);voiceRole='npc'}
+  }
   return
  }
  streetSpeaker=who
@@ -37308,6 +37643,7 @@ function callNearby(who,id,j,t,answer=false){
  a.play().catch(()=>{if(streetClip===a)stopSpeech()})
 }
 function neighborhoodFrame(t){
+ if(sideTalk){sideFrame();return}
  if(circleFrame(t))return
  if(schoolNotice.visible||radioNow)return
  const can=mayGreet(),a=exchange,now=performance.now()
@@ -37321,26 +37657,31 @@ function neighborhoodFrame(t){
  if(!a.next)a.next=now+6550
  if(now<a.next)return
  a.next=now+3480
- const who=findNeighbor(17.5,4.3,true)||findNeighbor(5,1.25,true)
+ const who=findNeighbor(schoolDay()?8.5:17.5,4.3,true)||findNeighbor(5,1.25,true)
  if(!who)return
  const known=!!S.bond[who.id]
  const pick=known?[2,6,0,7]:[0,2,0,4]
- callNearby(who,hasStall(who)?tastingTopics(who)[0]:pick[a.serial++%pick.length],0,t)
+ let id=firstSteps()?0:hasStall(who)?tastingTopics(who)[0]:pick[a.serial++%pick.length]
+ if(schoolDay()&&(!story.school.seen.includes(id)||dist(S,who)>5.5))id=0
+ callNearby(who,id,0,t)
 }
 function streetVoiceButton(){
  const el=$('speechDoor')
  if(!el)return
  const available=mayGreet()&&!guidedCamera()&&!story.tracked&&!pauseView.quiet
- el.hidden=!available&&!listeningStreet()
+ el.hidden=!!sideTalk||!available&&!listeningStreet()
+ $('helloMic').hidden=!!sideTalk||!available||listeningStreet()
  if(el.hidden)return
  const active=listeningStreet()
  el.classList.toggle('listening',active)
  if(el.dataset.on!==String(active)){
-  el.innerHTML=microphoneIcon()+'<span>'+(active?'Mic on · Stop':touchUI?'Talk':capFor('z')+'　Talk')+'</span>'
+  el.innerHTML='<span>'+(active?'Mic on · Stop':touchUI?'Hello':capFor('z')+'　Hello')+'</span>'
   el.dataset.on=String(active)
  }
 }
 function openStreetVoice(){
+ if(sideTalk)return sideChoose()
+ if(lunchHere())return sideStart(lunchFriend())
  if(nearRing()&&!listeningStreet())return visitRing()
  if(nearMeal()&&!listeningStreet())return meetForMeal()
  if(nearMemory(jobPin?.memory)&&!listeningStreet())return askMemory()
@@ -37350,6 +37691,7 @@ function openStreetVoice(){
   if(localEar.live.walk&&localEar.live.contact)return switchToChoices()
   stopListening();return
  }
+ if(!jobPin||liveDest()||lunchFriend()||jobPin.action==='outing'&&jobPin.index===classStop)return sideStart(exchange.notice?.who||streetPartner())
  const table=nearRegular()
  if(table)return joinTable(table)
  const marked=jobPin?.taste!=null&&tasteHere()
@@ -37365,6 +37707,7 @@ function openStreetVoice(){
  return greetStreet(marked||findNeighbor())
 }
 function greetStreet(p){
+ if(p&&!pop.open&&(!jobPin||liveDest()||lunchFriend()||jobPin.action==='outing'&&jobPin.index===classStop)&&!story.tracked)return sideStart(p)
  if(!p)return voiceGuide()
  if(!cityOpen()||S.ride||!canConverse(p))return
  const b=dailyClass()
@@ -37496,6 +37839,1505 @@ function townAnswer(k,source,el){
  if(!S.quiet)schoolListen(last&&!a.tasting?next:id,last&&!a.tasting&&id!==7?0:2,false,false)
 }
 
+// Street captions own neither the camera nor movement. Only the text field
+// takes keyboard focus. One passerby at a time, including moving riders.
+let sideTalk=null
+function streetPartner(){
+ if(lunchHere())return lunchFriend()
+ const dest=liveDest()
+ if(dest&&liveVisit(dest))return dest
+ const angle=S.yaw+look
+ const score=p=>{
+  const d=dist(p,S),front=((p.x-S.x)*Math.sin(angle)-(p.z-S.z)*Math.cos(angle))/Math.max(.1,d)
+  return d>2&&front<.05?Infinity:d*(1.45-.84*front)
+ }
+ let best=findNeighbor(8.5,0,false,score),cost=best?score(best):Infinity
+ for(const r of roadUsers){
+  if(r.kind!=='scooter'||!r.body||!r.actor?.visible||dist(S,r)>9||r.actor===tumble?.person)continue
+  const c=score(r)
+  if(c>=cost)continue
+  const p={rider:r,id:'rider'+r.index,npc:'Scooter rider',person:r.actor,get x(){return r.x},get z(){return r.z}}
+  if(canConverse(p,9)){best=p;cost=c}
+ }
+ return best
+}
+function endSideTalk(){
+ const a=sideTalk
+ if(!a)return
+ sideTalk=null
+ if(localEar.live?.side)stopListening()
+ if(exchange.notice?.who===a.p)quietInvite()
+ if(a.p)stopSpeech()
+ exchange.next=performance.now()+12000
+ const el=$('sideTalk')
+ if(document.activeElement?.id==='sideText')canvas.focus()
+ el.hidden=true;el.replaceChildren()
+ document.body.classList.remove('talkNearby')
+}
+function sideCue(a){
+ if(a.phase==='ready')return ['Xin chào!','Hello!']
+ if(a.phase==='reply'&&a.picnic)return ['Ăn bánh mì nhé!','Let’s have bánh mì!']
+ if(a.phase==='reply')return cards[a.id].p.slice(2)
+}
+function tryWithoutModel(a){
+ return !!(a&&a.phase==='reply'&&!a.picnic&&!a.shown&&story.school.seen.includes(a.id))
+}
+function drawSide(){
+ const a=sideTalk
+ if(!a)return
+ const b=$('sideTalk'),cue=sideCue(a),mic=localEar.live?.side
+ const [v,e]=a.line
+ const speaker=a.hero?'You':a.p?.npc||'Try a greeting'
+ const name=speaker+(a.p&&!a.hero?' · '+Math.ceil(dist(a.p,S))+' m':'')
+ const more=!!a.p&&!a.p.rider&&a.phase!=='ready'&&!a.hero
+ const audio=courseCanPlay(v),cold=tryWithoutModel(a)
+ const response=cold?btn('Show reply'+(touchUI?'':' · Z'),'sideChoose()','sidePick sideHelp'):
+  cue?btn('<small>You'+(touchUI?'':' · Z')+'</small> <b lang="vi">'+cue[0]+'</b> <span>'+cue[1]+'</span>','sideChoose()','sidePick'):''
+ b.innerHTML='<div class="captionHead"><small>'+name+'</small>'+
+ (audio?btn('Replay','replaySide()'):'')+btn('×','endSideTalk()','sideExit')+'</div>'+
+ '<div aria-live="polite"><strong lang="vi">'+v+'</strong> <span>'+e+'</span></div>'+
+ (cue?'<div class="captionFoot">'+response+
+ btn('Type','sideType()')+(mic?'':btn('Mic','sideMic()'))+'</div>':'')+
+ (more&&!cue&&a.phase==='pause'?'<div class="captionFoot">'+btn('Keep talking','sideChoose()','sidePick')+'</div>':'')+
+ '<small id="sideHint" role="status">'+(a.hint||(cold?(mic?'Listening · Walk away to stop':'Try your own reply, or show an example.') :a.phase==='ready'?'Walk near someone. Say hello or tap the line.':mic?'Mic on · Walk away to stop':a.p?.rider?'Passing by':'Walk away anytime'))+'</small>'
+ b.hidden=false;document.body.classList.add('talkNearby')
+ if(mic){
+  const m=localEar.live
+  m.targets=cue?[cue[0],cards[7].p[0]]:[]
+  m.id=a.phase==='reply'?a.id:undefined
+  m.contact=a.p;markListener(m)
+ }
+}
+function sideMic(){
+ if(!sideTalk||listeningNow()||!mayGreet())return
+ const cue=sideCue(sideTalk)
+ if(!cue)return
+ startListening({side:true,task:'street',contact:sideTalk.p,targets:[cue[0]],id:sideTalk.id})
+ drawSide()
+}
+function sideType(){
+ if(!sideTalk||!sideCue(sideTalk))return
+ if(localEar.live?.side)stopListening()
+ const box=$('sideTalk').querySelector('.captionFoot')
+ box.innerHTML='<input id="sideText" aria-label="Your Vietnamese reply" lang="vi" placeholder="Accents optional" maxlength="260" autocomplete="off">'+btn('Send','sideSend()')+btn('×','drawSide()','cancelSide').replace('<button ','<button aria-label="Cancel typing" ')
+ $('sideText').focus()
+}
+function sideSend(){
+ const el=$('sideText')
+ if(el&&sideTalk)sideChoose(el.value,'type')
+}
+function sideKeys(e,k,tap){
+ if(!sideTalk||pop.open)return false
+ if(e.target?.id==='sideText'){
+  if(!e.isComposing&&tap&&(k==='enter'||k==='escape')){
+   e.preventDefault()
+   if(k==='enter')sideSend()
+   else{drawSide();canvas.focus()}
+  }
+  return true
+ }
+ if(k==='escape'){e.preventDefault();if(tap)endSideTalk();return true}
+ if(k==='z'){e.preventDefault();if(tap)sideChoose();return true}
+ return false
+}
+function sideStart(p=streetPartner(),mic=false){
+ if(!mayGreet())return
+ const call=exchange.notice
+ endSideTalk();quietInvite();stopSpeech();hideClassNote()
+ const a=sideTalk={phase:'ready',p:null,at:performance.now(),line:['Xin chào!','Hello!'],turn:0}
+ if(mic){drawSide();return sideMic()}
+ if(!p||!canConverse(p,9)){a.hint='Face someone within 9 m, then tap Xin chào.';drawSide();return}
+ // If they already asked a question, answer that line instead of starting
+ // the whole encounter over with another greeting.
+ if(schoolDay()&&call?.who===p&&!call.answer&&call.id>0&&story.school.seen.includes(call.id)&&canConverse(p,5.6)){
+  a.p=p;a.id=call.id;a.line=cards[a.id].p.slice(0,2);a.phase='reply'
+  a.queue=[a.id,...streetQueue(p).filter(k=>k!==a.id)].slice(0,4)
+  drawSide();return
+ }
+ sideChoose(null,'tap',p)
+}
+function sideChoose(text=null,source='tap',target=null){
+ const a=sideTalk
+ if(!a||!mayGreet())return
+ if(a.phase==='pause'){if(!canConverse(a.p,5.6))return endSideTalk();return sideAsk(a)}
+ const cold=tryWithoutModel(a)
+ if(cold&&source==='tap'){a.shown=true;a.hint='Tap the example or try it yourself.';return drawSide()}
+ let cue=sideCue(a)
+ if(!cue||source==='voice'&&(systemTalking||streetClip||performance.now()<a.ignoreUntil))return
+ if(text&&phraseMatches(text,cards[7].p[0]))return endSideTalk()
+ if(text!==null&&!(a.phase==='ready'?validGreeting(text):a.picnic?phraseMatches(text,cue[0]):replyMatches(a.id,text,source))){
+  $('sideHint').textContent=cold?'Try again or show the reply. Accents optional.':'Try “'+cue[0]+'” · Accents optional'
+  return
+ }
+ if(a.phase==='ready'){
+  const p=target||streetPartner()
+  if(!p||!canConverse(p,9)){
+   a.hint='No one heard you. Face a neighbor and move closer.'
+   return drawSide()
+  }
+  a.p=p
+  a.picnic=p===lunchFriend()&&lunchHere()
+  a.queue=a.picnic?[13]:streetQueue(p)
+  a.visit=liveVisit(p)
+  if(!p.rider)noteField(0,p,source)
+  a.next='hello'
+ }else{
+  if(!canConverse(a.p,6.8))return endSideTalk()
+  if(a.visit&&!liveVisit(a.p)){
+   $('sideHint').textContent='Step closer to finish this visit · Within 3 m'
+   return
+  }
+  if(cold&&text&&(source==='type'||source==='voice')&&replyKey(text)!=='chaban')markSkill(a.id,'street')
+  if(text&&a.id===3&&exampleFrom(text)>=0)cue=exampleReply(exampleFrom(text))
+  else if(text&&courseResponse(a.id,text)&&!phraseMatches(text,cue[0]))cue=exchangeVariant(a.id).slice(3)
+  if(a.picnic){
+   if(!shareLunch(a)){
+    $('sideHint').textContent='Stand near Sơn with two coffees and one bánh mì.'
+    return
+   }
+  }else noteField(a.id,a.p,source)
+  a.next='respond'
+ }
+ a.hint=a.receipt||''
+ // Live speech is already the player's voice. Never repeat a typed name
+ // as the sample character's name or read back an arbitrary transcript.
+ if(source==='voice'||text&&a.id===1&&!phraseMatches(text,cue[0]))return sideReact(a)
+ a.line=cue;a.hero=true;a.at=performance.now();a.phase='player'
+ drawSide()
+ if(courseCanPlay(cue[0])){
+  say(cue[0],false,null,2);voiceRole='hero'
+ }
+}
+function sideLine(a,line,phase){
+ a.line=line;a.phase=phase;a.at=performance.now();a.hero=false;a.ignoreUntil=a.at+650
+ callNearby(a.p,phase==='hello'?0:a.id,0,a.at,true,line)
+ drawSide()
+}
+function sideReact(a){
+ if(a.next==='hello'){
+  if(lunchHello(a.p))a.hint='Lunch ✓ · Bánh mì · Two boosted jobs'
+  else if(a.p===liveDest()&&!a.visit)a.hint='Move within 3 m to start the visit.'
+  return sideLine(a,cards[0].p.slice(2),'hello')
+ }
+ const reply={
+  1:['Rất vui được gặp bạn!','Nice to meet you!'],
+  2:['Mình cũng khỏe!','I’m well too!'],
+  3:['Rất vui được gặp bạn!','Nice to meet you!'],
+  4:['Bạn nói tốt lắm!','You speak very well!'],
+  5:['Được chứ!','Of course!'],
+  6:['Đi vui nhé!','Have a good trip!'],
+  7:['Mai gặp nhé!','See you tomorrow!'],
+  8:['Một cà phê sữa đá nhé!','One iced milk coffee!'],
+  9:['Ít đá nhé!','Less ice, got it!'],
+  10:['Không đường nhé!','No sugar, got it!'],
+  11:['Mang đi nhé!','To go, then!'],
+  12:['Hai ly nhé!','Two cups, got it!'],
+  13:['Bánh mì của bạn đây!','Here’s your bánh mì!']
+ }
+ a.turn++
+ sideLine(a,!a.picnic&&reply[a.id]||['Cảm ơn bạn!','Thank you!'],'reaction')
+}
+function sideAsk(a){
+ if(!a.p||a.p.rider||!canConverse(a.p,5.6)||a.turn>=a.queue.length)return
+ a.shown=false
+ a.hint=a.picnic?'Reply to share two coffees and one bánh mì.':'';a.id=a.queue[a.turn]
+ sideLine(a,a.picnic?['Mình ăn gì đây?','What shall we eat?']:cards[a.id].p.slice(0,2),'question')
+}
+function replaySide(){
+ const a=sideTalk
+ if(!a)return
+ if(a.phase==='ready'||a.hero){
+  if(!listeningNow()){say(a.line[0],true,null,2);voiceRole='hero'}
+ }else{
+  a.ignoreUntil=performance.now()+1100
+  callNearby(a.p,a.id||0,0,performance.now(),true,a.line)
+ }
+}
+function sideFrame(){
+ const a=sideTalk
+ if(!a)return
+ const now=performance.now(),age=now-a.at,p=a.p
+ if(!mayGreet()||radioNow||pauseView.quiet||locked)return endSideTalk()
+ if(!p){if(age>18000&&!localEar.live?.side&&document.activeElement?.id!=='sideText')endSideTalk();return}
+ if(!a.check||now>=a.check){
+  a.check=now+135
+  if(p.rider){
+   if(a.phase!=='player'&&age>1900)return endSideTalk()
+  }else{
+   const gap=a.phase==='hello'||a.phase==='player'&&!a.id?9.6:6.8
+   if(canConverse(p,gap))a.lost=0
+   else if(!a.lost)a.lost=now
+   else if(now-a.lost>350)return endSideTalk()
+  }
+ }
+ if(a.lost)return
+ // Wait for a nearby learner to finish reading or speaking. Distance,
+ // lost focus and leaving the street still end the exchange immediately.
+ if(a.phase==='reply'||a.phase==='pause')return
+ if(age<9500&&(systemTalking||streetClip||player&&(player.courseWait||!player.paused&&!player.ended)))return
+ if(a.phase==='player'&&age>450)return sideReact(a)
+ if(a.phase==='question'&&age>930){
+  a.phase='reply';a.ignoreUntil=now+200
+  return drawSide()
+ }
+ if(a.phase==='repeated'){if(age>4200)endSideTalk();return}
+ if(a.phase==='reaction'&&a.id===5&&age>1400){
+  return sideLine(a,cards[4].p.slice(0,2),'repeated')
+ }
+ if(a.phase==='hello'||a.phase==='reaction'){
+  if(age>1450&&a.turn<a.queue.length&&dist(S,p)<5.55&&!(onFoot?.speed>.45)){
+   if(p===liveDest()&&!a.visit){
+    a.visit=liveVisit(p)
+    if(!a.visit){if(age>4600)return endSideTalk();return}
+    a.queue=streetQueue(p)
+    noteField(0,p,'tap')
+   }
+   if(a.phase==='hello'||a.visit||localEar.live?.side)return sideAsk(a)
+   a.phase='pause';return drawSide()
+  }
+  if(age>(a.receipt?4800:3600))return endSideTalk()
+ }
+}
+
+
+// A small marker stays attached to the actual speaker. Screen-space labels
+// never alter the third-person camera, steering, hit tests or character motion.
+const callerWorld=new T.Vector3()
+function locateCaller(t){
+ const p=sideTalk?.p||exchange.notice?.who
+ if(!p&&!locateCaller.last)return
+ const el=$('callerTag')
+ if(!el)return
+ locateCaller.last=p
+ const actor=p?.person
+ if(!actor?.visible||!mayGreet()||sideTalk?.lost||pauseView.quiet||!outdoor.visible){el.hidden=true;return}
+ const eye=actor.eyes?.[0]
+ if(eye){
+  eye.getWorldPosition(callerWorld)
+  callerWorld.y+=p.rider?.29:.245
+ }else callerWorld.set(p.x,roadHeight(p.x,p.z)+(p.pair?1.6:2),p.z)
+ callerWorld.project(cam)
+ const {x,y,z}=callerWorld
+ if(!(z>0&&z<1&&Math.abs(x)<.94&&y>-.64&&y<.87)){el.hidden=true;return}
+ el.hidden=false
+ el.style.transform='translate3d('+Math.round((x+1)*innerWidth*.5-16)+'px,'+Math.round((1-y)*innerHeight*.5-28)+'px,0)'
+ el.classList.toggle('answering',!!sideTalk?.hero||sideTalk?.phase==='reply')
+ el.classList.toggle('pulsing',!S.reducedMotion&&!!(streetClip||systemTalking))
+}
+
+// School days follow city time. Attendance streaks and spaced review still use
+// the local calendar. No timers run while a player is reading or away.
+function schoolDay(){return story.school.routine}
+function schoolHour(){return S.time<6?S.time+24:S.time}
+function schoolClock(){
+ return two(Math.floor(S.time))+':'+two(Math.floor(S.time*60)%60)
+}
+function startSchoolDay(){
+ if(!atTitle||locked||story.heat||S.sea||titleVoyage)return
+ const b=story.school
+ if(!b.routine){
+  b.routine={day:b.total+1,done:false}
+  S.time=6
+ }
+ story.ticket.active=false
+ startPlay(0)
+ if(!cityOpen())return
+ if(schoolHour()>=26)return sleepAtHome(true)
+ dayPlanner()
+}
+function dayPhase(){
+ if(schoolDay().done)return schoolHour()>=18?'Evening':'Free time'
+ if(dailyClass().step<2)return 'Morning'
+ return schoolHour()<13?'Lunch':'Afternoon'
+}
+function dayPlanner(woke=false){
+ if(!schoolDay()||!cityOpen())return
+ const q=dailyClass(),h=schoolHour(),phase=dayPhase(),am=q.step<2,door=outings[classStop]
+ const next=am?9:13,here=localStop(door)
+ const heading=woke?'You fell asleep at 2 a.m.':q.finished?'The city is yours':phase==='Lunch'?'Lunch break':h<9?'Good morning':am?'Morning class':'Afternoon class'
+ const taught=story.school.seen.includes(q.ids[0])
+ const first=am&&!q.finished
+ if(!q.finished)warmClassVoice(cards[q.ids[am?0:1]].p[0])
+ const rows=[['09:00',(starterLessons[q.ids[0]]?.[0]||'Listen and reply')+' · 15 questions',!first],
+  ['11:00','Lunch in town',!first&&h>=13],['13:00',(starterLessons[q.ids[1]]?.[0]||'Build a sentence')+' · 15 questions',q.finished],
+  ['15:00','Explore until 2 a.m.',false]]
+ const selected=q.finished?3:first?0:h<13?1:2
+ const info=q.finished?'Your next lesson is “'+lessonPlan(story.school.total).name+'”. Sleep when you’re ready.':
+  phase==='Lunch'?(schoolDay().lunch?'Enjoy your lunch!':'Greet a neighbor on foot for a free bánh mì.')+' Return at 1 p.m. or skip the wait.':
+  'Meet Cô Thư above Cloud Café. '+(h<next?'Arrive early to skip the wait.':'You can still join.')
+ const options=here?btn(h<next?'Wait until '+two(next)+':00 and start':'Join class','schoolDoor()','gold'):
+  btn(deskIcon('bus',19)+' Take the bus to class<small>Free · Skip the wait</small>','commute("bus")','gold')+
+  '<div class="grid">'+btn('Walk · '+Math.ceil(dist(S,door))+' m','commute("walk")')+btn('Ride a scooter','commute("ride")')+'</div>'
+ modal(heading,'<div class="caseKicker">DAY '+schoolDay().day+'　 /　 '+schoolClock()+'　 /　 '+q.name+'</div>'+
+ '<ol class="lessonDay">'+rows.map(([time,label,done],i)=>'<li '+(i===selected?'aria-current="step"':'')+'><time>'+time+'</time><span>'+label+'</span><b>'+(done?'✓':i===selected?'●':'')+'</b></li>').join('')+'</ol>'+
+ '<p>'+info+'</p>'+
+ (q.finished||phase==='Lunch'?btn('Explore town','beginExploring()','gold'):'')+
+ (q.finished?dayVisit(q.n)+btn('Match the pairs · Review','pairGame('+q.n+')')+btn('Sleep until 6 a.m.','sleepAtHome(false)'):options)+
+ (first?btn('Explore first','beginExploring()','text'):'')+
+  (taught&&!q.finished&&courseCanPlay(cards[q.ids[0]].p[2])?btn('Hear the morning reply','schoolListen('+q.ids[0]+',2)','text'):'')+
+ lunchLink()+trickyButton()+
+ btn('Class notebook<small>Practice, starting check and progress</small>','schoolJournal()','text'),'casefile dayPlan')
+}
+function commute(mode){
+ if(!schoolDay()||!cityOpen()||schoolDay().done)return
+ const door=outings[classStop]
+ if(S.ride&&mode!=='ride'&&!parkSafely())return
+ if(mode==='bus'){
+  // Use the same collision and visibility tests as the other town stops.
+  const p=shuttleStop(door)
+  if(!p)return message('Bus stop blocked. Try walking or riding.')
+  closePop();stopRoute();jobPin=null;S.route='';story.tracked=false
+  Object.assign(S,p);resetMotion();clearWalk();settleCamera();move(0)
+  if(dist(S,door)<4.8&&officerSight(S,door,.075))return schoolDoor(true)
+  return findStop(classStop,true)
+ }
+ if(mode==='ride'&&!S.ride){
+  if(owns('scooter'))callRide('scooter')
+  else{
+   const p=nearbyRide('scooter',S.yaw)
+   if(!p)return message('No room for a scooter here. Try the bus.')
+   delete S.parked.scooter
+   Object.assign(S,p);S.ride='scooter';resetMotion();closePop()
+  }
+  if(!S.ride)return
+ }
+ story.tracked=false
+ findStop(classStop,mode==='walk')
+ directionsUntil=performance.now()+60000
+ settleCamera();newHud();save()
+ ping((touchUI?'Use the stick':mode==='walk'?'WASD to walk':'WASD to ride')+' · Follow the arrows to Cloud Café')
+}
+function schoolDoor(bus=false){
+ if(!schoolDay()||schoolDay().done)return enterClass()
+ if(!cityOpen()||(!bus&&!localStop(outings[classStop])))return
+ enterClass(true)
+ if(!inClass())return
+ classroom.opening=false
+ classAction()
+}
+function schoolBell(hour){
+ if(schoolHour()<hour)S.time=hour
+}
+function lunchBreak(){
+ schoolBell(11)
+ leaveClass()
+ save()
+ dayPlanner()
+}
+function sleepAtHome(late){
+ const d=schoolDay()
+ if(!d||locked||atTitle||(!late&&(!cityOpen()||!d.done)))return
+ if(activeRun)stopEvent(true)
+ if(tumble)updateFall(6)
+ if(S.sea)endVoyage()
+ if(interiorMode)exitHome()
+ endSideTalk();stopRadio();stopListening();stopSpeech();quietInvite()
+ if(pop.open)closePop()
+ // A loaned scooter is returned. Owned vehicles can be called again.
+ const home=safePosition({x:-13.52,z:9.09,yaw:1.944})
+ if(!home){S.time=1.997;return}
+ if(hunted?.cop)releaseOfficer()
+ hunted=null;dispatchDelay=missedDispatches=story.heat=0;$('heat').hidden=true
+ if(!owns('scooter'))delete S.parked.scooter
+ S.ride='';S.vehicle=owns(S.vehicle)?S.vehicle:owns('scooter')?'scooter':owns('car')?'car':''
+ S.route='';jobPin=routePreview=null;story.tracked=false
+ Object.assign(S,home);S.time=6;d.day++;d.done=false;d.lunch=false
+ resetMotion();clearWalk();settleCamera();move(0);HUD();newHud()
+ save(true);dayPlanner(late)
+}
+function lunchHello(p){
+ const d=schoolDay()
+ if(!d||p.rider||d.lunch||dayPhase()!=='Lunch'||!canConverse(p,5.6))return false
+ // One complimentary meal for actually greeting someone during the break.
+ S.bag.bread=qty('bread')+1
+ if(!eat('bread'))return false
+ d.lunch=true
+ save();paint()
+ return true
+}
+function advanceTownTime(dt){
+ if(!schoolDay()){S.time=(S.time+dt/74)%24;return}
+ const before=schoolHour()
+ S.time=(S.time+dt/26)%24
+ const hour=schoolHour()
+ if(hour>=26)return sleepAtHome(true)
+ if(activeRun||interiorMode||hunted||tumble||S.sea)return
+ if(before<25&&hour>=25)ping('1 a.m. · You’ll fall asleep at 2.')
+ if(schoolDay().done)return
+ const next=dailyClass().step<2?9:13
+ if(before<next&&hour>=next)ping('Class is starting · '+(touchUI?'Tap your day':'Y for the bus'))
+}
+function schoolHud(){
+ const d=schoolDay()
+ if(!d||!cityOpen()||story.tracked||jobPin&&(jobPin.action!=='outing'||jobPin.index!==classStop)||pauseView.quiet)return
+ const phase=dayPhase(),p=outings[classStop]
+ const action=d.done?'Free time · Sleep or review':localStop(p)?'Join class upstairs':phase==='Lunch'?(d.lunch?'Lunch ✓':'Say hello')+' · Class at 13:00':
+  (dailyClass().step<2?'09:00':'13:00')+' · Cloud Café · '+Math.ceil(dist(S,p))+' m'
+ $('mission').innerHTML='<small>DAY '+d.day+'　 /　 '+schoolClock()+'　 /　 '+phase+'</small><strong>'+action+'</strong><span>'+(touchUI?'Plan':'Y')+'</span>'
+}
+
+// The same four lines appear on the board, in the games and out on the quay.
+// Only use authored lines in markup. Typed names and transcripts stay transient.
+function firstSteps(){
+ return story.school.total<2
+}
+function beginExploring(){
+ if(inClass())leaveClass()
+ else if(pop.open)closePop()
+ if(!mayGreet())return
+ schoolNotice.from=performance.now()
+ const p=streetPartner()
+ const key=touchUI?'Tap Hello':'Press '+capFor('z')
+ ping((p?key+' to greet '+p.npc:'Walk near someone · '+key)+' · Walk away anytime')
+}
+function firstExample(a,id){
+ const who=inClass()?'Cô Thư':'Listen'
+ return '<div class="firstPair"><section><small>'+who+'</small>'+listenPair(id,0)+'</section>'+
+ '<section><small>You</small>'+listenPair(id,2)+'</section></div>'+
+ '<div class="lessonTip">'+a.notes[a.cursor>>1]+'</div>'+
+ btn('Try the reply','classNext()','gold classNext')
+}
+function lessonPlay(a,id){
+ const p=cards[id].p
+ // First hear and recognize a reply. Then reconstruct a different reply from memory.
+ const build=a.cursor===3&&p[2].includes(' ')
+ a.choices=a.n===0?shuffle([0,1]):classChoices(id,a.n+(a.cursor>>1))
+ a.answered=false;a.tiles=null
+ let body='<div class="studyPrompt">'+listenPair(id,0)+'</div>'
+ if(build){
+  const tokens=p[2].split(/\s+/)
+  if(tokens.length>7)for(let i=0;i<tokens.length-1;i++)tokens.splice(i,2,tokens[i]+' '+tokens[i+1])
+  const order=shuffle(tokens.map((_,i)=>i))
+  if(order.every((x,i)=>tokens[i]===tokens[x]))order.push(order.shift())
+  a.tiles={tokens,order,used:[]}
+  body+='<small>Build your reply · '+p[3]+'</small><div class="wordTray" id="wordTray"></div>'
+ }else{
+  body+='<small>'+(id===0?'Say hello back. Tap the greeting.':replyPrompt(id))+'</small>'+
+   '<div class="answerBar">'+a.choices.map((k,i)=>btn('<kbd>'+(i+1)+'</kbd><span lang="vi">'+cards[k].p[2]+'</span>','classPick('+i+',this)')).join('')+'</div>'
+ }
+ return body+'<div class="studyNote" id="answerNote" role="status"></div>'+
+  '<details class="wordHelp"><summary>Speak or type instead</summary>'+replyBar('class')+'</details>'+
+  btn('Show me again','classBack()','text')
+}
+function drawTiles(){
+ const t=classroom.plan?.tiles,box=$('wordTray')
+ if(!t||!box)return
+ box.innerHTML='<div class="wordSlots" aria-live="polite">'+
+ t.tokens.map((_,i)=>i<t.used.length?'<b>'+t.tokens[t.used[i]]+'</b>':'<i></i>').join('')+'</div><div class="wordBank">'+
+ t.order.map((n,i)=>'<button type="button" lang="vi" onclick="takeWord('+i+')" '+(t.used.includes(n)?'disabled':'')+'>'+t.tokens[n]+'</button>').join('')+'</div>'
+}
+function takeWord(i){
+ const a=classroom.plan,t=a?.tiles
+ if(!t||a.answered||!pop.open||a.cursor!==3||!Number.isInteger(t.order[i]))return
+ const n=t.order[i],k=t.used.length,el=$('answerNote')
+ if(t.used.includes(n))return
+ if(t.tokens[n]!==t.tokens[k]){
+  el.textContent='Try “'+t.tokens[k]+'” next.'
+  schoolListen(a.ids[1],2,true,false)
+  return
+ }
+ t.used.push(n);el.textContent=''
+ if(t.used.length===t.tokens.length)return classReply(t.tokens.join(' '),'tap')
+ drawTiles()
+}
+let pairsRound=null
+function pairGame(n){
+ if(locked||atTitle||!Number.isSafeInteger(n)||n<0||n>=story.school.total)return
+ const q=lessonPlan(n)
+ const lines=q.ids.flatMap(id=>[0,2].map(j=>({id,j,vi:cards[id].p[j],en:cards[id].p[j+1]})))
+ openPairs(n,lines,q.name)
+}
+function openPairs(n,lines,title){
+ if(locked||atTitle||lines.length!==4)return
+ const order=shuffle([0,1,2,3])
+ if(order.every((k,i)=>k===i))order.push(order.shift())
+ pairsRound={n,lines,order,done:[],pick:-1,misses:0,retry:[]}
+ modal('Match the pairs','<div class="caseKicker">'+title+'　 /　 <span id="pairScore">0 of 4</span></div>'+
+ '<small>Tap a Vietnamese line, then its English meaning.</small><div id="matchGrid"></div>'+
+ '<div class="studyNote" id="pairHint" role="status"></div>'+
+ btn('Practice in town','beginExploring()','text'),studyPanel('firstWords languagePlay pairsGame'))
+ drawPairs()
+}
+function drawPairs(){
+ const a=pairsRound
+ const col=(order,left)=>'<div>'+order.map(i=>'<button lang="'+(left?'vi':'en')+'" type="button" '+
+  (a.done.includes(i)?'disabled':left?'aria-pressed="'+(a.pick===i)+'"':a.pick<0?'disabled':'')+
+  ' onclick="matchLine('+i+','+left+')">'+(a.done.includes(i)?'✓ ':'')+a.lines[i][left?'vi':'en']+'</button>').join('')+'</div>'
+ $('matchGrid').innerHTML=col([0,1,2,3],true)+col(a.order,false)
+ $('pairScore').textContent=a.done.length+' of 4'
+}
+function matchLine(i,left){
+ const a=pairsRound
+ if(!pop.open||!pop.classList.contains('pairsGame')||!a?.lines[i]||a.done.includes(i)||locked)return
+ const hint=$('pairHint'),line=a.lines[i]
+ if(left){
+  a.pick=i;hint.textContent=''
+  if(courseCanPlay(line.vi)){
+   stopListening();enableSpeechMotion();say(line.vi,false);voiceRole='npc'
+  }
+ }else if(a.pick<0)return
+ else if(i!==a.pick){
+  a.misses++
+  if(!a.retry.includes(a.pick))a.retry.push(a.pick)
+  hint.textContent='That means “'+line.vi+'” · Try another match.'
+  return
+ }else{
+  a.done.push(i);a.pick=-1;hint.textContent='✓ '+line.vi+' · '+line.en
+ }
+ if(a.done.length<4)return drawPairs()
+ const b=story.school,earn=a.n>=0&&b.pairBest<a.n+1
+ if(a.n<0){
+  const cleared=a.lines.filter((line,i)=>!a.retry.includes(i)).map(line=>line.key)
+  b.tricky=b.tricky.filter(k=>!cleared.includes(k))
+  save()
+  modal('Review complete','<div class="caseKicker">FIRST TRY　 /　 '+(4-a.retry.length)+' OF 4</div>'+
+   '<p>'+(b.tricky.length?'The words that need more practice are saved for your next round.':'You matched your tricky phrases. Try one with a neighbor.')+'</p>'+
+   trickyButton()+btn('Today’s schedule','dayPlanner()','gold')+btn('Explore town','beginExploring()'),studyPanel('firstWords'))
+  return
+ }
+ if(earn){b.pairBest=a.n+1;S.xp+=5;save();paint()}
+ modal('Four pairs matched','<div class="caseKicker">'+(earn?'+5 XP　 /　 ':'')+(a.misses?'PRACTICE COMPLETE':'PERFECT ROUND')+'</div>'+
+ '<p>Now say <b lang="vi">Xin chào!</b> to someone outside. Stay close to keep talking.</p>'+
+ btn('Practice in town','beginExploring()','gold')+btn('Play again','pairGame('+a.n+')'),studyPanel('firstWords'))
+}
+
+
+// Practice roles use authored examples. Never look up a player's location,
+// record a spoken place or display a transcript. Only a menu choice is saved.
+const examplePlaces=[
+ ['Mỹ','the US'],['Việt Nam','Vietnam'],['Thái Lan','Thailand'],['Úc','Australia'],
+ ['Anh','England'],['Canada','Canada'],['Singapore','Singapore'],['Ấn Độ','India'],
+ ['Nhật Bản','Japan'],['Hàn Quốc','South Korea'],['Trung Quốc','China'],['Đài Loan','Taiwan'],
+ ['Pháp','France'],['Đức','Germany'],['Tây Ban Nha','Spain'],['Ý','Italy'],
+ ['Hà Lan','the Netherlands'],['New Zealand','New Zealand'],['Malaysia','Malaysia'],
+ ['Philippines','the Philippines'],['Indonesia','Indonesia'],['Campuchia','Cambodia'],['Lào','Laos'],
+ ['Hà Nội','Hanoi'],['Đà Nẵng','Da Nang'],['Thành phố Hồ Chí Minh','Ho Chi Minh City']
+]
+function exampleIndex(n){return Number.isInteger(n)&&n>=0&&n<examplePlaces.length?n:0}
+function exampleReply(n){
+ const [place,name]=examplePlaces[exampleIndex(n)]
+ return ['Mình đến từ '+place+'.','I’m from '+name+'.']
+}
+function exampleFrom(text){
+ return examplePlaces.findIndex(([place],i)=>phraseMatches(text,exampleReply(i)[0])||
+  ['Tôi đến từ ','Em đến từ ','Mình từ ','Tôi từ '].some(prefix=>phraseMatches(text,prefix+place))||
+  i<=22&&['Mình là người ','Tôi là người '].some(prefix=>phraseMatches(text,prefix+place)))
+}
+function useExample(n){
+ const i=story.school.example=exampleIndex(n),p=cards[3].p
+ ;[p[2],p[3]]=exampleReply(i)
+ situations[1]='You’re doing well. For this visit, imagine you’re from '+examplePlaces[i][1]+'.'
+}
+function exampleMenu(){
+ return '<label class="chalkPlace">Example <select id="chalkPlace" onchange="pickExample(this.value)">'+
+  examplePlaces.map(([,en],i)=>'<option value="'+i+'"'+(story.school.example===i?' selected':'')+'>'+en+'</option>').join('')+'</select></label>'
+}
+function pickExample(value){
+ const c=chalkSession(),i=Number(value)
+ if(!chalkActive()||c.id!==3||c.stage!=='intro'||i!==exampleIndex(i))return
+ useExample(i);stopSpeech()
+ // Keep the same select and its keyboard focus while updating the example.
+ const line=$('chalkExample')
+ if(line)line.innerHTML=chalkExample(3,2)
+ save()
+ if(voicesAudible())schoolListen(3,2,false,false)
+}
+
+// Keep the first week local to the exchange being learned. Each extra word
+// gets a context clue, a meaning and a retrieval turn before the final reply.
+// starterLessons comes from the compiled curriculum.
+function starterDeck(id){
+ const lesson=starterLessons[id],p=cards[id].p
+ const lines=[p.slice(0,2),p.slice(2)]
+ if(lesson)return lines.concat(lesson.slice(2))
+ return lines.concat([cards[id-1].p.slice(0,2),cards[id-1].p.slice(2),cards[id-2].p.slice(2)])
+}
+
+// Optional live visits share the existing field route. Starting one marks a
+// person, never moves the player, and never locks the camera or the street.
+const starterVisits=[
+ ['Meet Minh at the pier','Say hello and introduce yourself.'],
+ ['Find Sơn at Lantern Beach','Say how you are and where you’re from.'],
+ ['Catch An at the courier desk','Tell An you speak a little Vietnamese. Ask to hear it again.'],
+ ['Visit Lan at the market','Say where you’re going and arrange to meet tomorrow.'],
+ ['Order from Linh','Order iced milk coffee with less ice.',{coffee:1},'Iced coffee'],
+ ['Get a coffee to go','Ask Linh for no sugar and a takeaway cup.',{coffee:1},'Takeaway coffee'],
+ ['Pick up lunch for two','Ask Linh for two drinks and a bánh mì.',{coffee:2,bread:1},'Two coffees and bánh mì']
+]
+function cleanVisits(list,total,field){
+ if(!Array.isArray(list))return []
+ return starterVisits.map((_,i)=>i).filter(n=>n<total&&list.includes(n)&&field.includes(n*2)&&field.includes(n*2+1))
+}
+function dayVisit(n){
+ if(!schoolDay()||!taughtOutside(n))return ''
+ const p=place(lessonPlan(n).host),card=starterVisits[n]
+ const title=card?.[0]||'Talk to '+p.npc+' · '+p.name
+ const done=story.school.visits.includes(n),f=story.school.trip
+ const label=f?.casual&&f.n===n&&f.cursor?'Continue · ':done?'✓ Practice again · ':''
+ return btn(label+title+'<small>'+(canConverse(p,3.22)&&!S.ride?'Nearby':Math.ceil(dist(S,p))+' m')+' · '+(done?'Walk away anytime':card?.[1]||'Two replies in town')+'</small>','followPractice('+n+',false,true,true)','visitNow')
+}
+function collectVisit(f,p){
+ const b=story.school,n=f.n,card=starterVisits[n]
+ if(!f.casual||!card||!taughtOutside(n)||b.visits.includes(n)||!canConverse(p,3.3))return
+ b.visits.push(n)
+ for(const [item,count] of Object.entries(card[2]||{}))S.bag[item]=qty(item)+count
+ const receipt=card[3]?card[3]+' in your bag':'Visit complete · '+b.visits.length+' of 7'
+ if(sideTalk?.p===p)sideTalk.receipt=receipt
+ else ping(receipt)
+}
+function liveDest(){
+ const f=story.school.trip
+ return f?.casual&&jobPin?.lesson===f.n&&jobPin.id===lessonPlan(f.n).host?place(jobPin.id):null
+}
+function liveVisit(p){
+ return p&&liveDest()===p&&canConverse(p,3.3)&&!S.ride?story.school.trip:null
+}
+function streetQueue(p){
+ if(p.rider)return []
+ const f=liveVisit(p)
+ if(f)return practiceSteps(f).filter(i=>i!==0)
+ const b=story.school,known=b.seen
+ const today=dailyClass(),casual=!hasStall(p)&&!p.pair
+ const special=streetTopics(p).filter(k=>known.includes(k)&&k>1)
+ // A learner's most recent exchange comes first. Keep shop orders at a
+ // counter and let a familiar person ask about something other than a name.
+ const ready=today.ids.filter(k=>k&&known.includes(k)&&(today.host===p.id||k<=7&&casual))
+ const basic=[2,4,6].filter(k=>known.includes(k))
+ const name=casual&&!b.field.includes(1)?[1]:[]
+ const ids=[...new Set([...ready,...special,...name,...basic])]
+ if(!ids.length)ids.push(1)
+ return ids.slice(0,4)
+}
+
+// Keep a short set of exercise coordinates, never an input string. This
+// works alongside the separate calendar-based spaced recall schedule.
+function cleanTricky(v){
+ return Array.isArray(v)?[...new Set(v.filter(i=>Number.isInteger(i)&&i>=0&&courseOrdinal.has(Math.floor(i/5))))].slice(-16):[]
+}
+function flagTricky(id,index){
+ const k=id*5+index,b=story.school
+ b.tricky=cleanTricky([...b.tricky.filter(i=>i!==k),k])
+}
+function hardWords(){
+ const b=story.school
+ return b.tricky.filter(key=>b.seen.includes(Math.floor(key/5)))
+}
+function trickyButton(){
+ const count=hardWords().length
+ return !count||!schoolDay()?'':btn('Review '+count+' tricky '+(count===1?'phrase':'phrases')+'<small>Four pairs · No hearts needed</small>','trickyRound()','fieldLink')
+}
+function trickyRound(){
+ if(!schoolDay()||!cityOpen()||!hardWords().length)return
+ const b=story.school,deck=[]
+ const add=key=>{
+  if(deck.length>=4)return
+  const id=Math.floor(key/5),[vi,en]=starterDeck(id)[key%5]
+  if(!deck.some(p=>replyKey(p.vi)===replyKey(vi)||replyKey(p.en)===replyKey(en)))deck.push({key,id,vi,en})
+ }
+ // Practice the oldest misses first. Pad short sets with recent words the
+ // learner already saw and never substitute something from a future lesson.
+ for(const key of hardWords())add(key)
+ for(const id of [...b.seen].reverse()){
+  for(const i of [1,0,2,3,4])add(5*id+i)
+  if(deck.length===4)break
+ }
+ openPairs(-1,shuffle(deck),'Tricky phrases')
+}
+
+// Optional end of week walk. A pin alone never spends an inventory item.
+// The final, clearly labelled invitation is the handoff.
+function packedLunch(){
+ return !!schoolDay()&&story.school.visits.includes(6)&&!story.school.shared&&qty('coffee')>=2&&qty('bread')>0
+}
+function lunchLink(){
+ if(!packedLunch())return ''
+ return btn('Share lunch with Sơn<small>Lantern Beach · Two coffees and one bánh mì from your bag</small>','bringLunch()','visitNow')
+}
+function lunchFriend(){
+ return jobPin?.picnic&&packedLunch()?place('friend'):null
+}
+function lunchHere(){
+ const p=lunchFriend()
+ return !!(p&&cityOpen()&&!S.ride&&canConverse(p,3.3))
+}
+function bringLunch(){
+ if(!packedLunch()||!cityOpen()||!pop.open||S.ride&&!parkSafely())return
+ const p=place('friend')
+ stopRoute();routePreview=null;story.tracked=false;S.route=''
+ jobPin={id:p.id,x:p.x,z:p.z,label:'Share lunch with '+p.npc,action:'place',picnic:true}
+ closePop()
+ if(lunchHere())return sideStart(p)
+ orient(p);missionCue('Lunch for two','Find Sơn · Lantern Beach')
+}
+function shareLunch(a){
+ if(a.p!==lunchFriend()||!lunchHere()||!eat('bread'))return false
+ S.bag.coffee-=2
+ story.school.shared=true
+ S.bond.friend=(S.bond.friend||0)+1
+ jobPin=routePreview=null;stopRoute()
+ a.receipt='Lunch shared · +1 friendship · Two boosted jobs'
+ save();paint()
+ return true
+}
+
+// Course order is independent of the legacy NPC/shop IDs following card 95.
+// Never let a shop conversation count as a completed classroom exchange.
+const courseIds=Array.from({length:96},(_,i)=>i)
+const courseOrdinal=new Map(courseIds.map(id=>[id,id]))
+const dayOf=id=>Math.floor(courseOrdinal.get(id)/2)
+const unitOf=id=>Math.floor(courseOrdinal.get(id)/8)
+const unitIds=i=>courseIds.slice(i*8,i*8+8)
+const lessonTerms=id=>classWords[courseOrdinal.get(id)]
+const skillPath=courseBook.stages.map(s=>[s.title,s.goal])
+const skillBoundary=[0]
+for(const s of courseBook.stages)skillBoundary.push(skillBoundary.at(-1)+4*s.units.length)
+const skillFor=n=>n>=skillBoundary.at(-1)?skillPath.length-1:Math.max(0,skillBoundary.findIndex(k=>n<k)-1)
+const familiarTurns=[],courseRows=[],classWords=[],starterLessons=[],syllabus=[],situations=[],streetMemories=[]
+function extendCourse(){
+ for(const [ui,u] of courseUnits.entries()){
+  const unit=ui<12?units[ui]:[u.name]
+  if(ui>=12)units.push(unit)
+  for(const d of u.days){
+   syllabus.push([d.title,d.host,...d.classes.map(c=>c.note)])
+   situations.push(d.scene)
+   streetMemories.push(d.returnVisit)
+   for(const c of d.classes){
+    const ordinal=courseRows.length
+    if(ui>=12){
+     const id=cards.length,p=[...c.ask,...c.reply]
+     courseOrdinal.set(id,ordinal);courseIds.push(id)
+     cards.push({title:u.name,level:ui,p});unit.push(p.join('|'))
+    }
+    const id=courseIds[ordinal],extra=c.practice||[
+     [...c.words[0],'Listen for this in the question.'],
+     [...c.words[1],'You can use this in your reply.'],
+     [...c.alsoReply,'Another way to reply.']]
+    courseRows.push(c)
+    classWords.push(c.words.flat())
+    familiarTurns.push([c.goal,...c.alsoAsk,...c.alsoReply])
+    starterLessons[id]=[c.title||d.title,c.goal,...extra]
+   }
+  }
+ }
+}
+extendCourse()
+const townCardIds=cards.map((_,i)=>i).filter(i=>!courseOrdinal.has(i))
+function exchangeVariant(id){
+ const i=courseOrdinal.get(id)
+ if(i===3)return [familiarTurns[i][0],familiarTurns[i][1],familiarTurns[i][2],...exampleReply(story.school.example)]
+ return familiarTurns[i]
+}
+function courseResponse(id,t){
+ const extra=exchangeVariant(id)
+ return !!(extra&&(phraseMatches(t,extra[3])||courseRows[courseOrdinal.get(id)].accepted?.some(s=>phraseMatches(t,s))))
+}
+function courseWords(n){
+ return (n+1)+' of '+syllabus.length+' · '+skillPath[skillFor(n)][0]
+}
+function courseGroup(i,q,b){
+ const current=Math.floor(q.n/4)===i
+ let s='<details '+(current?'open':'')+'><summary>'+two(i+1)+'　'+units[i][0]+'</summary>'
+ for(let n=i*4;n<i*4+4;n++){
+  const done=n<b.total
+  s+=btn('<b>'+two(n+1)+'</b>　'+syllabus[n][0]+'<small>'+(done?'Review':n===q.n?'Today':'Preview')+'</small>','previewLesson('+n+')',done?'studied':'')
+ }
+ return s+challengeLink(i)+'</details>'
+}
+function courseBrowser(q,b){
+ let s=''
+ for(let i=0;i<skillPath.length;i++){
+  const [title,desc]=skillPath[i],start=skillBoundary[i],end=skillBoundary[i+1]
+  const done=Math.min(end,Math.max(start,b.total))-start
+  const open=q.review?i===skillPath.length-1:q.n>=start&&q.n<end
+  s+='<details class="pathGroup" '+(open?'open':'')+'><summary>'+title+' <small>'+done+' / '+(end-start)+'</small></summary><p>'+desc+'</p>'
+  for(let j=start/4;j<end/4;j++)s+=courseGroup(j,q,b)
+  s+='</details>'
+ }
+ return s
+}
+
+
+// One deterministic curriculum shared by the game, author preview, and QA.
+// The caller owns shuffling, voice availability and persistence.
+const classGames=(()=>{
+ const recipes=[
+  ['meaning:0','pick:1','build:0','meaning:2','pick:2','echo:1','meaning:3','gap:1','listen:2','meaning:4','write:3','listen:1','build:1','scene:0','speak:1'],
+  ['meaning:0','listen:1','build:0','meaning:3','gap:1','echo:1','pick:2','meaning:2','listen:3','meaning:4','write:2','pick:3','build:1','scene:0','speak:1'],
+  ['meaning:0','pick:1','build:0','meaning:2','listen:1','echo:1','meaning:4','pick:3','gap:1','listen:3','write:3','meaning:3','build:1','scene:0','speak:1']
+ ]
+ const compact=x=>x.normalize('NFD').toLowerCase().replace(/đ/g,'d').replace(/[^\p{L}\p{N}]/gu,'')
+ function deck(c){
+  return [c.ask,c.reply,...(c.practice||[
+   [...c.words[0],'Listen for this in the question.'],
+   [...c.words[1],'You can use this in your reply.'],
+   [...c.alsoReply,'Another way to reply.']])]
+ }
+ function split(text,limit=6){
+  const words=text.split(/\s+/),out=[]
+  const count=Math.min(words.length,limit)
+  for(let at=0;at<count;at++){
+   const size=Math.ceil(words.length/(count-at))
+   out.push(words.splice(0,size).join(' '))
+  }
+  return out
+ }
+ function question(c,ordinal,index,{shuffle=x=>x,audible=()=>false,miss=null,readEasy=false}={}){
+  const all=deck(c)
+  const set=recipes[ordinal%recipes.length]
+  const [mode,card]=set[index].split(':')
+  let kind=mode,n=Number(card)
+  if(kind==='scene'&&Number.isInteger(miss)&&all[miss]&&miss>1){kind='recall';n=miss}
+  const [vi,en,clue]=all[n],words=split(vi,readEasy?4:6)
+  if((kind==='build'||kind==='gap')&&words.length<2)kind='pick'
+  if(kind==='listen'&&!audible(vi))kind='meaning'
+  const q={kind,vi,en,used:[],prompt:en,goal:vi,tip:vi+' · '+en,index:n,voice:vi,action:mode}
+  if(mode==='meaning'&&clue)q.sub=clue
+  if(kind==='build'){
+   q.label='Put the words in order'
+   q.words=words;q.items=shuffle([...words])
+   if(q.items.join(' ')===vi)q.items.push(q.items.shift())
+   return q
+  }
+  if(kind==='speak'){
+   q.label='Your turn · Answer from memory'
+   q.prompt=c.alsoAsk[0];q.voice=c.alsoAsk[0];q.sub=c.goal;q.cue=c.alsoAsk
+   q.input=true
+  }else if(kind==='echo'){
+   q.label='Say it back';q.prompt=vi;q.sub=en;q.input=true
+  }else if(kind==='write'){
+   q.label='Write or say the phrase'
+   q.prompt=en;q.sub='Try from memory';q.input=true
+  }else if(kind==='gap'){
+   const i=Math.floor(words.length/2)
+   q.label='Fill the gap';q.sub=en;q.goal=words[i]
+   q.prompt=words.map((w,j)=>i===j?'_____':w).join(' ')
+  }else if(kind==='meaning'||kind==='listen'){
+   q.prompt=kind==='listen'?'Play the line':vi
+   q.label=kind==='listen'?'Which meaning did you hear?':'Choose the meaning';q.goal=en
+  }else if(kind==='scene'){
+   // Read the situation and find how the other person could start. The
+   // next question uses this different wording in an actual exchange.
+   q.label='A different voice · Same question'
+   q.prompt=audible(c.alsoAsk[0])?'Which line means the same?':c.alsoAsk[0]
+   q.voice=c.alsoAsk[0];q.sub=audible(q.voice)?'Listen or show the words':'Find the original line'
+   q.tip=c.alsoAsk.join(' · ');q.cue=c.alsoAsk
+  }else if(kind==='recall')q.label='One more try · Choose the Vietnamese'
+  else q.label='Choose the Vietnamese'
+  q.english=kind==='meaning'||kind==='listen'
+  const possible=[]
+  const seen=new Set([compact(q.goal)])
+  const excluded=n===0?[1]:n===1?[0]:[]
+  // Never use the alternate response as a foil for the model reply.
+  // Subphrases with the same translation are unsuitable distractors too.
+  if(!c.practice&&n===1)excluded.push(4)
+  if(!c.practice&&n===4)excluded.push(1)
+  for(const i of shuffle(all.map((_,i)=>i))){
+   if(i===n||excluded.includes(i))continue
+   const row=all[i]
+   if(compact(row[1])===compact(en))continue
+   const item=kind==='gap'?split(row[0])[0]:row[q.english?1:0]
+   if(!item||seen.has(compact(item)))continue
+   if(ordinal===0&&[0,1].includes(n)&&i===2)continue
+   seen.add(compact(item));possible.push(item)
+  }
+  if(!possible.length&&kind==='gap'){
+   // Sometimes shorter chunks all start with the missing word. Ask for
+   // the sentence instead of giving away a one-button gap.
+   q.kind='pick';q.label='Choose the Vietnamese';q.prompt=en;q.goal=vi;q.sub=''
+   for(const i of [2,3,0])if(compact(all[i][0])!==compact(vi)&&compact(all[i][1])!==compact(en))possible.push(all[i][0])
+  }
+  q.items=shuffle([q.goal,...possible.slice(0,2)])
+  return q
+ }
+ return {deck,question,split,recipes,count:recipes[0].length}
+})()
+
+
+// A compact record of demonstrated activities, not a proficiency score.
+// Speech means a supported on-device word match. A recording reviewed by
+// the learner has its own flag. Store neither audio nor typed transcripts.
+const skillKey={meaning:1,pick:1,gap:1,build:2,listen:4,scene:4,write:8,echo:16,independent:32,typed:64,compare:128,street:256,changed:512}
+function cleanSkills(saved){
+ const out={}
+ for(const id of courseIds){
+  const n=saved?.[id]
+  if(Number.isSafeInteger(n)&&n>0&&n<=1023)out[id]=n
+ }
+ return out
+}
+function markSkill(id,k){
+ if(!courseOrdinal.has(id)||!skillKey[k])return
+ const b=story.school
+ b.skills[id]=(b.skills[id]||0)|skillKey[k]
+}
+function skillTotal(k,b=story.school){
+ return courseIds.filter(id=>b.skills[id]&skillKey[k]).length
+}
+function skillEvidence(c,source){
+ const q=c.q,b=c.progress
+ if(!q||q.help||b.supported||q.unsure)return
+ if(q.kind==='speak'){
+  if(source==='voice')markSkill(c.id,'independent')
+  if(source==='type')markSkill(c.id,'typed')
+  if(c.alternative&&(source==='type'||source==='voice'))markSkill(c.id,'changed')
+ }else if(q.input){
+  if(source==='type'&&q.kind==='write')markSkill(c.id,'write')
+  if(source==='voice')markSkill(c.id,'echo')
+ }else if(q.kind==='listen'||q.kind==='scene'){
+  if(q.heard)markSkill(c.id,'listen')
+ }else markSkill(c.id,q.kind)
+}
+function showSkills(){
+ const b=story.school
+ const rows=[['meaning','Understood a line'],['listen','Identified by ear'],['build','Put words in order'],['write','Wrote a phrase'],['echo','Matched spoken practice'],['typed','Typed a reply from memory'],['independent','Spoke from memory'],['compare','Listened back to my voice'],['street','Replied in town without a model']]
+ const next=b.seen.find(id=>!(b.skills[id]&96))
+ modal('Practice record','<p>Different ways you’ve practiced. Each row counts distinct exchanges. Repeating an activity never inflates it.</p>'+
+  '<div class="skillList">'+rows.map(([k,name])=>'<div><span>'+name+'</span><b>'+skillTotal(k)+'</b></div>').join('')+'</div>'+
+  '<p>'+Object.keys(b.challenges).length+' of '+courseUnits.length+' unit challenges self-reviewed.</p>'+
+  '<small>Voice matches check supported words on your device. They do not grade tones, accent or fluency. Listening to yourself is recorded separately.</small>'+
+  (next!=null?btn('Try a reply without a model<small>'+syllabus[dayOf(next)][0]+'</small>','practiceChalk('+dayOf(next)+','+courseOrdinal.get(next)%2+',true)','gold'):'')+
+  btn('Class notebook','schoolJournal()')+btn('Back',inClass()?'classDesk()':schoolDay()?'dayPlanner()':'classMap()'),'casefile')
+}
+
+// Optional free production. The player hears one authored cue, then responds
+// in their own words. The checklist is self-reported, never a microphone score.
+let ownWords=null
+function loadChallenges(value){
+ const out={}
+ for(let i=0;i<courseUnits.length;i++){
+  const item=value?.[i]
+  if(!item||!Number.isSafeInteger(item.mask)||item.mask<0||item.mask>7||
+    !['voice','text','aloud'].includes(item.method))continue
+  out[i]={mask:item.mask,method:item.method}
+ }
+ return out
+}
+function challengeFor(i){
+ const u=courseUnits[i],d=u.days[3]
+ return u.challenge||{cue:6,brief:d.scene,checks:[...d.classes.map(c=>c.goal),'Answered in my own words']}
+}
+function activeChallenge(){
+ const a=ownWords
+ return a&&pop.open&&seq===a.panel&&pop.classList.contains('ownWords')&&!atTitle&&!locked?a:null
+}
+function challengeLink(i){
+ const entry=story.school.challenges[i]
+ const status=entry?(entry.mask===7?'Self-reviewed':'Try again'):'Optional · In your own words'
+ return btn('Speaking challenge<small>'+status+'</small>','openChallenge('+i+')','challengeLink')
+}
+function openChallenge(i){
+ if(locked||atTitle||!Number.isInteger(i)||!courseUnits[i]||chalkActive())return
+ const ch=challengeFor(i),id=unitIds(i)[ch.cue]
+ const a=ownWords={i,id,ch,mode:null,checks:0}
+ const p=cards[id].p
+ const able=typeof MediaRecorder==='function'&&!!navigator.mediaDevices?.getUserMedia&&!!window.isSecureContext
+ const mic=able?'<button type="button" class="listenNow" aria-label="Record my reply" aria-pressed="false" onclick="recordChallenge()">'+microphoneIcon()+'<span>Record</span></button>':''
+ modal('In your own words',
+  '<div class="caseKicker">UNIT '+two(i+1)+'　 /　 '+units[i][0]+'</div>'+
+  '<p>'+ch.brief+'</p>'+(englishReader()?btn('▷ Hear the situation','readChallenge()'):'')+
+  (courseCanPlay(p[0])?listenPair(id,0):'<h3 lang="vi">'+p[0]+'</h3><small>'+p[1]+'</small>')+
+  '<div class="challengeActions">'+mic+btn('I answered aloud','gradeOwn("aloud")')+'</div>'+
+  '<small id="micHint" class="micHint" role="status">'+(able?'Optional · Record up to 45 seconds on this device. Use invented details. ':'')+'Nothing you say or type is saved.</small>'+
+  '<div id="compareTake" hidden></div>'+
+  '<details class="ownDraft"><summary>Write a reply instead</summary><textarea id="ownDraft" spellcheck="false" autocomplete="off" lang="vi" placeholder="Use your own words" aria-label="Vietnamese response" maxlength="1400"></textarea>'+
+   btn('Review my writing','gradeOwn("text")')+'</details>'+
+  '<div id="challengeRubric" aria-live="polite"></div>'+
+  btn('Back to notebook','schoolJournal()','text'),studyPanel('classTask ownWords'))
+ a.panel=seq
+ schoolListen(id,0,story.school.slow,false)
+}
+function readChallenge(){
+ const a=activeChallenge()
+ if(a){currentTake?.player?.pause();readEnglish(a.ch.brief)}
+}
+function recordChallenge(){
+ const a=activeChallenge()
+ if(!a)return
+ if(localEar.live?.recorder)return finishRecording(localEar.live)
+ if(listeningNow())return stopListening()
+ a.mode=null;a.checks=0;$('challengeRubric').replaceChildren()
+ startListening({task:'challenge',challenge:a,recordOnly:true,targets:[]})
+}
+function challengeCaptured(take){
+ const a=activeChallenge()
+ if(!a||a!==take.q)return releaseTake()
+ const panel=$('compareTake')
+ panel.hidden=false
+ panel.innerHTML=btn('▷ Play my reply','playOwn()')+btn('Review my speaking','gradeOwn("voice")','confirmTake')
+ panel.querySelector('.confirmTake').disabled=true
+ earHint('Listen to your reply once, then review what you said.')
+}
+function playOwn(){
+ const a=activeChallenge(),take=currentTake
+ if(!a||!take||take.q!==a)return
+ if(!voicesAudible())return earHint('Sound is off. Enable sound to hear your reply, or check what you said aloud.')
+ stopListening();stopSpeech();take.player?.pause()
+ const track=take.player=new Audio(take.url)
+ track.volume=voiceGain()
+ track.onended=()=>{
+  if(currentTake!==take||take.player!==track||activeChallenge()!==a)return
+  take.played=true
+  $('compareTake').querySelector('.confirmTake').disabled=false
+  earHint('Now rate your own answer, or record again.')
+ }
+ track.play().catch(()=>{if(currentTake===take)earHint('Playback is blocked. Try again or answer aloud.')})
+}
+function gradeOwn(method){
+ const a=activeChallenge()
+ if(!a||!['voice','text','aloud'].includes(method))return
+ if(method==='voice'&&(!currentTake?.played||currentTake.q!==a))return
+ if(method==='text'&&!words($('ownDraft').value))return $('ownDraft').focus()
+ stopListening();stopSpeech();currentTake?.player?.pause()
+ a.mode=method;a.checks=0
+ const panel=$('challengeRubric')
+ panel.innerHTML='<h3>How did it go?</h3><p>Choose what you did. This is your assessment.</p>'+
+  a.ch.checks.map((v,j)=>'<button aria-pressed="false" onclick="ownCheck('+j+',this)">'+v+'</button>').join('')+
+  (englishReader()?btn('▷ Hear the checklist','hearChecklist()'):'')+
+  btn('Save self-review','saveOwn()','gold')
+ panel.scrollIntoView?.({block:'nearest'})
+}
+function hearChecklist(){
+ const a=activeChallenge()
+ if(a){currentTake?.player?.pause();readEnglish(a.ch.checks.join('. '))}
+}
+function ownCheck(j,b){
+ const a=activeChallenge()
+ if(!a?.mode||!Number.isInteger(j)||j<0||j>2)return
+ a.checks^=1<<j;b.setAttribute('aria-pressed',String(Boolean(a.checks&(1<<j))))
+}
+function saveOwn(){
+ const a=activeChallenge()
+ if(!a?.mode||a.mode==='voice'&&(!currentTake?.played||currentTake.q!==a))return
+ const missed=a.ch.checks.filter((_,i)=>!(a.checks&(1<<i)))
+ story.school.challenges[a.i]={mask:a.checks,method:a.mode}
+ save()
+ const label={text:'Writing',voice:'Listened to my recording',aloud:'Spoke aloud'}[a.mode]
+ modal('Self-review saved','<div class="caseKicker">'+units[a.i][0]+'</div><h3>'+(3-missed.length)+' of 3 points · '+label+'</h3>'+
+  (missed.length?'<p>Try this next time</p><ul>'+missed.map(v=>'<li>'+v+'</li>').join('')+'</ul>':'<p>Try telling someone else. Change one detail and see if you can say it another way.</p>')+
+  '<small>Only your checklist and practice method are saved. This is separate from automatic word matches.</small>'+
+  btn('Try again','openChallenge('+a.i+')','gold')+
+  btn('Review a related exchange','previewLesson('+dayOf(a.id)+')')+
+  btn('Class notebook','schoolJournal()'),studyPanel())
+ ownWords=null
+}
+
+// One class, fifteen correct answers. Only numeric progress is persisted.
+const chalkCount=15
+function cleanChalk(v){
+ if(!v||!Number.isSafeInteger(v.lesson)||v.lesson<0||![0,1].includes(v.part)||
+    !Number.isInteger(v.solved)||v.solved<0||v.solved>15||!Number.isInteger(v.hearts)||v.hearts<0||v.hearts>3)return null
+ return {lesson:v.lesson,part:v.part,solved:v.solved,hearts:v.hearts,finishing:v.finishing===true,supported:v.supported===true}
+}
+// A refresh during the last class can reopen that same class, never the
+// street, the next session, or a trial the learner deliberately finished.
+function restoreLastClass(){
+ const b=story.school,p=b.chalk
+ const r=b.rehearse
+ if(FREE&&elapsed>=allowance&&atTitle&&b.routine&&r?.finishing&&syllabus[r.lesson]&&!S.ride&&!story.ticket.active&&!story.heat&&!titleVoyage&&!S.sea){
+  startPlay(0);practiceChalk(r.lesson,r.part,false,true)
+  return graceClass()
+ }
+ if(!FREE||elapsed<allowance||!atTitle||!p?.finishing||!b.routine||b.routine.done||
+    b.total!==p.lesson||b.partial!==p.lesson||p.part!==Math.floor(b.step/2)||
+    S.ride||story.ticket.active||story.heat||titleVoyage||S.sea)return false
+ startPlay(0)
+ enterClass(true)
+ if(!inClass())return false
+ classroom.opening=false
+ classAction()
+ return graceClass()
+}
+function chalkSession(){return classroom.plan?.chalk}
+function chalkActive(){
+ return !!(inClass()&&pop.open&&pop.classList.contains('blackboard')&&chalkSession())
+}
+function graceClass(){
+ if(!FREE||elapsed<allowance||!chalkActive())return false
+ const c=chalkSession()
+ if(!c.grace){
+  c.grace=true;c.progress.finishing=true;clearPassBell();writeTime();save(true)
+  pop.classList.add('lastClass')
+ }
+ if(c.stage==='done'){
+  const finish=pop.querySelector('.chalkGo')
+  if(finish)finish.textContent='Finish class'
+ }
+ const el=$('studyPass')
+ if(el)el.textContent='Finish this class'
+ return true
+}
+function chalkBegin(a){
+ const b=story.school,part=Math.floor(a.cursor/2)
+ let progress=b.chalk
+ if(!progress||progress.lesson!==a.n||progress.part!==part)
+  progress=b.chalk={lesson:a.n,part,solved:0,hearts:3}
+ a.cursor=part*2+1
+ a.chalk={progress,id:a.ids[part],stage:progress.solved===15?'done':progress.hearts?'intro':'recover',page:0}
+ chalkRender()
+}
+function practiceChalk(n,part,short=false,restore=false){
+ if(atTitle||locked||!schoolDay()||chalkActive()||!syllabus[n]||![0,1].includes(part))return
+ const outside=!inClass()
+ if(outside){
+  if(!cityOpen()||!restore&&!pop.open)return
+  enterClass(true)
+ }
+ if(!inClass())return
+ classroom.opening=false
+ const a=classroom.plan={...lessonPlan(n),day:calendarDay(),practice:true,outside,cursor:part*2+1}
+ const b=story.school
+ const progress=restore?b.rehearse:{lesson:n,part,solved:short?14:0,hearts:3}
+ if(!progress)return
+ b.rehearse=progress
+ a.chalk={progress,id:a.ids[part],stage:progress.solved===15?'done':!progress.hearts?'recover':short?'ask':'intro',page:0,short}
+ chalkRender()
+}
+function chalkQuestion(c){
+ const i=courseOrdinal.get(c.id)
+ const row=courseRows[i],p=cards[c.id].p
+ const def={...row,ask:p.slice(0,2),reply:p.slice(2),alsoReply:exchangeVariant(c.id).slice(3)}
+ const q=classGames.question(def,i,c.progress.solved,{shuffle,audible:courseCanPlay,miss:c.misses?.at(-1)?.[2],readEasy:story.school.reading})
+ if(c.progress.supported)q.help=true
+ return q
+}
+function currentClassSound(c){
+ const p=cards[c.id].p,q=c.q
+ if(c.stage==='intro')return p[0]
+ if(c.stage==='done')return p[2]
+ return c.stage==='ask'?q.voice:q.vi
+}
+function chalkSound(slow=false,auto=false,teacher=false){
+ const c=chalkSession()
+ if(!c)return
+ const q=c.q,t=currentClassSound(c)
+ if(!courseCanPlay(t)){
+  if(!auto&&$('chalkHelp'))$('chalkHelp').textContent='Use the captions. Sound is off or unavailable.'
+  return
+ }
+ if(q&&c.stage==='ask'&&['pick','write','gap','recall'].includes(q.kind))usedSupport(q)
+ stopListening();enableSpeechMotion()
+ const part=(c.stage==='done'||t===cards[c.id].p[2])?2:0
+ const learner=story.school
+ const lower=slow||learner.slow
+ const ok=()=>{if(q&&q===chalkSession()?.q&&c.stage==='ask')q.heard=true}
+ const failed=()=>{
+  if(chalkSession()!==c||!chalkActive())return
+  if(q&&c.stage==='ask'&&(q.kind==='listen'||q.kind==='scene'))return chalkReveal()
+  if($('chalkHelp'))$('chalkHelp').textContent='Tap replay or use the caption.'
+ }
+ // The alternate prompt uses a different speaker where it is available.
+ const variant=c.stage==='ask'&&q.cue&&voiceOptions(t).length
+ const actor=teacher?'bac2':variant?['nam2','trung1','bac1','trung2','nam1','bac2'][courseOrdinal.get(c.id)%6]:null
+ if((teacher||studentVoice(t,part))&&classAudio(t,lower,part,courseAsset(t,part,actor)?.[0],ok,failed))return
+ say(t,lower,null,part);voiceRole=part===2?'hero':'npc'
+ if(q&&c.stage==='ask')q.awaitingDevice=true
+}
+function usedSupport(q){
+ q.help=true
+ const c=chalkSession()
+ if(c){c.progress.supported=true;save()}
+}
+function slateAssist(which){
+ const c=chalkSession()
+ if(!chalkActive()||!c||listeningNow())return
+ const b=story.school
+ if(which==='slow')b.slow=!b.slow
+ if(which==='read'){
+  b.reading=!b.reading
+  if(c.stage==='ask'&&c.q?.kind==='build'&&!c.q.used.length)c.q=chalkQuestion(c)
+ }
+ if(which==='sound'){
+  if(S.quiet)S.quiet=false
+  if(!voiceGain())S.speechVolume=0
+  const toggle=$('soundToggle')
+  if(toggle)toggle.textContent='Sound on'
+ }
+ const input=$('spokenText'),draft=input?.value
+ save();chalkRender()
+ if(draft&&$('spokenText'))$('spokenText').value=draft
+}
+function readChoice(i){
+ const c=chalkSession(),q=c?.q
+ if(!chalkActive()||!q||c.stage!=='ask'||!q.items[i]||q.input&&!q.choices)return
+ const s=q.items[i]
+ if(q.english){if(!readEnglish(s))$('chalkHelp').textContent='An installed English voice can read these choices.'}
+ else if(courseCanPlay(s))say(s,story.school.slow,null,2)
+}
+function teachInEnglish(){
+ const c=chalkSession()
+ if(!chalkActive())return
+ const q=c.q
+ const text=c.stage==='intro'?courseRows[courseOrdinal.get(c.id)].goal:
+  c.stage==='done'?'Well done. Try this in town.':c.stage!=='ask'?q.en:
+  q.kind==='speak'||q.kind==='echo'?q.sub:q.english?q.label:
+  q.kind==='gap'?q.sub:q.kind==='scene'?q.label:q.prompt
+ if(!readEnglish(text))$('chalkHelp').textContent='No local English reader. Try the Vietnamese replay.'
+}
+function setChalkChoices(){
+ const c=chalkSession(),q=c?.q
+ if(!chalkActive()||c.stage!=='ask'||!q?.input||q.choices)return
+ usedSupport(q);q.choices=true
+ const box=$('chalkBank')
+ if(box){box.innerHTML=chalkChoices(q);box.scrollIntoView?.({block:'nearest'});box.querySelector('button')?.focus({preventScroll:true})}
+}
+function chalkChoices(q){
+ return '<div class="chalkChoices '+q.kind+'">'+q.items.map((v,i)=>{
+  const key='<kbd>'+(i+1)+'</kbd>',able=story.school.reading&&(q.english?englishReader():courseCanPlay(v))
+  const el='<button type="button" lang="'+(q.english?'en':'vi')+'" onclick="chalkPick('+i+')" '+(q.used.includes(i)?'disabled':'')+'>'+key+v+'</button>'
+  return able?'<div class="readPick">'+btn('▷','readChoice('+i+')','readPickPlay').replace('<button ','<button aria-label="Hear option '+(i+1)+'" ')+el+'</div>':el
+ }).join('')+'</div>'
+}
+function chalkInput(q){
+ const mic=typeof MediaRecorder==='function'&&!!navigator.mediaDevices?.getUserMedia
+ const help='Tap Speak for on-device recognition'+(mic?' or a private recording.':'.')+' Accents optional.'
+ const control=replyBar('class').replace('Accents optional. Voice runs on this device.',help)
+ return '<div class="chalkMic">'+control+
+  '<div id="compareTake" hidden></div>'+
+  '<div class="talkTools">'+(mic&&courseCanPlay(q.vi)?btn('Record & compare','directRecording()'):'')+
+   btn('Hint','chalkReveal()')+'</div></div>'+
+   '<div id="chalkBank">'+(q.choices?chalkChoices(q):btn(q.kind==='speak'?'Show replies':'Choose instead','setChalkChoices()','offerPick'))+'</div>'
+}
+function chalkSupports(c){
+ const b=story.school,teacher=englishReader()
+ const sound=!voicesAudible()?'Turn sound on':null
+ const easy=btn(b.reading?'Reading help ✓':'Reading help','slateAssist("read")','readMode').replace('<button ','<button aria-pressed="'+b.reading+'" ')
+ const pace=btn(b.slow?'Slow ✓':'Slow','slateAssist("slow")','paceMode').replace('<button ','<button aria-pressed="'+b.slow+'" ')
+ return '<div class="slateTools">'+easy+(sound?btn(sound,'slateAssist("sound")'):courseCanPlay(currentClassSound(c))?pace:'')+
+ (teacher?btn('▷ English','teachInEnglish()'):'')+
+ (c.stage==='ask'&&c.q?.cue&&!sound&&voiceOptions(c.q.voice).length>1&&courseAsset(c.q.voice,0,'bac2')?btn('▷ Cô Thư','chalkSound(true,false,true)'):'')+'</div>'
+}
+function compareVoices(i){
+ const c=chalkSession()
+ if(!chalkActive()||c.stage!=='intro')return
+ const t=cards[c.id].p[0]
+ classAudio(t,story.school.slow,0,sampleActors[i])
+}
+function accentBar(id){
+ const t=cards[id].p[0]
+ if(!voicesAudible()||voiceOptions(t).length<3)return ''
+ return '<details class="hearRegions"><summary>Hear different voices</summary><div>'+sampleNames.map((v,i)=>
+  courseAsset(t,0,sampleActors[i])?btn('▷ '+v,'compareVoices('+i+')'):'').join('')+'</div></details>'
+}
+
+function chalkSlots(q){
+ return q.words.map((_,i)=>i<q.used.length?'<span>'+q.items[q.used[i]]+'</span>':'<i></i>').join('')
+}
+function chalkLine(text){
+ if(!story.school.reading||text.length<19||!text.includes(' '))return text
+ return classGames.split(text,Math.min(6,Math.ceil(text.split(/\s+/).length/3))).map(t=>'<span class="lineGroup">'+t+'</span>').join(' ')
+}
+function chalkExample(id,j){
+ const p=cards[id].p
+ const audio=courseCanPlay(p[j])
+ return '<small>'+(audio?'▷ ':'')+(j?'You':'Cô Thư')+'</small><strong lang="vi">'+chalkLine(p[j])+'</strong><span>'+p[j+1]+'</span>'
+}
+function chalkRender(){
+ const a=classroom.plan,c=a?.chalk
+ if(!c||locked||!inClass())return
+ const b=c.progress,p=cards[c.id].p
+ if(!['intro','done'].includes(c.stage))c.q||=chalkQuestion(c)
+ const hasAudio=courseCanPlay(currentClassSound(c))
+ const reveal=c.stage==='ask'&&['pick','gap','write','recall'].includes(c.q.kind)
+ const replay=hasAudio?btn(reveal?'▷ Hear answer':'▷ Replay','chalkSound()','chalkReplay'):''
+ const total=b.solved
+ let content='',footer='',label=''
+ if(c.stage==='intro'){
+  label=a.practice?'Practice':b.part?'Afternoon class':'Morning class'
+  content='<h3>'+(starterLessons[c.id]?.[0]||a.name)+'</h3><div class="chalkExamples">'+[0,2].map(j=>
+   '<button '+(j?'id="chalkExample" ':'')+(courseCanPlay(p[j])?'onclick="schoolListen('+c.id+','+j+',story.school.slow)"':'disabled')+' type="button">'+chalkExample(c.id,j)+'</button>').join('')+'</div><p>'+a.notes[b.part]+'</p>'+
+   (c.id===3?exampleMenu():'')+accentBar(c.id)
+  if(!b.solved&&c.id===0)content+='<p class="heartNote">Three hearts · Review to refill · Hints are free</p>'
+  footer=btn(b.solved?'Resume question '+(b.solved+1):'Start 15 questions','chalkNext()','chalkGo')
+ }else if(c.stage==='done'){
+  label=c.short?'Practice complete':'15 of 15 · Class complete'
+  const info=c.selfChecked?'Self-review complete. Compare with this example.':c.approximate?'Good start. Listen for both parts, chào and bạn.':c.alternative?'Your reply works too. Here’s the class example.':'Try this reply in town.'
+  content='<h3 lang="vi">Giỏi lắm!</h3><p>'+info+'</p><strong lang="vi">'+chalkLine(p[2])+'</strong><p>'+p[3]+'</p>'
+  footer=btn(c.grace?'Finish class':a.practice?'Back to notebook':b.part?'Finish lesson':'Go to lunch','chalkFinish()','chalkGo')
+ }else{
+  c.q||=chalkQuestion(c)
+  const q=c.q
+  if(c.stage==='ask'){
+   label=q.label
+   content='<h3'+(q.english&&q.kind!=='listen'||['echo','gap','speak'].includes(q.kind)?' lang="vi"':'')+'>'+chalkLine(q.prompt)+'</h3>'+(q.sub?'<p>'+q.sub+'</p>':'')+
+    (q.kind==='build'?'<div id="chalkSlots" aria-live="polite">'+chalkSlots(q)+'</div>':'')+
+    (q.input?chalkInput(q):chalkChoices(q))
+   if(!q.input)footer=btn(['listen','scene'].includes(q.kind)?'Show the words':'Hint','chalkReveal()','chalkReplay')
+  }else{
+   const right=c.stage==='correct',empty=c.stage==='recover'
+   label=empty?'Hearts empty · Review':right?c.selfChecked?'Self-review complete':'Correct!':'Try again'
+   content='<h3 lang="vi">'+chalkLine(q.vi)+'</h3><p>'+q.en+'</p>'+
+    (empty?'<p>Review the line, then refill your hearts. You keep every correct answer.</p>':right?'':'<p>'+(q.feedback||'Keep your progress. Try this phrase again.')+'</p>')
+   footer=btn(empty?'Refill 3 hearts and retry':right?'Continue':'Retry','chalkNext()','chalkGo')
+  }
+ }
+ const hearts=Array.from({length:3},(_,i)=>'<span class="'+(i<b.hearts?'full':'empty')+'">'+(i<b.hearts?'♥':'♡')+'</span>').join('')
+ const head='<div class="caseKicker"><span>TIẾNG VIỆT　·　'+two(a.n+1)+'</span><span class="chalkHearts" aria-label="'+b.hearts+' hearts left">'+hearts+'</span></div>'+
+  '<div class="chalkTrack"><progress max="15" value="'+total+'"></progress><b>'+total+' / 15</b></div>'
+ const body='<section class="slate">'+head+chalkSupports(c)+'<main><small class="chalkLabel">'+label+'</small>'+content+'</main>'+
+  '<small id="chalkHelp" role="status"></small>'+(replay||footer?'<footer>'+replay+footer+'</footer>':'')+'</section><span class="tutorTag">Cô Thư</span>'
+ const big=Math.max(p[0].length,p[2].length,c.q?.prompt?.length||0,...(c.q?.items||[]).map(x=>x.length))>51
+ modal('Vietnamese class',body,'teaching blackboard classTask '+c.stage+(c.grace?' lastClass':'')+(story.school.reading?' reading':'')+(big?' longText':''))
+ c.changed=performance.now();c.page++
+ if(c.grace||FREE&&elapsed>=allowance)graceClass()
+ const primary=pop.querySelector('.chalkGo')
+ if(primary)primary.focus({preventScroll:true})
+ else{const slate=pop.querySelector('.slate');slate.tabIndex=-1;slate.focus({preventScroll:true})}
+ pop.querySelector('.close')?.setAttribute('aria-label',c.grace?'Leave and end trial':'Leave class and save progress')
+ if(c.stage!=='ask'||['listen','meaning','speak','echo','scene'].includes(c.q.kind))chalkSound(false,true)
+ else if(story.school.reading&&englishReader())teachInEnglish()
+}
+function chalkReveal(){
+ const c=chalkSession()
+ if(chalkActive()&&c.stage==='ask'){
+  usedSupport(c.q)
+  $('chalkHelp').textContent=c.q.tip
+  $('chalkHelp').scrollIntoView?.({block:'nearest'})
+ }
+}
+function chalkNext(){
+ const c=chalkSession()
+ if(!chalkActive()||!['intro','correct','wrong','recover'].includes(c.stage))return
+ if(c.stage==='recover')c.progress.hearts=3
+ if(c.stage==='correct'){c.q=null;c.progress.supported=false;c.selfChecked=false;c.approximate=false}
+ else if(c.q)c.q.used=[]
+ c.stage='ask';chalkRender()
+}
+function chalkPick(i){
+ const c=chalkSession()
+ if(!chalkActive()||c.stage!=='ask'||!Number.isInteger(i))return
+ const q=c.q
+ if(!q.items[i]||q.used.includes(i)||q.input&&!q.choices)return
+ if(q.kind==='build'){
+  if(q.items[i]!==q.words[q.used.length]){
+   q.feedback='Next word · “'+q.words[q.used.length]+'”'
+   return chalkGrade(false)
+  }
+  q.used.push(i)
+  if(q.used.length<q.words.length){
+   const button=pop.querySelector('[onclick="chalkPick('+i+')"]')
+   if(button)button.disabled=true
+   $('chalkSlots').innerHTML=chalkSlots(q)
+   return
+  }
+ }
+ if(q.kind!=='build'&&q.items[i]!==q.goal){
+  const line=starterDeck(c.id).find(l=>l[0]===q.items[i]||l[1]===q.items[i])
+  q.feedback=q.kind==='gap'?'The missing word is “'+q.goal+'”.':line?'Your choice · '+line[0]+' · '+line[1]:''
+ }
+ chalkGrade(q.kind==='build'||q.items[i]===q.goal)
+}
+function chalkGrade(right,source='tap'){
+ const a=classroom.plan,c=a?.chalk
+ if(!chalkActive()||c.stage!=='ask')return
+ const b=c.progress
+ if(right){
+  if(!c.approximate)skillEvidence(c,source)
+  c.selfChecked=source==='self'
+  b.solved++;b.supported=false
+  if(b.solved===chalkCount){
+   c.stage='done'
+   if(!a.practice&&!story.school.seen.includes(c.id))story.school.seen.push(c.id)
+   if(source==='voice'&&!c.approximate&&!c.q.help)S.spoken[c.id]||=1
+  }else c.stage='correct'
+ }else{
+  if(source==='voice'){
+   $('chalkHelp').textContent='No clear match. No heart lost. Try again, compare or show choices.'
+   return false
+  }
+  if(!c.misses)c.misses=[]
+  if(!c.misses.some(pair=>pair[0]===c.q.vi))c.misses.push([c.q.vi,c.q.en,c.q.index])
+  if(!a.practice||story.school.seen.includes(c.id))flagTricky(c.id,c.q.index)
+  b.supported=true
+  b.hearts=Math.max(0,b.hearts-1)
+  c.stage=b.hearts?'wrong':'recover'
+ }
+ chalkRender()
+ return right
+}
+function chalkFinish(){
+ const a=classroom.plan,c=a?.chalk
+ if(!chalkActive()||c.stage!=='done'||c.progress.solved!==chalkCount)return
+ const grace=c.grace||FREE&&elapsed>=allowance
+ if(a.practice){
+  a.chalk=null;story.school.rehearse=null
+  story.school.practice++;save()
+  if(grace)return endPass()
+  if(a.outside)leaveClass()
+  classroom.plan=null
+  return schoolJournal()
+ }
+ a.chalk=null;a.answered=true;story.school.chalk=null
+ if(!grace)return classNext()
+ story.school.partial=a.n;story.school.step=a.cursor+1
+ if(a.cursor===3){completeClass(a);schoolBell(15)}else schoolBell(11)
+ save(true);endPass()
+}
+function chalkKeys(e,k,tap){
+ if(!chalkActive()||e.target?.matches?.('input,textarea')||e.isComposing)return false
+ const c=chalkSession()
+ if(/^[1-9]$/.test(k)){
+  e.preventDefault();if(tap)chalkPick(Number(k)-1);return true
+ }
+ if(k==='enter'&&document.activeElement?.tagName!=='BUTTON'){
+  e.preventDefault()
+  if(tap){if(c.stage==='done')chalkFinish();else chalkNext()}
+  return true
+ }
+ return false
+}
+function chalkTutor(actor,t,c){
+ const age=(t-c.changed)*.001
+ const right=c.stage==='correct'||c.stage==='done'
+ const wrong=c.stage==='wrong'||c.stage==='recover'
+ const tall=innerWidth<=innerHeight
+ const w=innerWidth,h=innerHeight
+ // In portrait, keep her hands visible above the board. In landscape,
+ // leave room for the wall clock, flowering branches and the front desk.
+ const height=tall?Math.max(2.94,1.32*h/w):Math.max(1.95,2.74*h/w)
+ const distance=tall?1.59:2.48
+ const eye=tall?1.34:1.22
+ cam.fov=Math.atan(height/(distance*2))*360/pi
+ cam.position.set(actor.position.x,eye,actor.position.z+distance)
+ cam.lookAt(actor.position.x,eye,actor.position.z)
+ const cx=tall?.526:.821,cy=tall?.214:.547
+ cam.setViewOffset(w,h,(.5-cx)*w,(.5-cy)*h,w,h)
+ // Project each wall fixture at its actual depth. Keep the wall calendar
+ // below the exit and leave the clock clear of both teacher and frame.
+ const hang=(object,x,y,size,width)=>{
+  const unit=height*(cam.position.z-object.position.z)/(h*distance)
+  object.position.x=actor.position.x+(x-cx)*unit*w
+  object.position.y=eye+(cy-y)*unit*h
+  object.scale.setScalar(size*unit/width)
+ }
+ const clockSize=Math.min(w*(tall?.174:.105),h*(tall?.108:.208))
+ const pageSize=Math.min(w*(tall?.171:.083),h*(tall?.102:.158))
+ hang(classroom.dial,tall?.222:.747,tall?.113:.141,clockSize,.77)
+ hang(classroom.datePad,tall?.794:.923,Math.max(tall?.129:.226,(63+.66*pageSize)/h),pageSize,.534)
+ tutorGesture(actor,t,{cursor:c.page*2+Number(c.stage==='ask'),answered:right},tall)
+ if(S.reducedMotion)return
+ const pulse=Math.sin(pi*softStep(.08,.93,age))
+ if(wrong){
+  actor.neckMount.rotation.z-=.16*pulse
+  actor.neckMount.rotation.y+=.16*Math.sin(age*11)*pulse
+  actor.spine.rotation.x+=.07*pulse
+ }else if(right){
+  actor.spine.rotation.z+=.069*pulse
+  if(c.stage==='done'&&actor.idleTrack.cheer!==c.changed){
+   actor.idleTrack.cheer=c.changed;actor.idleTrack.greet=t*.001
+  }
+ }
+}
+function chalkExit(){
+ const a=classroom.plan
+ if(a.chalk.stage==='done')return chalkFinish()
+ const over=FREE&&elapsed>=allowance
+ a.chalk.progress.finishing=false
+ if(a.practice)story.school.rehearse=null
+ a.chalk=null
+ if(over)return endPass()
+ leaveClass()
+}
+
 // A conversation never moves a pedestrian. Crosswalk residents are only
 // available once they are stationary at a shop, away from the crossing.
 const walkersNamed=[
@@ -37570,7 +39412,7 @@ function greetingPartner(a){
 function listeningWalker(w){
  if(!w.neighbor||!w.body||!w.actor.visible||S.ride||S.sea||hunted||activeRun||tumble)return false
  const a=localEar.live
- const live=a?.contact===w.neighbor||(a?.intent===w.neighbor&&holdGreeting(a))
+ const live=sideTalk?.p===w.neighbor||a?.contact===w.neighbor||(a?.intent===w.neighbor&&holdGreeting(a))
  const greeting=exchange.notice?.who===w.neighbor
  if(!live&&!greeting)return false
  if(!walkerSafe(w)||dist(w.body,S)<1.03||dist(w.body,S)>11.8)return false
@@ -37694,7 +39536,7 @@ function revealRecall(right,source=''){
  }
  if(first)a.first++
  else a.miss.push(id)
- const days=recallIntervals[next],tip=syllabus[Math.floor(id/2)][2+(id%2)]
+ const days=recallIntervals[next],tip=syllabus[dayOf(id)][2+(courseOrdinal.get(id)%2)]
  a.cursor++
  modal(right?'Đúng rồi!':'Listen once more',
   '<div class="caseKicker">QUICK REVIEW　 /　 '+a.cursor+' OF '+a.ids.length+'</div>'+listenPair(id,2)+
@@ -37737,7 +39579,7 @@ function inviteFrame(now){
  if(now<a.next)return
  a.next=now+323
  const b=story.school,day=calendarDay()
- const ok=!radioNow&&mayGreet()&&!inClass()&&!listeningNow()&&!exchange.notice&&!guidedCamera()&&!story.tracked&&!jobPin&&!streetClip&&!pauseView.quiet&&!document.body.classList.contains('watching')
+ const ok=!sideTalk&&!schoolDay()&&!radioNow&&mayGreet()&&!inClass()&&!listeningNow()&&!exchange.notice&&!guidedCamera()&&!story.tracked&&!jobPin&&!streetClip&&!pauseView.quiet&&!document.body.classList.contains('watching')
  if(a.visible){
   if(!ok||b.silent||now>a.until||day!==a.day||b.last>=day||onFoot?.speed>2.36)hideClassNote()
   return
@@ -37758,110 +39600,13 @@ function inviteFrame(now){
  b.later=day;save()
 }
 
-// One phrase worth noticing on each side of the 96 taught exchanges.
+// One phrase worth noticing on each side of the taught exchanges.
 // The audio is always the full sentence, preserving context and tones.
-const classWords=[
- ['Xin chào','hello','bạn','you, friend'],
- ['tên','name','mình','I, me'],
- ['khỏe','well','cảm ơn','thank you'],
- ['từ đâu','from where','đến từ','come from'],
- ['tiếng Việt','Vietnamese','một chút','a little'],
- ['hiểu','understand','nói lại','say again'],
- ['đi đâu','go where','đi chợ','go to the market'],
- ['gặp lại','meet again','mai','tomorrow'],
- ['uống','drink','sữa đá','milk and ice'],
- ['thêm đá','more ice','ít đá','less ice'],
- ['đường','sugar','không đường','no sugar'],
- ['ở đây','here','mang đi','to go'],
- ['mấy ly','how many cups','hai ly','two cups'],
- ['ăn','eat','bánh mì','bread, sandwich'],
- ['cần','need','nước lọc','drinking water'],
- ['thanh toán','pay','tiền mặt','cash'],
- ['mua','buy','xoài','mango'],
- ['bao nhiêu','how much','một cân','a kilogram'],
- ['lấy','take','nửa cân','half a kilogram'],
- ['quả nào','which fruit','quả này','this fruit'],
- ['chín','ripe','còn xanh','still unripe'],
- ['đắt quá','too expensive','hai mươi','twenty'],
- ['túi','bag','có túi rồi','already have a bag'],
- ['tổng cộng','in total','nghìn','thousand'],
- ['trồng','grow, plant','cà rốt','carrots'],
- ['giúp','help','tưới rau','water vegetables'],
- ['cái xô','the bucket','cạnh cửa','next to the door'],
- ['hôm nay','today','nóng quá','so hot'],
- ['sắp mưa','about to rain','vào nhà','go inside'],
- ['bao giờ','when','sáng mai','tomorrow morning'],
- ['xong chưa','finished yet','sắp xong','almost done'],
- ['một lát','a moment','uống nước','drink water'],
- ['muốn','want','phố cổ','old town'],
- ['có xa','is it far','đi bộ','walk'],
- ['nhà vệ sinh','restroom','rẽ trái','turn left'],
- ['rẽ phải','turn right','ngã tư','intersection'],
- ['gặp nhau','meet','cổng chợ','market gate'],
- ['đang ở đâu','where are you now','xe buýt','bus'],
- ['xuống','get off','ở đây','here'],
- ['tìm thấy','find','bị lạc','get lost'],
- ['ăn cơm','have a meal','đói quá','so hungry'],
- ['bây giờ','now','ăn phở','eat phở'],
- ['ăn cay','eat spicy food','đừng','please don’t'],
- ['dị ứng','allergy','lạc','peanuts'],
- ['thịt','meat','ăn chay','eat vegetarian'],
- ['món này','this dish','hơi mặn','a bit salty'],
- ['chút nữa','a little more','no rồi','full already'],
- ['trả','pay','chia đôi','split in half'],
- ['cuối tuần','weekend','thứ bảy','Saturday'],
- ['lúc rảnh','in your free time','đi dạo','take a stroll'],
- ['mấy giờ','what time','bốn giờ rưỡi','half past four'],
- ['cùng ai','with whom','một người bạn','a friend'],
- ['rủ thêm','invite more','càng vui','the merrier'],
- ['nếu','if','xem phim','watch a movie'],
- ['đến chưa','arrived yet','đến muộn','arrive late'],
- ['gặp','meet','tuần sau','next week'],
- ['chuyện gì','what happened','để quên','leave behind'],
- ['biển số xe','license plate','không nhớ','don’t remember'],
- ['làm gì','do what','mượn','borrow'],
- ['nghe rõ','hear clearly','ồn quá','too noisy'],
- ['ý bạn','what you mean','cách khác','another way'],
- ['chắc','sure','nhầm','mistaken'],
- ['máy lạnh','air conditioner','vẫn nóng','still hot'],
- ['đổi phòng','change rooms','tốt quá','that’d be great'],
- ['hôm qua','yesterday','về quê','go back home'],
- ['từ lúc nào','since when','trời còn tối','still dark'],
- ['về muộn','return late','đường đông','crowded roads'],
- ['lúc nhỏ','as a child','gần biển','near the sea'],
- ['lần đầu','first time','mưa to','rain heavily'],
- ['xảy ra','happen','bị hỏng','break down'],
- ['cuối cùng','in the end','may mà','luckily'],
- ['đã từng','ever before','hai lần','twice'],
- ['sống ở đây','live here','tiền nhà','rent'],
- ['nông thôn','countryside','yên tĩnh','quiet'],
- ['theo bạn','in your view','theo mình','in my view'],
- ['đồng ý','agree','nghĩ khác','think differently'],
- ['có vẻ','seem','kịp giờ','on time'],
- ['giận','angry with','hơi mệt','a little tired'],
- ['cười','smile, laugh','tin tốt','good news'],
- ['nói chuyện','talk','lắng nghe','listen carefully'],
- ['sớm hơn','earlier','đặt','place an order'],
- ['bao gồm','include','miễn phí','free of charge'],
- ['giảm giá','discount','phần trăm','percent'],
- ['hàng','goods','đổi ngay','replace right away'],
- ['cách nào khác','another way','mỗi bên','each side'],
- ['quyết định','decide','suy nghĩ','think it over'],
- ['thống nhất','agree on','miễn là','as long as'],
- ['xác nhận','confirm','kiểm tra','check'],
- ['chọn lại','choose again','kiên nhẫn','patient'],
- ['ý định','intention','có lý','make sense'],
- ['động lực','motivation','lý do','reason'],
- ['đáng','worth','kết quả','result'],
- ['nếu là mình','in my place','kinh nghiệm','experience'],
- ['nói thẳng','speak directly','bị trách','be blamed'],
- ['năm tới','next year','gia đình','family'],
- ['hạnh phúc','happiness','được làm','get to do']
-]
+// classWords comes from the compiled curriculum.
 function openWordbook(learned=false){
  const b=story.school
  classroom.filterKnown=learned&&b.seen.length>0
- modal('Phrasebook','<div class="caseKicker">SỔ TAY　 /　 96 EXCHANGES</div>'+
+ modal('Phrasebook','<div class="caseKicker">SỔ TAY　 /　 '+courseIds.length+' EXCHANGES</div>'+
   '<div class="findLine"><input id="findWord" aria-label="Find a phrase" type="search" placeholder="Vietnamese or English" autocomplete="off" maxlength="54" oninput="findPhrases()">'+
   '<button type="button" onclick="classroom.filterKnown=!classroom.filterKnown;findPhrases()" id="knownOnly"></button></div>'+
   '<small id="wordCount" role="status"></small><div id="wordList"></div>'+
@@ -37874,14 +39619,15 @@ function findPhrases(){
  const q=replyKey(text.value),b=story.school,filter=classroom.filterKnown
  const picked=[]
  for(const [i,terms] of classWords.entries()){
-  if(filter&&!b.seen.includes(i))continue
-  const p=cards[i].p
+  const id=courseIds[i]
+  if(filter&&!b.seen.includes(id))continue
+  const p=cards[id].p
   let score=q?0:1
   if(q)for(const w of [...terms,...p,syllabus[i>>1][0]]){
    const key=replyKey(w)
    score=Math.max(score,key===q?4:key.startsWith(q)?3:key.includes(q)?2:0)
   }
-  if(score)picked.push([i,score])
+  if(score)picked.push([id,score])
  }
  picked.sort((a,b)=>b[1]-a[1]||a[0]-b[0])
  $('knownOnly').textContent=filter?'Learned':'All'
@@ -37890,10 +39636,10 @@ function findPhrases(){
  $('wordCount').textContent=picked.length?picked.length+(picked.length===1?' exchange':' exchanges')+' · Tap a line to hear it.':'No match. Try “coffee”, “hello” or “cảm ơn”.'
  $('wordList').scrollTop=0
  $('wordList').innerHTML=picked.map(([id])=>{
-  const pair=classWords[id],p=cards[id].p
+  const pair=lessonTerms(id),p=cards[id].p
   const line=j=>'<button lang="vi" type="button" onclick="schoolListen('+id+','+j+')">'+
    '<b>'+p[j]+'</b><small lang="en">'+p[j+1]+'</small></button>'
-  return '<article><header><span>'+two((id>>1)+1)+' · '+syllabus[id>>1][0]+(b.field.includes(id)?'　✓ In town':b.seen.includes(id)?'　✓':'')+'</span>'+btn('Try this lesson','beginClass('+(id>>1)+',true)','text')+'</header>'+ 
+  return '<article><header><span>'+two((dayOf(id))+1)+' · '+syllabus[dayOf(id)][0]+(b.field.includes(id)?'　✓ In town':b.seen.includes(id)?'　✓':'')+'</span>'+btn('Try this lesson','beginClass('+(dayOf(id))+',true)','text')+'</header>'+ 
    line(0)+line(2)+'<div><span><b lang="vi">'+pair[0]+'</b> '+pair[1]+'</span><span><b lang="vi">'+pair[2]+'</b> '+pair[3]+'</span></div></article>'
  }).join('')
 }
@@ -38686,7 +40432,7 @@ function taughtOutside(n,b=story.school){
 function readPractice(v,b){
  if(!taughtOutside(v?.n,b))return null
  const cursor=v.cursor===1&&b.field.includes(lessonPlan(v.n).ids[0])?1:0
- return {n:v.n,ear:v.ear===true,marked:v.marked===true,cursor,help:v.help===true}
+ return {n:v.n,ear:v.ear===true,marked:v.marked===true,cursor,help:v.help===true,casual:v.casual===true&&!v.ear}
 }
 function fieldList(b=story.school){
  return syllabus.map((_,n)=>n).filter(n=>taughtOutside(n,b))
@@ -38725,9 +40471,9 @@ function fieldBook(){
  const n=f?.n??nextPractice()??all.at(-1)
  let body='<div class="caseKicker">THỰC HÀNH　 /　 '+b.field.length+' OF '+b.seen.length+' REPLIES TRIED</div>'+
   '<p>Visit a neighbor for a guided exchange or try listening without captions. Each star is a reply you got by ear before asking for help.</p>'+
-  '<div class="fieldTotal"><b>★ '+b.byEar.length+'</b><span>by ear</span><i></i><b>'+all.length+' / 48</b><span>lessons</span></div>'
+  '<div class="fieldTotal"><b>★ '+b.byEar.length+'</b><span>by ear</span><i></i><b>'+all.length+' / '+syllabus.length+'</b><span>lessons</span></div>'
  if(n!=null)body+='<h3>'+(f?'Continue your visit':'Try next')+'</h3>'+fieldChoice(n,true)
- for(let j=0;j<12;j++){
+ for(let j=0;j<units.length;j++){
   const days=all.filter(i=>Math.floor(i/4)===j&&i!==n)
   if(!days.length)continue
   const count=all.filter(i=>Math.floor(i/4)===j).reduce((sum,i)=>sum+lessonPlan(i).ids.filter(k=>b.byEar.includes(k)).length,0)
@@ -38747,7 +40493,7 @@ function fieldDetails(n){
  const rows=q.ids.map((id,i)=>'<span class="'+(b.byEar.includes(id)?'star':b.field.includes(id)?'done':'')+'">'+(b.byEar.includes(id)?'★':b.field.includes(id)?'✓':'○')+'　Reply '+(i+1)+'</span>').join('')
  modal(q.name,'<div class="caseKicker">'+p.npc+'　 /　 '+p.name+(at?'　 ·　 HERE':inClass()?'':'　 ·　 '+Math.ceil(dist(S,p))+' m')+'</div>'+
   '<div class="fieldTrack">'+rows+'</div><p>Both ways let you speak, type or tap. Listen first awards 5 XP for each new star. Hints are always available.</p>'+
-  (byEar?ear+main:main+ear)+(!at&&!inClass()?btn('Set waypoint','followPractice('+n+','+!!byEar+',false)','fieldMark'):'')+
+  (!inClass()?dayVisit(n):'')+(byEar?ear+main:main+ear)+(!at&&!inClass()?btn('Set waypoint','followPractice('+n+','+!!byEar+',false)','fieldMark'):'')+
   (f?btn('End this visit','clearPractice()','text fieldDrop'):'')+
   btn('All visits','fieldBook()','text'),'casefile fieldInfo')
 }
@@ -38774,6 +40520,7 @@ function markPractice(f){
  const q=lessonPlan(f.n),p=place(q.host)
  f.marked=true
  jobPin={id:p.id,x:p.x,z:p.z,label:(f.ear?'Listen to ':'Speak to ')+p.npc,action:'place',lesson:q.n,ear:f.ear}
+ if(f.casual)jobPin.label=p.npc+' · '+f.cursor+' / 2 replies'
  routePreview=null;S.route=''
 }
 function resumePractice(){
@@ -38791,70 +40538,25 @@ function practiceProgress(id,p,byEar=false){
  const b=story.school,f=b.trip
  if(!f||lessonPlan(f.n).host!==p.id||f.ear!==byEar||practiceSteps(f)[0]!==id)return
  f.help=false
- if(f.cursor===0)f.cursor=1
+ if(f.cursor===0){
+  f.cursor=1
+  if(f.casual&&jobPin?.lesson===f.n)jobPin.label=p.npc+' · 1 / 2 replies'
+ }
  else{
+  collectVisit(f,p)
   b.trip=null
-  if(jobPin?.lesson===f.n)jobPin=null
+  if(jobPin?.lesson===f.n){jobPin=routePreview=null;stopRoute()}
  }
 }
 
 // Give a reason to choose one valid utterance over another. The same small
 // scene covers both lines. What the neighbor actually said stays hidden.
-const situations=[
- 'You’re meeting a new neighbor. Say hello and introduce yourself.',
- 'You’re doing well. For this visit, imagine you’re from the US.',
- 'You’re just starting Vietnamese and need a slower conversation.',
- 'You’re heading to the market. You’ll see each other again tomorrow.',
- 'You want an iced milk coffee with very little ice.',
- 'You’re taking a drink away, without sugar.',
- 'Order two drinks and one bánh mì.',
- 'You need water and only have cash.',
- 'You’re at the mango stall. A kilo costs 30,000 đồng.',
- 'Pick your favorite fruit and ask for half a kilo.',
- 'The fruit is still green. Try to agree on 20,000 đồng.',
- 'You brought a bag. Check a total of 50,000 đồng.',
- 'Your carrot patch needs water. A neighbor can help.',
- 'It’s a hot day in the garden. You left the bucket by the door.',
- 'Rain is coming. The tomatoes can wait until tomorrow morning.',
- 'You’re nearly done in the garden. A water break sounds good.',
- 'You’re heading to the Old Quarter, a ten-minute walk away.',
- 'Give directions. First turn left, then right at the next crossing.',
- 'You’re on a bus. Meet your friend at the market gate.',
- 'You’ve lost your way. You want to get off the bus here.',
- 'You haven’t eaten and a bowl of phở sounds perfect.',
- 'In this scene, avoid chili and tell the cook about a peanut allergy.',
- 'You’re trying a vegetarian dish that tastes a little salty.',
- 'You’ve had enough to eat and want to split the bill.',
- 'You have Saturday afternoon free for a walk by the lake.',
- 'You’re leaving with a friend at about half past four.',
- 'Bring the whole group. A film is your backup plan for rain.',
- 'You’re running late and want to meet next week instead.',
- 'Your phone is in the car. You can’t recall the license plate.',
- 'Ask to borrow a phone in a noisy street.',
- 'Explain your point another way. You might be wrong.',
- 'Your room is still hot. Accept an offer to switch rooms.',
- 'You set off before daylight to visit your grandparents.',
- 'A traffic jam delayed your trip back to your childhood home by the sea.',
- 'Think back to a rainstorm and a broken-down vehicle.',
- 'A stranger helped you on the road. You’ve visited Huế twice.',
- 'Travel is convenient but rent is high. You’d prefer somewhere quieter.',
- 'You want to try first. Disagree with your friend politely.',
- 'You’re tired and worried about being late, without feeling angry.',
- 'Some good news just came in. Thank your friend for listening.',
- 'You can deliver tomorrow. Only large orders get free delivery.',
- 'Offer 10% off from five kilos and replace any damaged goods.',
- 'Suggest splitting the cost, then ask for time to think.',
- 'The delivery must be on time. Promise a call after you check.',
- 'You wish you’d been more patient. New information changed your mind.',
- 'When things get hard, remember why you started and what you’ll learn.',
- 'Seek advice first. Be honest without making anyone feel blamed.',
- 'Imagine a year with more time for your family and the work you love.'
-]
+// situations comes from the compiled curriculum.
 function sceneAnswers(id){
- const pair=id-id%2,base=id-id%8
+ const n=dayOf(id),pair=lessonPlan(n).ids,group=unitIds(unitOf(id))
  // Hear which part of the encounter the speaker is asking about.
- const third=base+((pair-base+2+2*(Math.floor(Math.random()*3)))%8)+(id%2)
- return shuffle([pair,pair+1,third])
+ const third=group[(2*n+2+2*Math.floor(Math.random()*3))%8+courseOrdinal.get(id)%2]
+ return shuffle([...pair,third])
 }
 function earActivity(t){
  const a=exchange.thread
@@ -38886,7 +40588,7 @@ function earVisit(f=story.school.trip){
  const actions='<div class="earControls">'+btn('▶ Replay','schoolListen('+id+',0)')+
   btn('Slower','schoolListen('+id+',0,true)')+btn('Show words','helpEarVisit()','revealEar')+'</div>'
  const options='<div class="answerBar">'+a.answers.map((k,i)=>btn('<kbd>'+(i+1)+'</kbd><span lang="vi">'+cards[k].p[2]+'</span>','answerEarVisit('+k+',"tap",this)')).join('')+'</div>'
- const prompt='<div class="earPrompt"><i class="earWave" aria-hidden="true">'+[6,14,23,11,32,43,26,13,23,39,25,15,27,19,8].map((h,j)=>'<i style="height:'+h+'px;animation-delay:-'+(j*.12).toFixed(2)+'s"></i>').join('')+'</i><strong>'+situations[Math.floor(id/2)]+'</strong></div>'
+ const prompt='<div class="earPrompt"><i class="earWave" aria-hidden="true">'+[6,14,23,11,32,43,26,13,23,39,25,15,27,19,8].map((h,j)=>'<i style="height:'+h+'px;animation-delay:-'+(j*.12).toFixed(2)+'s"></i>').join('')+'</i><strong>'+situations[dayOf(id)]+'</strong></div>'
  chatPanel(p,p.npc,headline+prompt+actions+options+replyBar('field')+
   '<div class="studyNote" id="answerNote" role="status"></div>'+
   btn('Leave for now','closePop()','text'),'field')
@@ -38935,7 +40637,7 @@ function answerEarVisit(k,source='tap',button=null){
  const row=after==null?'':btn('Next visit　 ·　 '+lessonPlan(after).name,'fieldDetails('+after+')','earNextVisit')
  const action=last?btn('Back to town','closePop()','gold earDone'):btn('Next question','earVisit()','gold earContinue')
  chatPanel(p,last?'Hẹn gặp lại!':'Đúng rồi!', '<div class="caseKicker">'+subtitle+(fresh?'　 /　 +12 COINS　 +8 XP':'')+'</div>'+
-  listenPair(k,0)+listenPair(k,2)+'<div class="lessonTip">'+syllabus[Math.floor(k/2)][2+k%2]+'</div>'+
+  listenPair(k,0)+listenPair(k,2)+'<div class="lessonTip">'+syllabus[dayOf(k)][2+courseOrdinal.get(k)%2]+'</div>'+
   action+row+(last?btn('All visits　 ·　 '+b.byEar.length+' ★','fieldBook()','fieldLink')+mealInviteLink(p):''),'fieldDone')
  focusCommit(pop.querySelector(last?'.earDone':'.earContinue'))
  schoolListen(k,2,false,false)
@@ -39302,56 +41004,7 @@ document.addEventListener('visibilitychange',()=>{if(document.hidden)stopRingSou
 
 // Two conversations a day, four days per unit. The calendar is local to
 // the player's device. Missed days never skip material or take back rewards.
-const syllabus=[
- ['Hello, neighbor','port','Xin chào means hello. Tap a line to listen. Greet a friend with Chào bạn.','Tên means name. Say mình tên là and add your own name. An is the example here.'],
- ['How are you?','friend','Listen for không at the end of a yes or no question. Khỏe means well.','Từ means from. Replace Mỹ with the name of your country or town.'],
- ['A little Vietnamese','post','Một chút is a little. Thôi here adds the sense of only.','Nói lại means say it again. Được không turns it into a request.'],
- ['See you tomorrow','market','Đi means go. Đi chợ means go to the market.','Hẹn gặp lại means see you again. Mai makes it tomorrow.'],
- ['An iced coffee','cafe','Cà phê is coffee, sữa is milk and đá is ice. Put them together to order.','Ít đá asks for less ice. Nhé gives this request a friendly ending.'],
- ['Coffee to go','cafe','Không đường means without sugar. A final ạ makes an answer polite.','Ở đây means here. Mang đi is the phrase for takeaway.'],
- ['Order for two','cafe','Mấy asks how many. Ly is the word for a glass or cup here.','Một cái counts one item. Bánh mì can mean bread or a filled baguette.'],
- ['Water and the bill','store','Cho mình xin is a polite way to ask for something. Nước lọc is drinking water.','Tiền mặt means cash. Listen for bằng when someone asks how you will pay.'],
- ['A kilo of mangoes','market','Mua means buy. Add muốn before it to say you want to buy.','Bao nhiêu asks how much. Một cân is one kilogram at this stall.'],
- ['Picking fruit','market','Nửa means half. Try saying nửa cân as one group.','Quả counts fruit. Này comes after the noun and means this.'],
- ['Ripe or green?','market','Chín means ripe here. A question ending in chưa asks whether something has happened yet.','Đắt quá means too expensive. Bớt asks for a reduction.'],
- ['Check the total','store','Có túi rồi means you already have a bag. Thôi politely declines the offer.','Tổng cộng means in total. Nghìn means thousand.'],
- ['Help in the garden','orchard','Trồng is to plant or grow. Gì asks what.','Giúp mình means help me. Tưới rau is to water the vegetables.'],
- ['Find the bucket','orchard','Ở đâu asks where. Cạnh cửa is next to the door.','Trời is the word to listen for when people talk about weather. Nóng means hot.'],
- ['Before the rain','orchard','Sắp means about to. Vào nhà means go inside.','Bao giờ asks when. Sáng mai means tomorrow morning.'],
- ['Time for a break','orchard','Xong means finished. Sắp xong is almost done.','Một lát is a short while. Đi after a suggestion can be an invitation to act.'],
- ['Old Quarter bound','motor','Đến means to arrive or go to a place. Phố cổ is the old quarter.','Xa means far. Mất mười phút tells you it takes ten minutes.'],
- ['Left at the corner','post','Đi thẳng is go straight. Rẽ trái means turn left.','Rẽ phải is turn right. Ngã tư is a crossroads.'],
- ['Meet at the gate','market','Trước means in front of. Cổng chợ is the market gate.','Đang marks what is happening now. Xe buýt is the bus.'],
- ['Missed the stop','motor','Xuống means get off here. Add ở đây to name this spot.','Bị lạc means to be lost. Rồi marks the new situation.'],
- ['Ready to eat?','cook','Ăn cơm can mean have a meal. Chưa on its own means not yet.','Đi ăn phở nhé suggests going out for phở together.'],
- ['Order without chili','cook','Đừng before a verb asks someone not to do it. Ớt means chili.','Dị ứng với means allergic to. Lạc is peanuts, also called đậu phộng in many regions.'],
- ['Tell the cook','cook','Ăn chay means to eat vegetarian food.','Ngon lắm means delicious. Hơi softens mặn, salty.'],
- ['Split the bill','cook','No means full after eating. No rồi says you have had enough.','Chia means divide. Chia đôi splits something into two equal parts.'],
- ['A free weekend','friend','Rảnh means free or available. Thứ bảy is Saturday.','Thích comes before something you like doing. Đi dạo means take a walk.'],
- ['Half past four','friend','Khoảng means around. Rưỡi adds half an hour after the hour.','Với means with. Một người bạn means one friend.'],
- ['Rainy day plans','friend','Càng đông càng vui means the more people, the more fun.','Nếu sets a condition. Thì introduces what happens if it comes true.'],
- ['Running late','post','Muộn means late. Một chút means a little.','Hay là introduces an alternative. Tuần sau is next week.'],
- ['Lost phone','motor','Để quên means to leave something behind. Điện thoại is a phone.','Biển số xe is a license plate. Không nhớ rõ means you cannot remember clearly.'],
- ['Borrow a phone','store','Mượn means borrow. Một lát keeps the request brief.','Ồn means noisy. Nghe không rõ tells someone you cannot hear clearly.'],
- ['Say it another way','shop','Nói cách khác is to put it another way.','Có lẽ means perhaps. Nhầm means to be mistaken.'],
- ['Fix the air conditioner','home','Vẫn means still. Bật means switch on.','Đổi phòng is to change rooms. Nếu được means if possible.'],
- ['A trip home','home','Về quê means return to your hometown. Thăm means visit.','Từ lúc tells you when something started. Trời còn tối means it was still dark.'],
- ['The road back','home','Vì introduces a reason. Hơn mình tưởng means more than I thought.','Hồi nhỏ means as a child. Gần biển means near the sea.'],
- ['The first meeting','cafe','Lần đầu is the first time. Nhớ chứ means of course I remember.','Đúng lúc đó means just then. Bị hỏng means broke down.'],
- ['A helping hand','west','May mà introduces a lucky turn. Đi ngang qua means pass by.','Đã từng asks about experience. Hai lần means twice.'],
- ['City or countryside?','east','Tiện means convenient. Nhưng signals a contrast.','Hơn compares things. Yên tĩnh hơn means quieter.'],
- ['Agree or disagree','shop','Theo mình introduces your view. Thử trước means try first.','Mình hiểu ý bạn acknowledges what someone means before you disagree.'],
- ['Worried about time','post','Không kịp giờ means to miss the time or be too late.','Chỉ hơi mệt thôi reassures someone that you are just a little tired.'],
- ['A good listener','friend','Vừa marks something that just happened. Tin tốt is good news.','Lắng nghe is to listen attentively. Cảm ơn ... đã thanks someone for an action.'],
- ['Arrange delivery','post','Giao hàng is to deliver goods. Sớm hơn means earlier.','Bao gồm means include. Miễn phí means free of charge.'],
- ['Bulk discount','market','Trở lên means and above. Phần trăm means percent.','Cứ here means go ahead. Đổi ngay means replace right away.'],
- ['Meet halfway','shop','Mỗi bên means each side. Một nửa chi phí is half the cost.','Suy nghĩ is to think something over. Thêm chút thời gian asks for more time.'],
- ['Confirm the deal','post','Miễn là means as long as. Đúng hẹn means on time as agreed.','Xác nhận means confirm. Gọi lại is to call back.'],
- ['A second chance','west','Ước gì expresses a wish. Hồi đó means back then.','Càng ... càng links two changes. As one grows, so does the other.'],
- ['Keep going','east','Mỗi khi means whenever. Lý do is a reason.','Dù means even if or no matter. Kết quả is the result.'],
- ['Ask for advice','home','Hỏi ý kiến means ask for an opinion. Kinh nghiệm is experience.','Nói thẳng means speak directly. Bị trách means to be blamed.'],
- ['What matters to you?','light','Mong means hope for. Gia đình means family.','Với mình means for me. Hạnh phúc means happiness.']
-]
+// syllabus comes from the compiled curriculum.
 const calendarDay=(now=new Date())=>now.getFullYear()+'-'+two(now.getMonth()+1)+'-'+two(now.getDate())
 const dayNumber=key=>Date.parse(key+'T00:00:00Z')/86400000
 function isSchoolDay(key){
@@ -39360,14 +41013,19 @@ function isSchoolDay(key){
 }
 function cleanSchool(value){
  const a=value||{},integer=(n,max)=>Number.isSafeInteger(n)&&n>=0?Math.min(n,max):0
- const total=isSchoolDay(a.last)?integer(a.total,999999):0
- const streak=integer(a.streak,total)
- const list=Array.isArray(a.field)?a.field.filter(i=>Number.isInteger(i)&&i>=0&&i<96):[]
- const seen=Array.isArray(a.seen)?a.seen.filter(i=>Number.isInteger(i)&&i>=0&&i<96):[]
+ const completed=isSchoolDay(a.last)?integer(a.total,999999):0
+ // Older editions mixed the first 48 days forever. Keep attendance and
+ // rewards from those reviews but do not mark unseen material as taught.
+ const total=a.course===2?completed:Math.min(completed,48)
+ const alumni=a.course===2?integer(a.alumni,999999):completed-total
+ const streak=integer(a.streak,total+alumni)
+ const list=Array.isArray(a.field)?a.field.filter(i=>courseOrdinal.has(i)):[]
+ const seen=Array.isArray(a.seen)?a.seen.filter(i=>courseOrdinal.has(i)):[]
  const history=Array.isArray(a.history)?a.history.filter(d=>isSchoolDay(d)&&d<=a.last):[]
  const known=[...new Set(seen)],field=[...new Set(list)].filter(id=>known.includes(id))
- return {total,last:total?a.last:'',streak,best:Math.max(streak,integer(a.best,total)),recall:loadRecall(a.recall,known),reunion:cleanReunion(a.reunion,known),
-  history:[...new Set(history)].sort().slice(-56),field,seen:known,
+ return {total,course:2,alumni,reading:a.reading===true,slow:a.slow===true,skills:cleanSkills(a.skills),challenges:loadChallenges(a.challenges),chalk:cleanChalk(a.chalk),pairBest:integer(a.pairBest,total),routine:a.routine&&integer(a.routine.day,999999)?{day:integer(a.routine.day,999999),done:total>0&&a.routine.done===true,lunch:a.routine.lunch===true}:null,last:total?a.last:'',streak,best:Math.max(streak,integer(a.best,total+alumni)),recall:loadRecall(a.recall,known),reunion:cleanReunion(a.reunion,known),
+  history:[...new Set(history)].sort().slice(-56),field,seen:known,example:exampleIndex(a.example),visits:cleanVisits(a.visits,total,field),
+  tricky:cleanTricky(a.tricky),shared:a.shared===true&&total>=7&&field.includes(13),rehearse:cleanChalk(a.rehearse),
   byEar:cleanAskIds(a.byEar).filter(k=>field.includes(k)),trip:readPractice(a.trip,{total,seen:known,field}),
   later:isSchoolDay(a.later)?a.later:'',step:integer(a.step,4),partial:integer(a.partial,999999),
   practice:integer(a.practice,999999),silent:a.silent===true,
@@ -39375,27 +41033,30 @@ function cleanSchool(value){
   tables:tableProgress(a.tables),meal:cleanMeals(a.meal),ring:cleanRing(a.ring),tasting:cleanTastes(a.tasting),air:radioProgress(a.air),asked:cleanAskIds(a.asked),voiced:cleanAskIds(a.voiced)}
 }
 story.school=cleanSchool(story.school)
+useExample(story.school.example)
 function dailyClass(now=calendarDay(),book=story.school){
- const finished=!!book.last&&book.last>=now
+ const finished=book.routine?book.routine.done:!!book.last&&book.last>=now
  const n=finished?Math.max(0,book.total-1):book.total
  return {...lessonPlan(n),day:now,finished,step:!finished&&book.partial===n?book.step:0}
 }
 function lessonPlan(n){
- // After 48 taught pairs, revisit phrases across units in varying contexts.
+ // After all taught pairs, revisit phrases across units in varying contexts.
  const k=syllabus.length,review=n>=k
  const left=review?(n-k)%k:n
  const right=review?(left+1+Math.floor((n-k)/k)%(k-1))%k:left
  const a=syllabus[left],b=syllabus[right]
  return {n,review,unit:units[Math.floor(left/4)][0],name:review?a[0]+' / '+b[0]:a[0],
-  host:a[1],ids:[2*left,2*right+1],notes:[a[2],b[3]]}
+  host:a[1],ids:[courseIds[2*left],courseIds[2*right+1]],notes:[a[2],b[3]]}
 }
 function completeClass(plan,today=calendarDay()){
  const b=story.school
  // One award for the lesson that was open, including across midnight.
- if(plan.n!==b.total||b.last&&b.last>=today||plan.day>today||b.step!==4)return false
+ if(plan.n!==b.total||plan.day>today||b.step!==4||(b.routine?b.routine.done:b.last&&b.last>=today))return false
+ if(b.routine)b.routine.done=true
  const gap=b.last?dayNumber(today)-dayNumber(b.last):0
- b.streak=gap===1?b.streak+1:1;b.best=Math.max(b.best,b.streak)
- b.last=today;b.total++;b.step=0;b.history=[...b.history.slice(-55),today]
+ b.streak=gap===1?b.streak+1:gap<=0&&b.last?b.streak:1;b.best=Math.max(b.best,b.streak)
+ if(!b.last||today>b.last){b.last=today;b.history=[...b.history.slice(-55),today]}
+ b.total++;b.step=0
  for(const id of plan.ids)if(!b.seen.includes(id))b.seen.push(id)
  rememberLesson(b,plan.ids,today)
  S.xp+=24;pay(35);save();paint()
@@ -39424,6 +41085,7 @@ function classLink(){
 }
 function startClassVisit(){
  if(!atTitle||locked)return
+ if(!story.heat&&!S.sea&&!titleVoyage)return startSchoolDay()
  startPlay(0)
  if(!hunted&&!S.sea&&!locked)classMap()
  else if(S.sea)message('Return to town for Vietnamese class.')
@@ -39441,32 +41103,27 @@ function classMap(){
   return '<span class="'+(done?'attended':i===6?'present':'')+'" aria-label="'+tag+(done?' attended':'')+'">'+d.toLocaleDateString('en',{weekday:'narrow'})+'<i>'+(done?'✓':d.getDate())+'</i></span>'
  }).join('')
  modal('Vietnamese class','<div class="caseKicker">LỚP TIẾNG VIỆT　 /　 '+day+'</div><h3>'+courseLabel()+'　·　'+q.name+'</h3>'+
-  '<p>Meet Cô Thư above Cloud Café. Listen to two exchanges, try the replies, then use one in town. The next lesson opens on a new local calendar day after you finish this one.</p>'+
+  '<p>Meet Cô Thư above Cloud Café. Listen to two exchanges, try the replies, then use one in town. '+(schoolDay()?'Finish both classes, then sleep to unlock a new lesson.':'Your next lesson opens on a new calendar day.')+'</p>'+
   '<div class="rollCall">'+weeks+'</div><small>'+classCounts(b,true)+'</small>'+
-  btn(local?'Enter classroom':'Mark classroom　 ·　 '+Math.ceil(dist(S,p))+' m',local?'enterClass()':'findStop(classStop,true)','gold')+
+  (schoolDay()?btn('Today’s schedule','dayPlanner()'):'')+
+  btn(local?'Enter classroom':'Mark classroom　 ·　 '+Math.ceil(dist(S,p))+' m',local?'schoolDoor()':'findStop(classStop,true)','gold')+
   (!local?btn('Mark the entrance','findStop(classStop)'):'')+
   (q.finished?btn('Practice with '+place(q.host).npc,'followPractice()','green'):'')+
   practiceLink()+mealLink()+ringLink()+tastingLink()+tableLink()+memoryLink()+recallButton()+btn('Search phrasebook','openWordbook()')+btn('Lesson plan and review','schoolJournal()')+btn('Street conversation and voice','voiceGuide()')+btn('Back to town','closePop()'),'casefile classMap')
 }
 function schoolJournal(){
  const q=dailyClass(),b=story.school
- let s='<div class="caseKicker">12 UNITS　 /　 48 LESSONS</div><p>Start with greetings. Revisit a lesson anytime. After the course, mix phrases from different units each day.</p>'
+ let s='<div class="caseKicker">'+units.length+' UNITS　 /　 '+syllabus.length+' LESSONS</div><p>Start with greetings. Revisit a lesson anytime. After the course, mix phrases from different units each day.</p>'
  s+=btn('Search phrasebook','openWordbook()','dictionaryLink')+practiceLink()+memoryLink()+recallButton()+earButton()+radioLink()+mealLink()+ringLink()+tastingLink()
- s+='<small>'+b.seen.length+' / 96 exchanges learned　 ·　 '+b.field.length+' practiced in town　 ·　 Best streak '+b.best+'</small>'
- for(let j=0;j<12;j++){
-  s+='<details '+(Math.floor(q.ids[0]/8)===j?'open':'')+'><summary>'+two(j+1)+'　'+units[j][0]+'</summary>'
-  for(let i=j*4;i<j*4+4;i++){
-   const done=i<b.total
-   s+=btn('<b>'+two(i+1)+'</b>　'+syllabus[i][0]+'<small>'+(done?'Review':i===q.n?'Today':'Preview')+'</small>','previewLesson('+i+')',done?'studied':'')
-  }
-  s+='</details>'
- }
- modal('Class notebook',s+btn('Daily invitation　 ·　 '+(b.silent?'Off':'On')+'<small>Only during free roam</small>','dailyInvite()')+btn('Back',inClass()?'classDesk()':'classMap()','gold'),'casefile journalClass')
+ s+='<small>'+b.seen.length+' / '+courseIds.length+' exchanges practiced　 ·　 '+b.field.length+' practiced in town　 ·　 Best streak '+b.best+'</small>'
+ s=btn('Practice record<small>'+skillTotal('independent')+' spoken from memory · '+skillTotal('typed')+' typed from memory</small>','showSkills()','gold')+btn('Starting check · Five prompts','startCheck()')+btn('Listening trail · Five questions per unit','trail()')+s+courseBrowser(q,b)
+ modal('Class notebook',s+btn('Daily invitation　 ·　 '+(b.silent?'Off':'On')+'<small>Only during free roam</small>','dailyInvite()')+btn('Back',inClass()?'classDesk()':schoolDay()?'dayPlanner()':'classMap()','gold'),'casefile journalClass')
 }
 function previewLesson(i){
  const q=lessonPlan(i)
  modal(q.name,'<div class="caseKicker">'+q.unit+'　 /　 '+two(i+1)+'</div>'+q.ids.map((id,j)=>schoolCard(id,q.notes[j])).join('')+
-  btn('Practice this lesson','beginClass('+i+',true)','gold')+(taughtOutside(i)?btn('Practice with '+place(q.host).npc,'fieldDetails('+i+')','fieldLink'):'')+btn('Class notebook','schoolJournal()'),'casefile')
+  (schoolDay()?'<div class="grid">'+btn('Morning practice<small>15 questions</small>','practiceChalk('+i+',0)','gold')+btn('Afternoon practice<small>15 questions</small>','practiceChalk('+i+',1)','gold')+'</div>':'')+
+  btn('Quick review','beginClass('+i+',true)')+(taughtOutside(i)?btn('Practice with '+place(q.host).npc,'fieldDetails('+i+')','fieldLink'):'')+btn('Class notebook','schoolJournal()'),'casefile')
 }
 
 // Interior material. Project the same relief atlas onto classroom lumber and
@@ -39616,7 +41273,7 @@ function writeNotes(t,teaching){
  const cls=classroom,time=t*.001,sh=cls.shadow
  const dt=S.reducedMotion?0:time
  sh.count=0
- traceShoes(sh,cls.teacher,.782,-1.844,0,.012,false)
+ traceShoes(sh,cls.teacher,cls.teacher.position.x,-1.844,0,.012,false)
  for(const s of [-1,1])for(const z of [-.39,1.49]){
   groundShadow(sh,s*1.98,.006,z+.22,0,3.52,2.721,.415)
   for(const h of [-.828,.828])groundShadow(sh,s*1.98+h,.009,z+.223,0,.24,1.941,.56)
@@ -39861,7 +41518,7 @@ function tutorGesture(m,t,q,tall){
  const arm=m.arms[0],hand=arm.hand
  // Blend in world space. An elbow slerp alone can take the hand
  // behind the torso when the two poses straddle the bind rotation.
- const x=tall?.501:.386
+ const x=m.position.x-(tall?.281:.396)
  const place=new T.Vector3(x,1.148+.022*Math.sin(now*2.86),-1.555)
  const wrist=arm.elbow.localToWorld(new T.Vector3(0,-.259,0))
  const before=arm.quaternion.clone(),elbow=arm.elbow.quaternion.clone()
@@ -39947,16 +41604,18 @@ function yellowMai(walls){
 }
 // Daily lesson dates always use the player's local calendar, including
 // when the classroom stays open across midnight or a year boundary.
-function classCalendar(walls,room){
- const x=2.875,y=2.037,z=-3.039
+function classCalendar(room){
+ const page=classroom.datePad=group(room,2.875,2.037,-3.039)
+ const walls=group(page),x=0,y=0,z=0
  const cv=document.createElement('canvas');cv.width=384;cv.height=464
  const draw=cv.getContext('2d'),map=new T.CanvasTexture(cv)
  map.colorSpace=T.SRGBColorSpace;map.anisotropy=4
  const paper=new T.Mesh(new T.PlaneGeometry(.493,.596),new T.MeshBasicMaterial({map}))
- paper.position.set(x,y,z);room.add(paper)
+ page.add(paper)
  box(walls,0x72322a,x,y,z-.032,.534,.632,.056)
  for(let i=0;i<4;i++)box(walls,i%2?0xe4ccaa:0xd5b77c,x,y-.304-i*.002,z-.018,.49,.002,.034)
  for(const s of [-1,1])pole(walls,0xc22c19,x+s*.205,y+.312,z-.013,.009,.062)
+ joinPaint(walls)
  let shown=''
  classroom.calendar=now=>{
   const d=now.getDate(),m=now.getMonth()+1,year=now.getFullYear()
@@ -39983,7 +41642,7 @@ const classStop=destination({
  name:'Vietnamese classroom',vi:'LỚP TIẾNG VIỆT',letter:'L',tag:'Learn',color:'#87e9cb',
  place:'Above Cloud Café',x:-17.17,z:-13.43,drive:2.91,reach:1.68,
  detail:'Follow the green sign beside Cloud Café. Join Cô Thư for a short daily lesson and try it on the street.',
- enter:()=>enterClass(),status:()=>courseLabel()+'  ·  '+dailyClass().name
+ enter:()=>schoolDoor(),status:()=>courseLabel()+'  ·  '+dailyClass().name
 })
 const classroom={room:null,open:false,teacher:null,plan:null,day:'',nextCheck:0,front:null}
 function inClass(){return classroom.open&&interiorMode}
@@ -40035,7 +41694,7 @@ function chalkScreen(parent){
   const item=review?review.ids[review.cursor-(review.answered?1:0)]:record.ids[idx]
   const answered=review?review.answered:record.answered
   const question=!!(mode&&(review||record.cursor%2)&&!answered)
-  const key=[record.n,item,!!mode,question,portrait,!!answered,!!review].join('-')
+  const key=[record.n,item,!!mode,question,portrait,!!answered,!!review,!!record.chalk].join('-')
   if(last===key)return
   last=key
   c.textAlign='left'
@@ -40048,6 +41707,7 @@ function chalkScreen(parent){
    c.fillStyle='rgba(242,234,196,'+.058*random()+')'
    c.fillRect(random()*1152,random()*464,random()*13,.6+random()*1.4)
   }
+  if(record.chalk){map.needsUpdate=true;return}
   c.fillStyle='#ffc463';c.font='bold 27px monospace'
   c.fillText(review?'ÔN TẬP':'TIẾNG VIỆT   /   '+two(record.n+1),52,64)
   c.fillStyle='#c7ddd0';c.font='italic 28px Georgia'
@@ -40056,7 +41716,7 @@ function chalkScreen(parent){
   c.beginPath();c.moveTo(54,95);c.lineTo(1090,91);c.stroke()
   const v=cards[item].p
   if(mode){
-   const pair=classWords[item]
+   const pair=lessonTerms(item)
    const x=666,w=portrait?192:222
    c.textAlign='center'
    function ink(y,label,size,color,italic=false){
@@ -40102,12 +41762,14 @@ function schoolRoomModel(){
  for(let j=0;j<21;j++)box(walls,[0xb47c4b,0x9e6c43,0xb87a4c,0xb48859][j%4],0,-.021,-3.14+j*.4,7.63,.044,.395)
  box(walls,cream,0,2.99,-3.184,7.88,6,.128)
  box(walls,mint,0,.47,-3.085,7.88,.94,.084)
- box(walls,rafter,-.36,1.978,-3.061,5.04,2.106,.086)
- box(walls,wood,-.36,.944,-2.991,5.129,.05,.147)
- for(let i=0;i<4;i++)box(walls,i===1?0xffb670:0xf7f1d8,.07+i*.166,.987,-2.939,.127,.021,.022,0,i*.17)
- classroom.board=chalkScreen(room)
- sign(room,'a  ă  â    e  ê    i    o  ô  ơ    u  ư    y',-.33,3.417,-3.043,5.123,.48,'#903f2b','#fff0cc')
- const dial=group(room,2.88,2.86,-3.01)
+ // Exchange the wall slate for the interactive surface at lesson distance.
+ const mount=classroom.mount=group(room)
+ box(mount,rafter,-.36,1.978,-3.061,5.04,2.106,.086)
+ box(mount,wood,-.36,.944,-2.991,5.129,.05,.147)
+ for(let i=0;i<4;i++)box(mount,i===1?0xffb670:0xf7f1d8,.07+i*.166,.987,-2.939,.127,.021,.022,0,i*.17)
+ classroom.board=chalkScreen(mount)
+ sign(mount,'a  ă  â    e  ê    i    o  ô  ơ    u  ư    y',-.33,3.417,-3.043,5.123,.48,'#903f2b','#fff0cc')
+ const dial=classroom.dial=group(room,2.88,2.86,-3.01)
  for(const [col,r,d] of [[rafter,.77,0],[0xfff6db,.701,.044]])pole(dial,col,0,0,d,r,.076).rotation.x=Math.PI/2
  for(let k=0;k<12;k++)box(dial,metal,.287*Math.sin(k*pi/6),.287*Math.cos(k*pi/6),.089,.017,.044,.012,0,0,-k*pi/6)
  classroom.hands=[group(dial,0,0,.104),group(dial,0,0,.122)]
@@ -40157,7 +41819,7 @@ function schoolRoomModel(){
  }
  for(const x of [-3.649,-2.903])box(walls,rafter,x,1.091,-2.49,.05,2.114,.439)
  yellowMai(walls)
- classCalendar(walls,room)
+ classCalendar(room)
  const fan=classroom.fan=group(room,0,3.88,.31)
  pole(fan,0x435858,0,.22,0,.076,.521)
  pole(fan,mint,0,0,0,.36,.201)
@@ -40167,7 +41829,7 @@ function schoolRoomModel(){
  }
  classWindows(walls,room)
  const grain=lessonFinish()
- joinPaint(desks).material=grain;joinPaint(walls).material=grain
+ joinPaint(desks).material=grain;joinPaint(walls).material=grain;joinPaint(mount).material=grain
  classmates(room)
  const tutor=classroom.teacher=farmer(0,'19665e',false)
  const look={...castStyle('tutor','923b55',10),key:'tutor',shirt:0x873c61,trousers:0xece4d2,form:1,older:true,male:false,frames:false,hair:2,hat:false,profile:3,skin:0xda9669,pattern:12}
@@ -40208,28 +41870,36 @@ function classScene(t,dt){
  // Follow the actual lesson panel, including tablets with a side panel
  // and portrait phones with the answer panel under the teacher.
  const card=teaching?pop.getBoundingClientRect():null
- const portrait=card?card.left<innerWidth*.2&&card.top>innerHeight*.15:innerWidth<innerHeight
+ const portrait=card?(card.left<innerWidth*.2||pop.classList.contains('firstWords')&&card.left+card.width/2<innerWidth*.57)&&card.top>innerHeight*.15:innerWidth<innerHeight
  hero.visible=!teaching
  daylight.intensity=1.626+.41*a.sun.value;daylight.color.set(0xe3efff);daylight.groundColor.set(0xe7c4a8)
  sunlight.intensity=.61+1.47*a.sun.value;sunlight.color.set(0xffeccc)
  sunlight.target.position.set(0,0,-1.2);sunlight.position.set(-8,8,5.6)
  warmLight.position.set(-.49,2.486,-.73);warmLight.intensity=6.6-3.54*a.sun.value
  cityGlow.intensity=streetLight.intensity=0
- const time=now.getHours()+now.getMinutes()/60
+ const time=schoolDay()?S.time:now.getHours()+now.getMinutes()/60
  a.calendar(now)
  a.hands[0].rotation.z=-time*pi/6
- a.hands[1].rotation.z=-now.getMinutes()*pi/30
+ a.hands[1].rotation.z=-(time%1)*2*pi
  if(!S.reducedMotion){a.fan.rotation.y+=dt*2.12;a.clothTime.value+=dt}
  const q=a.plan||dailyClass()
- a.board(q,teaching&&a.plan?.cursor>=2?1:0,teaching,portrait)
- neighborhoodPose(actor,{i:6,z:0},roomPos,t,true)
+ const slate=!!(teaching&&q.chalk)
+ a.mount.visible=!slate
+ if(!slate)a.board(q,teaching&&a.plan?.cursor>=2?1:0,teaching,portrait)
+ actor.position.x=slate?2.265:.782
+ if(!slate){
+  a.dial.position.set(2.88,2.86,-3.01);a.dial.scale.setScalar(1)
+  a.datePad.position.set(2.875,2.037,-3.039);a.datePad.scale.setScalar(1)
+ }
+ neighborhoodPose(actor,{i:6,z:0},slate?{x:actor.position.x,z:0}:roomPos,t,true)
  const s=actor.idleTrack
  if(!s.welcomed){s.welcomed=true;s.hand=1;s.greet=S.reducedMotion?-10:t*.001+.139}
  const talking=player&&!player.paused&&!player.ended||systemTalking
- if(talking)animateFace(actor,t,talkingLevel(t))
+ if(talking&&voiceRole!=="hero")animateFace(actor,t,talkingLevel(t))
  writeNotes(t,teaching)
  actor.rotation.y+=limitStep((Math.atan2(roomPos.x-actor.position.x,Math.max(1,roomPos.z-actor.position.z))*.38-actor.rotation.y)*.3,.032)
- if(teaching){
+ if(teaching&&q.chalk)chalkTutor(actor,t,q.chalk)
+ else if(teaching){
   const w=innerWidth,h=innerHeight
   const space=portrait?1:T.MathUtils.clamp(card.left/w||.56,.37,.77)
   const height=portrait?T.MathUtils.clamp(card.top/h,.28,.57):1
@@ -40272,8 +41942,9 @@ function schoolListen(id,j,slow=false,force=true){
  const text=cards[id]?.p[j]
  if(!text)return
  if(S.quiet||voiceGain()===0){if(force)message('Voice muted. Adjust the volume in settings.');return}
- if(!recorded.has(text)&&!voices().length){if(force)message('Install a Vietnamese device voice to listen.');return}
+ if(!courseCanPlay(text)){if(force)message('Install a Vietnamese device voice to listen.');return}
  stopListening()
+ currentTake?.player?.pause()
  enableSpeechMotion();say(text,slow,null,j?2:inClass()?0:pop.classList.contains('pierLesson')?1:speakerPart(exchange.thread?.who));voiceRole=j?'hero':'npc'
 }
 function listenPair(id,j){
@@ -40319,18 +41990,31 @@ function beginClass(index,review=false){
  const q=dailyClass()
  const practice=review||index!==q.n||q.finished
  classroom.plan={...lessonPlan(index),day:q.day,practice,cursor:practice?0:q.step}
+ if(!practice&&schoolDay()&&inClass())schoolBell(q.step<2?9:13)
  if(!practice&&story.school.partial!==index){
   story.school.step=0;story.school.partial=index
  }
  if(classroom.plan.cursor===4)return finishClass()
+ if(inClass()&&!practice&&schoolDay()&&!story.ticket.active)return chalkBegin(classroom.plan)
  classPage()
 }
-function classChoices(id,n){
- const pool=[id],start=id-id%8,t=cards[id].p[2]
- for(let j=1;pool.length<3&&j<8;j++){
-  const v=start+(id+j*3+2*n)%8
-  const opt=cards[v].p[2]
-  if(!pool.includes(v)&&opt!==t&&!pool.some(k=>cards[k].p[2]===opt))pool.push(v)
+// Town, job and meal exchanges have stable IDs outside the course. Prefer
+// other lines from the same speaker, then nearby town cards. Never select a
+// classroom ID for a non-class exchange or count a valid reply as a mistake.
+function classChoices(id,n=0){
+ const pool=[id],row=cards[id],ordinal=courseOrdinal.get(id)
+ function offer(k){
+  if(pool.length>=3||pool.includes(k))return
+  const p=cards[k].p
+  if(replyMatches(id,p[2],'type')||pool.some(j=>cards[j].p[2]===p[2]||cards[j].p[3]===p[3]))return
+  pool.push(k)
+ }
+ if(ordinal===undefined){
+  for(const k of townCardIds)if(cards[k].title===row.title)offer(k)
+  for(let j=1;pool.length<3&&j<=townCardIds.length;j++)offer(townCardIds[(townCardIds.indexOf(id)+n+j)%townCardIds.length])
+ }else{
+  const group=unitIds(unitOf(id))
+  for(let j=1;pool.length<3&&j<=8;j++)offer(group[(ordinal+j*3+2*n)%8])
  }
  return shuffle(pool)
 }
@@ -40344,19 +42028,12 @@ function classPage(){
  const sub=(a.practice?'PRACTICE':'LESSON '+two(a.n+1))+'　 /　 '+(j+1)+' OF 2'
  let body='<div class="caseKicker">'+(inClass()?'CÔ THƯ':'PHRASEBOOK')+'　 /　 '+sub+'</div>'+classProgress(a)
  if(!check){
-  // A new example must not inherit the preceding reply's success state.
-  a.answered=false
-  body+=schoolCard(id,a.notes[j])+'<div class="grid">'+btn('Slow question','schoolListen('+id+',0,true)')+btn('Slow reply','schoolListen('+id+',2,true)')+'</div>'+
-   btn('Try the reply','classNext()','gold classNext')
- }else{
-  a.choices=classChoices(id,a.n+j);a.answered=false
-  body+='<div class="studyPrompt">'+listenPair(id,0)+'</div><small>'+replyPrompt(id)+'</small>'+
-   '<div class="answerBar">'+a.choices.map((k,i)=>btn('<kbd>'+(i+1)+'</kbd><span lang="vi">'+cards[k].p[2]+'</span>','classPick('+i+',this)')).join('')+'</div>'+
-   replyBar('class')+'<div class="studyNote" id="answerNote" role="status"></div>'+
-   btn('Read the example again','classBack()','text')
- }
- if(classroom.opening)body+=btn('Skip to Linh’s call','ferryCall()','text')
- modal(check?'Your turn':a.name,body,studyPanel('classTask'))
+  a.answered=false;a.tiles=null
+  body+=firstExample(a,id)
+ }else body+=lessonPlay(a,id)
+ if(classroom.opening)body+=btn('Walk outside','beginExploring()','text')
+ modal(check?(a.tiles?'Build a reply':'Your turn'):a.name,body,studyPanel('classTask firstWords'))
+ if(a.tiles)drawTiles()
  if(!check)focusCommit(pop.querySelector('.classNext'))
  if(!S.quiet)schoolListen(id,0,false,false)
 }
@@ -40370,6 +42047,7 @@ function classNext(){
  if(!a||!pop.open||!pop.classList.contains('classTask')||a.cursor%2&&!a.answered)return
  a.cursor++
  if(!a.practice){story.school.partial=a.n;story.school.step=a.cursor;save()}
+ if(!a.practice&&inClass()&&schoolDay()&&a.cursor===2)return lunchBreak()
  if(a.cursor>3)return finishClass()
  classPage()
 }
@@ -40386,6 +42064,22 @@ function classReply(text,source='type'){
  const a=classroom.plan
  if(!a||!pop.open||!pop.classList.contains('classTask')||!(a.cursor%2)||a.answered)return
  const id=a.ids[Math.floor(a.cursor/2)],pair=cards[id].p
+ if(a.chalk){
+  if(a.chalk.stage!=='ask'||!a.chalk.q?.input)return
+  const q=a.chalk.q,final=q.kind==='speak'
+  const right=final?replyMatches(id,text,source):phraseMatches(text,q.vi)
+  // A learner may introduce themselves differently from the example.
+  // Never show, read back or save a free-form name or voice transcript.
+  a.chalk.alternative=right&&final&&!phraseMatches(text,pair[2])
+  if(right&&replyKey(text)==='chaban')a.chalk.approximate=true
+  if(!right&&source==='type'){
+   q.unsure=true
+   const msg=$('chalkHelp')
+   if(msg)msg.textContent='Try again, listen slowly or show choices. No heart lost.'
+   return false
+  }
+  return chalkGrade(right,source)
+ }
  if(!replyMatches(id,text,source)){
   $('answerNote').textContent='Try again. Listen slowly or choose the matching line above.'
   return false
@@ -40395,12 +42089,11 @@ function classReply(text,source='type'){
  if(!a.practice&&!story.school.seen.includes(id))story.school.seen.push(id)
  const otherName=id===1&&!phraseMatches(text,pair[2])
  if(source==='voice')S.spoken[id]||=1
- const details=otherName?'You introduced yourself. The example uses An.':source==='voice'?'Voice matched the phrase. Listen again for the tones.':'That fits. Listen for the tones.'
+ const details=id===0?'You said hello. Try it with someone outside.':otherName?'You introduced yourself. The example uses An.':source==='voice'?'Voice matched the phrase. Listen again for the tones.':'That fits. Listen for the tones.'
  modal('Đúng rồi!','<div class="caseKicker">THAT’S RIGHT</div>'+classProgress(a)+listenPair(id,2)+'<small>'+details+'</small>'+
   (classroom.opening&&a.cursor===1?
-   '<p>Linh is calling about the last ferry. Try your greeting with Minh at the pier.</p>'+
    btn('Answer Linh’s call','finishGreeting()','gold classNext')+btn('Finish today’s lesson first','classNext()'):
-   btn(a.cursor===3?'Finish lesson':'Next conversation','classNext()','gold classNext')),studyPanel('classTask'))
+   btn(a.cursor===3?'Finish lesson':schoolDay()&&!a.practice?'Go to lunch':'Next conversation','classNext()','gold classNext')),studyPanel('classTask firstWords'))
  focusCommit(pop.querySelector('.classNext'))
  if(!S.quiet)schoolListen(id,2,false,false)
  return true
@@ -40418,13 +42111,23 @@ function finishClass(){
  const b=story.school,p=place(a.host)
  if(a.practice)b.practice++
  const subtitle=award?'ATTENDANCE RECORDED　 /　 '+b.streak+' DAY STREAK':'PRACTICE COMPLETE'
+ if(award&&schoolDay()&&inClass()){
+  schoolBell(15);save()
+  leaveClass()
+  modal('Class dismissed','<div class="caseKicker">DAY '+schoolDay().day+'　 /　 '+schoolClock()+'</div><div class="payday">+35 <small>COINS　 ·　 +24 XP</small></div>'+
+   '<p>Try today’s two replies with '+p.npc+'. Stay close to keep talking, or walk away anytime.</p>'+
+   dayVisit(a.n)+btn('Explore town','beginExploring()','gold')+btn('Match four pairs · +5 XP','pairGame('+a.n+')')+
+   (!a.review&&a.n%4===3?challengeLink(Math.floor(a.n/4)):'')+
+   trickyButton()+btn('Plan the evening','dayPlanner()','text'),'casefile dayPlan')
+  classInvitation();return
+ }
  const journey=classroom.opening?btn('Answer Linh’s call','ferryCall()','gold'):ticketLink(false,true)
  const toMarket=journey&&ticketIndex()===2
  const canTry=taughtOutside(a.n)
  const next=lessonPlan(b.total)
  modal(award?'Hẹn mai nhé!':'Nicely done','<div class="caseKicker">'+subtitle+'</div>'+ 
   (award?'<div class="payday">+35 <small>COINS　 ·　 +24 XP</small></div>':'')+
-  '<p>'+a.name+'　 ·　 '+b.field.length+' of 96 phrases used in town.</p>'+
+  '<p>'+a.name+'　 ·　 '+b.field.length+' of '+courseIds.length+' phrases used in town.</p>'+
   (toMarket?'<div class="brief">Tấn is serving fish noodle soup. Try introducing yourself at his stall.</div>':'')+journey+
   (canTry&&!toMarket?'<div class="brief">Look for '+p.npc+' at '+p.name+'. Say <b lang="vi">'+cards[a.ids[0]].p[2]+'</b> when you hear the question.</div>'+
    btn('Find '+p.npc+' and practice','followPractice('+a.n+')','gold')+btn('Listen first　 ·　 With '+p.npc,'fieldDetails('+a.n+')','fieldLink'):'')+
@@ -40434,7 +42137,7 @@ function finishClass(){
  focusCommit(ticketPrimary())
  classInvitation()
 }
-function followPractice(index=null,ear=false,walk=true){
+function followPractice(index=null,ear=false,walk=true,casual=false){
  const b=story.school,n=index??dailyClass().n
  if(!taughtOutside(n)||locked||atTitle)return
  const q=lessonPlan(n)
@@ -40445,13 +42148,14 @@ function followPractice(index=null,ear=false,walk=true){
  const p=place(q.host)
  stopRoute()
  if(b.trip?.n!==n||b.trip.ear!==ear)b.trip={n,ear,marked:true,cursor:0,help:false}
+ b.trip.casual=!!(casual&&!ear&&schoolDay())
  markPractice(b.trip)
  if(pop.open)closePop()
  save()
  if(nearPractice())return visitPractice(p)
  if(!walk)return missionCue('Waypoint set',jobPin.label)
  orient(p)
- missionCue('Field practice','Find '+p.npc)
+ missionCue('Field practice','Find '+p.npc+(b.trip.casual?(touchUI?' · Tap Hello':' · Press Z'):''))
 }
 function nearPractice(){
  if(jobPin?.lesson==null||!cityOpen()||S.ride)return false
@@ -40467,20 +42171,31 @@ function visitPractice(p){
   if(!nearPractice())return followPractice(f.n,f.ear)
   stopRoute()
   if(f.ear)return earVisit(f)
+  if(f.casual){
+   if(sideTalk?.p===p)return sideChoose()
+   return sideStart(p)
+  }
   return streetConversation(p,practiceSteps(f))
  }
  streetConversation(p,q.finished&&q.host===p.id?q.ids:null)
 }
 function practiceCue(){
+ if(lunchHere()&&!sideTalk){
+  $('advance').innerHTML='<kbd>E</kbd> Share lunch with Sơn'
+  $('advance').hidden=false;document.body.classList.add('quest');return
+ }
  if(nearMemory(jobPin?.memory)){
   $('advance').innerHTML='<kbd>E</kbd> Answer '+place(jobPin.id).npc
   $('advance').hidden=false;document.body.classList.add('quest');return
  }
- if(!nearPractice())return
+ if(!nearPractice()||sideTalk)return
  $('advance').innerHTML='<kbd>E</kbd> Practice with '+place(jobPin.id).npc
  $('advance').hidden=false;document.body.classList.add('quest')
 }
 function classControl(e,k,tap){
+ if(pop.open&&e.target?.id==='chalkPlace')return true
+ if(chalkKeys(e,k,tap))return true
+ if(tap&&pop.open&&pop.classList.contains('classTask')&&classroom.plan?.tiles&&!e.target?.matches?.('input,textarea')&&/^[1-9]$/.test(k)){e.preventDefault();takeWord(+k-1);return true}
  if((e.target?.matches?.('input,textarea')||e.isComposing)&&pop.open){
   if(k==='enter'&&!e.isComposing&&e.target?.id==='spokenText'){e.preventDefault();if(tap)sendReply()}
   return true
@@ -40509,7 +42224,7 @@ function classControl(e,k,tap){
   if(Object.hasOwn(binds,k)){e.preventDefault();if(tap)binds[k]();return true}
  }
  if(!pop.open&&cityOpen()){
-  if(k==='y'){e.preventDefault();if(tap)classMap();return true}
+  if(k==='y'){e.preventDefault();if(tap)schoolDay()?dayPlanner():classMap();return true}
   if(k==='z'){e.preventDefault();if(tap)openStreetVoice();return true}
  }
  if(pop.open&&(pop.classList.contains('classTask')||pop.classList.contains('streetChat'))&&/^[1-3]$/.test(k)){
@@ -40544,11 +42259,13 @@ function replyPrompt(id){
 function isIntroduction(text){
  const s=String(text||'').trim().normalize('NFC')
  const m=s.match(/^(\p{L}+(?:\s+\p{L}+){2})\s+([\p{L}\p{M}]+(?:[ '’-][\p{L}\p{M}]+){0,3})[.!]?$/u)
- return !!m&&m[2].length<=42&&phraseMatches(m[1],'Mình tên là')
+ if(m&&m[2].length<=42&&phraseMatches(m[1],'Mình tên là'))return true
+ const alt=s.match(/^(\p{L}+\s+\p{L}+\s+l[àa]|\p{L}+\s+l[àa])\s+([\p{L}\p{M}]+(?:[ '’-][\p{L}\p{M}]+){0,3})[.!]?$/iu)
+ return !!alt&&alt[2].length<=42&&['Mình là','Tôi tên là','Tên mình là'].some(goal=>phraseMatches(alt[1],goal))
 }
 function replyMatches(id,text,source){
  const pair=cards[id]?.p
- return !!pair&&(phraseMatches(text,pair[2])||id===1&&source!=='tap'&&isIntroduction(text))
+ return !!pair&&(phraseMatches(text,pair[2])||source!=='tap'&&(id===1&&isIntroduction(text)||id===3&&exampleFrom(text)>=0||courseResponse(id,text)))
 }
 // The original counter conversations still use their own callbacks, prices,
 // friendship tiers and two-turn sequences. Keep a no-mic path in every shop.
@@ -40594,6 +42311,7 @@ function startToneGame(){
    btn('Enable voices and start','unmutePractice()','gold')+btn('Back','schoolJournal()'),studyPanel())
   return
  }
+ if(!toneWords.every(courseCanPlay))return modal('Practice the six tones','<p>No Vietnamese audio is available. Study the shapes and words, or install a Vietnamese voice on your device.</p>'+btn('See tone shapes','classTones(0)','gold')+btn('Class notebook','schoolJournal()'),studyPanel())
  classroom.ear={deck:shuffle([0,1,2,3,4,5]),at:0,correct:0,missed:[],done:false}
  toneRound()
 }
@@ -40618,7 +42336,8 @@ function toneRound(){
   '<div class="studyLine">'+a.deck.map((v,j)=>'<i class="'+(j===a.at?'focus':j<a.at?'done':'')+'"></i>').join('')+'</div>'+
   btn('<span>▶</span> Hear it again','toneClip(classroom.ear.deck[classroom.ear.at])','earReplay')+
   '<div class="answerBar toneAnswers">'+a.choices.map((k,j)=>btn('<kbd>'+(j+1)+'</kbd><b lang="vi">'+toneWords[k]+'</b><span>'+patterns[k]+'</span>','toneAnswer('+j+')')).join('')+'</div>'+
-  '<small>Listen for pitch and length. These examples use northern pronunciation.</small>'+btn('Review all six tones','classTones(0)','text'),studyPanel('classTask earTest'))
+  '<small id="toneStatus" role="status">Listen for pitch and length. These examples use northern pronunciation.</small>'+btn('Review all six tones','classTones(0)','text'),studyPanel('classTask earTest'))
+ a.panel=seq;a.heard=false
  toneClip(id)
 }
 function toneShape(id,label){
@@ -40630,6 +42349,10 @@ function toneShape(id,label){
 function toneAnswer(j){
  const a=classroom.ear
  if(!a||a.locked||a.done||locked||!pop.open||!pop.classList.contains('earTest')||a.choices[j]===undefined)return
+ if(a.panel!==seq||!a.heard){
+  if($('toneStatus'))$('toneStatus').textContent='No sound yet. Replay the example, or review the tone shapes.'
+  return
+ }
  const id=a.deck[a.at],k=a.choices[j],right=k===id
  a.locked=true;a.at++
  if(right)a.correct++
